@@ -37,6 +37,14 @@ Add to **Claude Desktop**, **Cursor**, **Windsurf**, **VS Code**, **Antigravity*
 }
 ```
 
+### One-Command Claude Code Plugin + Agent Skill Install (Zero Local Binary)
+
+```bash
+/plugin marketplace add usernamap/eu-b2b-compliance-mcp
+/plugin install eu-b2b-compliance@eu-b2b-compliance
+```
+(Or via CLI: `claude mcp add --transport http eu-b2b-compliance-api https://compliance.bltech.tech/mcp`)
+
 ### Production Auth (Instant Polar License Keys — EUR excl. VAT)
 
 - **Tier-0 Free Sandbox**: `0 EUR/mo` · `12 req/min` & `25 live/KYB calls/24h` per IP · Zero signup.

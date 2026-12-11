@@ -1,0 +1,43 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "eu-b2b-compliance",
+  "description": "Hosted deterministic + live-registry European & French 2026 B2B Compliance, Factur-X / ZUGFeRD / XRechnung 3.0 / Peppol EN 16931, SEPA pain.001, and 31-country EU VAT / VIES plugin (Pure-Web Remote MCP — zero local binary).",
+  "owner": {
+    "name": "BLTECH (Lucas Blanchard — EI)",
+    "email": "support@bltech.tech"
+  },
+  "plugins": [
+    {
+      "name": "eu-b2b-compliance",
+      "description": "22 read-only deterministic & live-registry compliance tools via hosted Streamable HTTP MCP (https://compliance.bltech.tech/mcp): 2026 E-Invoicing Readiness Audit (INSEE + VIES + OpenPeppol), bidirectional Peppol UBL / XRechnung 3.0 <-> Factur-X CII <-> Hybrid PDF/A-3 + EPC QR converter, ISO 20022 SEPA pain.001 generator & validator, 31-country EU VAT, SIREN/SIRET, and signed SHA-256 receipts.",
+      "version": "2.6.0",
+      "author": {
+        "name": "BLTECH (Lucas Blanchard — EI)",
+        "email": "support@bltech.tech"
+      },
+      "homepage": "https://compliance.bltech.tech/",
+      "repository": "https://github.com/usernamap/eu-b2b-compliance-mcp",
+      "license": "MIT",
+      "keywords": [
+        "factur-x",
+        "zugferd",
+        "xrechnung",
+        "peppol",
+        "en16931",
+        "e-invoicing",
+        "eu-vat",
+        "vies",
+        "siren",
+        "siret",
+        "insee",
+        "sepa",
+        "pain001",
+        "epc-qr",
+        "kyb",
+        "mcp"
+      ],
+      "category": "finance",
+      "source": "./"
+    }
+  ]
+}
