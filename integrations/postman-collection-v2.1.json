@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v1.7.0)",
+    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v1.8.0)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -9,6 +9,18 @@
     { "key": "polarLicenseKey", "value": "" }
   ],
   "item": [
+    {
+      "name": "Generate ISO 20022 SEPA Credit Transfer XML (pain.001)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/v1/generate/sepa-pain001",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schema\": \"pain.001.001.03\",\n  \"execution_date\": \"2026-12-15\",\n  \"debtor\": { \"name\": \"BLTECH EI\", \"iban\": \"FR7630006000011234567890189\", \"bic\": \"AGRIFRPP\" },\n  \"transfers\": [\n    { \"creditor_name\": \"OVH SAS\", \"creditor_iban\": \"FR7630001007941234567890185\", \"amount\": 118.80, \"remittance_info\": \"Facture FAC-2026-0099\" }\n  ]\n}"
+        }
+      }
+    },
     {
       "name": "Convert JSON or PDF -> Hybrid Factur-X PDF/A-3 (EN 16931)",
       "request": {
@@ -106,7 +118,7 @@
       }
     },
     {
-      "name": "Remote MCP tools/list (15 Read-Only Tools)",
+      "name": "Remote MCP tools/list (16 Read-Only Tools)",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
