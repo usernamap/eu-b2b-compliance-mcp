@@ -1,35 +1,27 @@
 # EU/FR 2026 B2B Compliance & Factur-X EN 16931 — Remote MCP & REST API
 
-> **Pure-Web Stateless Remote MCP Server (`2025-03-26`) & OpenAPI 3.1 Micro-API** for European & French 2026 B2B invoicing, VAT, company status, and SEPA compliance.
-> Zero local installation, zero binary/CLI download, zero LLM inference on validation results, signed full-payload SHA-256 / HMAC-SHA256 receipts.
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-tech.bltech%2Feu--b2b--compliance--api-0969da)](https://registry.modelcontextprotocol.io/v0/servers?search=tech.bltech)
+[![Glama Verified Connector](https://img.shields.io/badge/Glama-Verified%20Connector-1a7f37)](https://glama.ai/mcp/connectors/tech.bltech/eu-b2b-compliance-api)
+[![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
+[![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-- **Interactive Sandbox & Pricing:** https://compliance.bltech.tech/
-- **Remote MCP Endpoint (Streamable HTTP):** `https://compliance.bltech.tech/mcp`
-- **MCP Server Card:** https://compliance.bltech.tech/.well-known/mcp.json
-- **Official Registry Manifest:** https://compliance.bltech.tech/server.json
-- **OpenAPI 3.1 Spec:** https://compliance.bltech.tech/openapi.json
-- **AI Discovery (`llms.txt`):** https://compliance.bltech.tech/llms.txt
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server and REST API (`v1.3.3`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
 
----
+- **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
+- **Remote MCP Endpoint (`2025-03-26`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
+- **MCP Server Card**: https://compliance.bltech.tech/.well-known/mcp.json
+- **Official MCP Registry**: `tech.bltech/eu-b2b-compliance-api` — [Live Registry Listing](https://registry.modelcontextprotocol.io/v0/servers?search=tech.bltech)
+- **Glama Verified Connector**: https://glama.ai/mcp/connectors/tech.bltech/eu-b2b-compliance-api
+- **OpenAPI 3.1 Spec**: https://compliance.bltech.tech/openapi.json
+- **LLM Reference**: https://compliance.bltech.tech/llms.txt · https://compliance.bltech.tech/llms-full.txt
 
-## Capabilities (8 MCP Tools & REST Endpoints)
-
-| MCP Tool | REST Endpoint | What It Does |
-| :--- | :--- | :--- |
-| `validate_siren` | `POST /v1/validate/siren` | French 9-digit SIREN (Luhn, strict ASCII) + exact derived Intra-EU VAT key (`FRxx...`) |
-| `validate_siret` | `POST /v1/validate/siret` | French 14-digit SIRET (Luhn + official INSEE La Poste HQ `35600000000048` & mod-5 rule) |
-| `validate_eu_vat` | `POST /v1/validate/vat` | Offline national check-digits for **all 31/31** European jurisdictions (EU-27 + `XI` + `GB` + `CH` + `NO`) |
-| `verify_eu_vies_live` | `POST /v1/verify/eu-vies` | **LIVE** European Commission VIES verification (`POST /check-vat-number` with optional `requester_vat` returning legally binding Art. 138 `consultation_number`) |
-| `enrich_fr_company_live` | `POST /v1/enrich/fr-company` | **LIVE** French Government DINUM / INSEE SIRENE company status lookup (active/ceased, legal name, NAF/APE, siège SIRET) with Cloudflare Edge Cache |
-| `validate_iban` | `POST /v1/validate/iban` | ISO 13616 IBAN (75+ countries, Mod-97-10, check digits `02..98`) + ISO 9362 BIC/SWIFT |
-| `validate_facturx_xml` | `POST /v1/validate/facturx-xml` | Linear-time $O(N)$ zero-ReDoS validator for **Factur-X CII** & **Peppol UBL 2.1** against EN 16931 (`BR-16`, `BR-CO-10/13/15/16`) & France 2026 mandatory e-invoicing rules (XXE fail-closed) |
-| `calculate_fr_2026_fiscal` | `POST /v1/fiscal/fr-2026` | Deterministic France 2026 Micro-BNC (`25.8%` SSI+CFP, Art. 293 E) vs SASU (`PFU 31.4%` / PUMa) comparator |
+> **Documentation & Specification Repository Only (Pure-Web Service):** This repository hosts documentation, MCP manifests (`server.json`, `glama.json`), and sample payloads for the cloud-hosted API at `https://compliance.bltech.tech`. No local binary or CLI is distributed.
 
 ---
 
-## Quick Connect — Remote MCP (Zero Signup Sandbox)
+## Quick Connect (Zero Signup Free Tier-0 Sandbox)
 
-Add the remote Streamable HTTP endpoint to **Claude Desktop**, **Cursor**, **Windsurf**, **VS Code**, or **Antigravity**:
+Add to **Claude Desktop**, **Cursor**, **Windsurf**, **VS Code**, **Antigravity**, or any **MCP `2025-03-26` Streamable HTTP** client:
 
 ```json
 {
@@ -42,64 +34,50 @@ Add the remote Streamable HTTP endpoint to **Claude Desktop**, **Cursor**, **Win
 }
 ```
 
-For paid high-volume quotas (`100k`–`1M req/mo`), pass your Polar License Key as a Bearer token:
+### Production High-Volume Auth (Polar License Keys)
 
-```json
-{
-  "mcpServers": {
-    "eu-b2b-compliance": {
-      "type": "http",
-      "url": "https://compliance.bltech.tech/mcp",
-      "headers": {
-        "Authorization": "Bearer EUB2BSTR-YOUR-LICENSE-KEY"
-      }
-    }
-  }
-}
-```
+- **Tier-0 Free Sandbox**: `0 EUR/mo` · `30 req/min` per IP · Zero signup.
+- **Starter (`29 EUR/mo HT`)**: `100,000 req/mo` · Instant Polar License Key (`EUB2BSTR-...`) — [Subscribe via Polar](https://buy.polar.sh/polar_cl_VUulhznEgTHoizRs8hsVz7QxNB8Mj6J1MOesE0C6XFK)
+- **Scale (`99 EUR/mo HT`)**: `1,000,000 req/mo` · Instant Polar License Key (`EUB2BSCL-...`) — [Subscribe via Polar](https://buy.polar.sh/polar_cl_ka0kM1WKUXIdRJxsQmnPtJ6Hgy3m9gO8kSs0e137kmS)
+
+Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key`).
 
 ---
 
-## Quick `curl` Examples
+## Free Interactive Web Validators
 
-### 1. Live EU Commission VIES Verification with Art. 138 `consultation_number`
-```bash
-curl -sS https://compliance.bltech.tech/v1/verify/eu-vies \
-  -H "Content-Type: application/json" \
-  -d '{"vat":"FR22424761419","requester_vat":"FR22424761419"}'
-```
-
-### 2. Live French INSEE SIRENE Active Status Lookup
-```bash
-curl -sS https://compliance.bltech.tech/v1/enrich/fr-company \
-  -H "Content-Type: application/json" \
-  -d '{"identifier":"424761419"}'
-```
-
-### 3. Remote MCP `tools/list` (JSON-RPC 2.0)
-```bash
-curl -sS https://compliance.bltech.tech/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
-```
-
-More examples are available in [`examples/`](./examples/).
+- **Factur-X CII & Peppol UBL 2.1 EN 16931 XML Validator**: https://compliance.bltech.tech/tools/factur-x-validator
+- **Validateur Factur-X 2026 EN 16931 (Français)**: https://compliance.bltech.tech/fr/validateur-factur-x
+- **31-Country EU VAT & Live VIES Article 138 Proof Generator**: https://compliance.bltech.tech/tools/eu-vat-vies
+- **French SIREN / SIRET -> FR Intra-EU VAT & Live INSEE SIRENE**: https://compliance.bltech.tech/tools/siren-tva
+- **ISO 13616 SEPA IBAN & BIC/SWIFT Validator**: https://compliance.bltech.tech/tools/iban-validator
+- **Remote MCP Setup Guide**: https://compliance.bltech.tech/docs/mcp
 
 ---
 
-## Pricing (B2B Excl. VAT / HT · Merchant of Record: Polar.sh)
+## Exposed MCP Capabilities (`2025-03-26`)
 
-| Plan | Quota | Price | Access |
-| :--- | :--- | :--- | :--- |
-| **Tier-0 Sandbox** | 30 req/min per IP | **0 EUR** | Instant — no API key required |
-| **Starter** | 100,000 req/month | **29 EUR/mo HT** | [Subscribe via Polar.sh](https://buy.polar.sh/polar_cl_VUulhznEgTHoizRs8hsVz7QxNB8Mj6J1MOesE0C6XFK) (instant `EUB2BSTR-…` License Key) |
-| **Scale** | 1,000,000 req/month | **99 EUR/mo HT** | [Subscribe via Polar.sh](https://buy.polar.sh/polar_cl_ka0kM1WKUXIdRJxsQmnPtJ6Hgy3m9gO8kSs0e137kmS) (instant `EUB2BSCL-…` License Key) |
+### 8 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
+
+| MCP Tool | REST Endpoint | Capability |
+|---|---|---|
+| `validate_siren` | `POST /v1/validate/siren` | French 9-digit SIREN (Luhn) + exact FR Intra-EU VAT derivation |
+| `validate_siret` | `POST /v1/validate/siret` | French 14-digit SIRET (Luhn + official INSEE La Poste HQ & post-2012 mod-5 rule) |
+| `validate_eu_vat` | `POST /v1/validate/vat` | Offline check-digit validation across **31/31** European jurisdictions (EU-27 + XI + GB + CH + NO) |
+| `verify_eu_vies_live` | `POST /v1/verify/eu-vies` | **LIVE** EU Commission VIES lookup; pass `requester_vat` for official **Art. 138 `consultation_number`** |
+| `enrich_fr_company_live` | `POST /v1/enrich/fr-company` | **LIVE** French Government INSEE SIRENE active/ceased status, legal name, NAF/APE, siège SIRET |
+| `validate_iban` | `POST /v1/validate/iban` | ISO 13616 IBAN (75+ countries, Mod-97-10, rejects impossible 00/01/99) & ISO 9362 BIC |
+| `validate_facturx_xml` | `POST /v1/validate/facturx-xml` | Linear-time `O(N)` zero-ReDoS validator for **Factur-X CII & Peppol UBL 2.1** (EN 16931 `BR-16`, `BR-CO-10/13/15/16`, XXE fail-closed) |
+| `calculate_fr_2026_fiscal` | `POST /v1/fiscal/fr-2026` | France 2026 Micro-BNC (25.8% SSI+CFP, Art. 293 E) vs SASU (PFU 31.4% / PUMa) |
+
+### 3 MCP Resources & 2 MCP Prompts
+- **Resources (`resources/list`, `resources/read`)**: `compliance://eu/factur-x-2026-rules`, `compliance://eu/vat-vies-art138-guide`, `compliance://eu/pricing-and-auth`.
+- **Prompts (`prompts/list`, `prompts/get`)**: `audit_eu_b2b_supplier`, `audit_facturx_invoice`.
 
 ---
 
-## Security, Privacy & Legal
-
-- **Stateless Zero-Retention API:** Payloads are processed strictly in ephemeral RAM and never stored in any application database or request body log.
-- **Legal & Compliance Pages:** [Terms of Service](https://compliance.bltech.tech/terms) · [Privacy Policy (GDPR Art. 13)](https://compliance.bltech.tech/privacy) · [Refund Policy (14-Day)](https://compliance.bltech.tech/refund-policy) · [Mentions Légales (LCEN)](https://compliance.bltech.tech/mentions-legales) · [EU AI Act Art. 50 Disclosure](https://compliance.bltech.tech/legal)
-- **Publisher:** Lucas Blanchard — Entrepreneur Individuel (`BLTECH`), SIREN `941 680 472`, SIRET `941 680 472 00011`, NAF `62.01Z` (France).
-- **Support & Security:** `support@bltech.tech` · `security@bltech.tech` (`https://compliance.bltech.tech/.well-known/security.txt`)
+## Examples, Security & Legal
+- cURL & JSON-RPC examples: [`examples/curl-examples.md`](examples/curl-examples.md)
+- Sample EN 16931 Factur-X CII invoice: [`examples/facturx-cii-sample.xml`](examples/facturx-cii-sample.xml)
+- Security disclosure: [`SECURITY.md`](SECURITY.md) & https://compliance.bltech.tech/.well-known/security.txt
+- Terms / Privacy (GDPR Art. 13) / Mentions Légales (LCEN): https://compliance.bltech.tech/terms · https://compliance.bltech.tech/privacy · https://compliance.bltech.tech/mentions-legales
