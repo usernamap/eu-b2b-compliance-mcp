@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.3.6`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.4.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -49,8 +49,8 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 ## Free Interactive Web Validators
 
 - **Bulk CSV / List Batch Compliance Validator (5 Free -> 100 Paid)**: https://compliance.bltech.tech/tools/batch-validator
-- **Factur-X CII & Peppol UBL 2.1 EN 16931 XML Validator**: https://compliance.bltech.tech/tools/factur-x-validator
-- **Validateur Factur-X 2026 EN 16931 (Français)**: https://compliance.bltech.tech/fr/validateur-factur-x
+- **Factur-X PDF/A-3 & Peppol UBL 2.1 EN 16931 Validator**: https://compliance.bltech.tech/tools/factur-x-validator
+- **Validateur Factur-X 2026 PDF/A-3 & XML EN 16931 (Français)**: https://compliance.bltech.tech/fr/validateur-factur-x
 - **31-Country EU VAT & Live VIES Article 138 Proof Generator**: https://compliance.bltech.tech/tools/eu-vat-vies · [Français](https://compliance.bltech.tech/fr/verification-tva-vies)
 - **French SIREN / SIRET -> FR Intra-EU VAT & Live INSEE SIRENE**: https://compliance.bltech.tech/tools/siren-tva · [Français](https://compliance.bltech.tech/fr/siren-tva-insee)
 - **Simulateur Fiscal France 2026 Micro-BNC 293 E vs SASU (Français)**: https://compliance.bltech.tech/fr/calculateur-micro-bnc-sasu-2026
@@ -61,7 +61,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Exposed MCP Capabilities (`2025-03-26`)
 
-### 9 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
+### 10 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
 
 | MCP Tool | REST Endpoint | Capability |
 |---|---|---|
@@ -72,6 +72,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 | `enrich_fr_company_live` | `POST /v1/enrich/fr-company` | **LIVE** French Government INSEE SIRENE active/ceased status, legal name, NAF/APE, siège SIRET |
 | `validate_iban` | `POST /v1/validate/iban` | ISO 13616 IBAN (75+ countries, Mod-97-10, rejects impossible 00/01/99) & ISO 9362 BIC |
 | `validate_facturx_xml` | `POST /v1/validate/facturx-xml` | Linear-time `O(N)` zero-ReDoS validator for **Factur-X CII & Peppol UBL 2.1** (EN 16931 `BR-16`, `BR-CO-10/13/15/16`, XXE fail-closed) |
+| `validate_facturx_pdf` | `POST /v1/validate/facturx-pdf` | Native zero-dependency **Factur-X / ZUGFeRD PDF/A-3** extractor (`application/pdf` or `pdf_base64`, `FlateDecode` zlib, `512 KiB` zip-bomb hard cap) + EN 16931 audit |
 | `calculate_fr_2026_fiscal` | `POST /v1/fiscal/fr-2026` | France 2026 Micro-BNC (25.8% SSI+CFP, Art. 293 E) vs SASU (PFU 31.4% / PUMa) |
 | `validate_batch` | `POST /v1/validate/batch` | Atomic multi-item deterministic compliance batch (`5` items Free Tier-0 / `100` items Paid) with single SHA-256 receipt |
 
