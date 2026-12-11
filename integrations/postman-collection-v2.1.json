@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR/BE/DE 2026 B2B Compliance & Factur-X API (v2.1.0)",
+    "name": "EU/FR/BE/DE 2026 B2B Compliance & Factur-X API (v2.2.0)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -15,6 +15,45 @@
     }
   ],
   "item": [
+    {
+      "name": "Validate / Generate EU Payment Ref (BE OGM, DE Leitweg-ID, ISO 11649 RF, CH QRR)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference\": \"+++090/9337/55493+++\"\n}"
+        },
+        "url": "{{base_url}}/v1/validate/payment-ref"
+      }
+    },
+    {
+      "name": "Generate German KoSIT XRechnung 3.0 UBL (BR-DE-1..21)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{polar_license_key}}",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"xrechnung\",\n  \"invoice_number\": \"XR-2026-0042\",\n  \"issue_date\": \"2026-12-11\",\n  \"currency\": \"EUR\",\n  \"buyer_reference\": \"04011000-1234512345-06\",\n  \"payment_iban\": \"DE89370400440532013000\",\n  \"seller\": {\n    \"name\": \"Muster SaaS GmbH\",\n    \"vat\": \"DE136695976\",\n    \"country\": \"DE\",\n    \"contact\": {\n      \"name\": \"Max Mustermann\",\n      \"phone\": \"+4930123456\",\n      \"email\": \"billing@example.de\"\n    }\n  },\n  \"buyer\": {\n    \"name\": \"Freie Hansestadt Bremen\",\n    \"country\": \"DE\"\n  },\n  \"lines\": [\n    {\n      \"description\": \"Cloud API Enterprise\",\n      \"quantity\": 1,\n      \"unit_price\": 1000,\n      \"vat_rate\": 19\n    }\n  ]\n}"
+        },
+        "url": "{{base_url}}/v1/generate/facturx-xml"
+      }
+    },
     {
       "name": "Generate ISO 20022 SEPA Credit Transfer pain.001 XML",
       "request": {
