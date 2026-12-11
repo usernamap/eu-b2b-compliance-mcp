@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.5.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.6.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -15,6 +15,7 @@ Hosted, 100% deterministic + live-registry **European & French 2026 B2B Complian
 - **Official MCP Registry**: `tech.bltech/eu-b2b-compliance-api` — [Live Registry Listing](https://registry.modelcontextprotocol.io/v0/servers?search=tech.bltech)
 - **Glama Verified Connector**: https://glama.ai/mcp/connectors/tech.bltech/eu-b2b-compliance-api
 - **OpenAPI 3.1 Spec**: https://compliance.bltech.tech/openapi.json
+- **APIs.json Catalog (`v0.18`)**: https://compliance.bltech.tech/.well-known/apis.json
 - **LLM Reference**: https://compliance.bltech.tech/llms.txt · https://compliance.bltech.tech/llms-full.txt
 
 > **Documentation & Specification Repository Only (Pure-Web Service):** This repository hosts documentation, MCP manifests (`server.json`, `glama.json`), and sample payloads for the cloud-hosted API at `https://compliance.bltech.tech`. No local binary or CLI is distributed.
@@ -65,7 +66,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 - **French Factur-X 2026 / EN 16931 Error Decoder**: https://compliance.bltech.tech/fr/erreurs-factur-x-en16931
 - **31 European Country VAT Format & Live VIES Pages**: `/vat/fr`, `/vat/de`, `/vat/es`, `/vat/it`, `/vat/be`, `/vat/nl`, ... ([all 31 jurisdictions](https://compliance.bltech.tech/sitemap.xml))
 - **1-Call EU/FR B2B Supplier KYB & IBAN Fraud Check**: https://compliance.bltech.tech/tools/kyb-supplier · [Français](https://compliance.bltech.tech/fr/verification-fournisseur-kyb)
-- **Bulk CSV / List Batch Compliance Validator (5 Free -> 50–100 Paid)**: https://compliance.bltech.tech/tools/batch-validator
+- **Bulk CSV File Upload & Multi-Column Batch Compliance Validator (Stripe/Odoo/HubSpot CSV Auto-Detect · 5 Free -> 50–100 Paid)**: https://compliance.bltech.tech/tools/batch-validator
 - **Factur-X PDF/A-3 & Peppol UBL 2.1 EN 16931 Validator**: https://compliance.bltech.tech/tools/factur-x-validator
 - **Validateur Factur-X 2026 PDF/A-3 & XML EN 16931 (Français)**: https://compliance.bltech.tech/fr/validateur-factur-x
 - **31-Country EU VAT & Live VIES Article 138 Proof Generator**: https://compliance.bltech.tech/tools/eu-vat-vies · [Français](https://compliance.bltech.tech/fr/verification-tva-vies)
