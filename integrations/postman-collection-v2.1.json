@@ -16,6 +16,54 @@
   ],
   "item": [
     {
+      "name": "Stripe Billing -> Factur-X PDF/A-3 / UBL / XRechnung",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{POLAR_LICENSE_KEY}}",
+            "disabled": true
+          }
+        ],
+        "url": "{{BASE_URL}}/v1/convert/stripe-to-facturx",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stripe_invoice\": {\n    \"id\": \"in_demo_2026\",\n    \"object\": \"invoice\",\n    \"number\": \"STR-2026-0042\",\n    \"created\": 1796990400,\n    \"currency\": \"eur\",\n    \"customer_name\": \"ACME France SAS\",\n    \"customer_tax_ids\": [\n      {\n        \"type\": \"eu_vat\",\n        \"value\": \"FR22424761419\"\n      }\n    ],\n    \"lines\": {\n      \"data\": [\n        {\n          \"description\": \"SaaS Plan\",\n          \"quantity\": 1,\n          \"amount\": 29000,\n          \"tax_rates\": [\n            {\n              \"percentage\": 20,\n              \"inclusive\": false\n            }\n          ]\n        }\n      ]\n    }\n  },\n  \"target_format\": \"pdf_a3\",\n  \"seller\": {\n    \"name\": \"BLTECH SAS\",\n    \"siren\": \"732829320\",\n    \"country\": \"FR\",\n    \"iban\": \"FR7630006000011234567890189\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Batch Live EU VIES Art. 138 (EC Sales List / DES / ZM)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{POLAR_LICENSE_KEY}}",
+            "disabled": true
+          }
+        ],
+        "url": "{{BASE_URL}}/v1/validate/batch",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requester_vat\": \"FR22424761419\",\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"type\": \"vies\",\n      \"value\": \"DE136695976\"\n    },\n    {\n      \"id\": \"2\",\n      \"type\": \"vies\",\n      \"value\": \"BE0403199702\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
       "name": "Parse E-Invoice XML/PDF -> ERP JSON",
       "request": {
         "method": "POST",
