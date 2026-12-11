@@ -38,3 +38,5 @@ Use the hosted, stateless, zero-LLM Remote MCP server (`https://compliance.bltec
 
 - **Free Tier-0 Sandbox**: Zero signup (`12 req/min`, `25` live/KYB/PDF calls per 24h, `5` items/batch, `5` SEPA transfers/file).
 - **Production Keys**: Pass `Authorization: Bearer <POLAR_LICENSE_KEY>` (Indie `9 EUR/mo`, Prepaid 5k Pack `19 EUR` one-time, Starter `29 EUR/mo`, Scale `99 EUR/mo`) from https://compliance.bltech.tech/.
+
+- **SEPA Direct Debit `pain.008` + Creditor ID (`ICS` / `Gläubiger-ID`)**: `POST /v1/generate/sepa-pain008` (`generate_sepa_pain008`) & `POST /v1/validate/sepa-pain008` (`validate_sepa_pain008`) — EPC016-08 Mod-97-10 validation, CORE/B2B, FRST/RCUR/OOFF/FNAL, cent-exact CtrlSum.

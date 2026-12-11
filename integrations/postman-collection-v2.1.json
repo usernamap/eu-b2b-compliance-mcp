@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 API (v2.7.0)",
+    "name": "EU/FR 2026 B2B Compliance, Factur-X, Peppol & SEPA API (v2.12.0 \u2014 25 Endpoints)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -467,6 +467,60 @@
           "raw": "{\n  \"identifier\": \"BE0403199702\",\n  \"requester_vat\": \"FR22424761419\"\n}"
         },
         "url": "{{baseUrl}}/v1/readiness/einvoice-2026"
+      }
+    },
+    {
+      "name": "POST /v1/generate/sepa-pain008 \u2014 ISO 20022 SEPA Direct Debit XML (.02/.08 CORE/B2B)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schema\": \"pain.008.001.02\",\n  \"scheme\": \"CORE\",\n  \"sequence_type\": \"RCUR\",\n  \"collection_date\": \"2026-12-20\",\n  \"creditor\": {\n    \"name\": \"BLTECH EI\",\n    \"iban\": \"FR7630006000011234567890189\",\n    \"creditor_id\": \"FR72ZZZ123456\"\n  },\n  \"debits\": [\n    {\n      \"debtor_name\": \"OVH SAS\",\n      \"debtor_iban\": \"FR7630001007941234567890185\",\n      \"mandate_id\": \"RUM-2026-001\",\n      \"mandate_date\": \"2026-01-15\",\n      \"amount\": 120.5,\n      \"remittance_info\": \"Abonnement SaaS Dec 2026\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/generate/sepa-pain008",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "generate",
+            "sepa-pain008"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST /v1/validate/sepa-pain008 \u2014 Pre-Flight SEPA Direct Debit & Creditor ID (ICS / Gl\u00e4ubiger-ID) Validator",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.008.001.02\"><!-- paste pain.008 XML --></Document>"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/validate/sepa-pain008",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "validate",
+            "sepa-pain008"
+          ]
+        }
       }
     }
   ]
