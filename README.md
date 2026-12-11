@@ -5,12 +5,12 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server and REST API (`v1.3.4`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.3.5`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
-- **Remote MCP Endpoint (`2025-03-26`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
+- **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
+- **A2A v0.3 Endpoint & Agent Card**: `https://compliance.bltech.tech/a2a` · https://compliance.bltech.tech/.well-known/agent.json
 - **MCP Server Card**: https://compliance.bltech.tech/.well-known/mcp.json
-- **A2A Agent Card**: https://compliance.bltech.tech/.well-known/agent.json
 - **Official MCP Registry**: `tech.bltech/eu-b2b-compliance-api` — [Live Registry Listing](https://registry.modelcontextprotocol.io/v0/servers?search=tech.bltech)
 - **Glama Verified Connector**: https://glama.ai/mcp/connectors/tech.bltech/eu-b2b-compliance-api
 - **OpenAPI 3.1 Spec**: https://compliance.bltech.tech/openapi.json
