@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.9.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.0.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -107,6 +107,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 - **GitHub Actions CI Gate (Validate Factur-X PDFs on PR)**: [`integrations/github-actions-facturx-ci.yml`](integrations/github-actions-facturx-ci.yml)
 
 ## Examples, Ecosystem, Security & Legal
+- Curated Pan-EU Peppol & E-Invoicing 2026 Hub (BE/FR/DE/PL/SEPA): https://github.com/usernamap/awesome-eu-peppol-einvoicing-2026
 - Curated France Factur-X 2026 Hub: https://github.com/usernamap/awesome-france-facturx-2026
 - cURL & JSON-RPC examples: [`examples/curl-examples.md`](examples/curl-examples.md)
 - Sample EN 16931 Factur-X CII invoice: [`examples/facturx-cii-sample.xml`](examples/facturx-cii-sample.xml)
