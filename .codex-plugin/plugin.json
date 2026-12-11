@@ -1,7 +1,7 @@
 {
   "name": "eu-b2b-compliance",
-  "version": "2.19.0",
-  "description": "Zero-install remote Streamable HTTP MCP server & Agent Skill (26 read-only tools) for 6 European e-invoice formats (Factur-X PDF/A-3, Peppol UBL, XRechnung 3.0, Italy FatturaPA v1.2, Poland KSeF FA(3), Spain Facturae 3.2.2), live INSEE/VIES/OpenPeppol checks, and ISO 20022 SEPA pain.001/pain.008/camt.053 XML.",
+  "version": "2.20.0",
+  "description": "Zero-install remote Streamable HTTP MCP server & Agent Skill (27 read-only tools) for 6 European e-invoice formats (Factur-X PDF/A-3, Peppol UBL, XRechnung 3.0, Italy FatturaPA v1.2, Poland KSeF FA(3), Spain Facturae 3.2.2), live INSEE/VIES/OpenPeppol checks, and ISO 20022 SEPA pain.001/pain.008/camt.053 XML.",
   "author": {
     "name": "BLTECH (Lucas Blanchard \u2014 EI)"
   },
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "EU B2B Compliance & Factur-X",
     "shortDescription": "Validate, parse & convert 6 EU e-invoice formats, live VIES/INSEE/Peppol & SEPA XML.",
-    "longDescription": "Deterministic zero-LLM remote MCP server (26 read-only tools) hosted at https://compliance.bltech.tech/mcp for EU/FR 2026 Factur-X PDF/A-3, Peppol BIS 3.0 UBL, German XRechnung 3.0, Italian FatturaPA v1.2, Polish KSeF FA(3), Spanish Facturae 3.2.2, live INSEE SIRENE, EU VIES Art. 138, OpenPeppol Directory, and ISO 20022 SEPA pain.001/pain.008/camt.053/camt.054 reconciliation.",
+    "longDescription": "Deterministic zero-LLM remote MCP server (27 read-only tools) hosted at https://compliance.bltech.tech/mcp for EU/FR 2026 Factur-X PDF/A-3, Peppol BIS 3.0 UBL, German XRechnung 3.0, Italian FatturaPA v1.2, Polish KSeF FA(3), Spanish Facturae 3.2.2, live INSEE SIRENE, EU VIES Art. 138, OpenPeppol Directory, and ISO 20022 SEPA pain.001/pain.008/camt.053/camt.054 reconciliation.",
     "developerName": "BLTECH (Lucas Blanchard \u2014 EI)",
     "category": "Finance",
     "capabilities": [

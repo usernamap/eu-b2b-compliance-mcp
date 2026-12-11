@@ -1,6 +1,6 @@
 {
   "name": "eu-b2b-compliance",
-  "version": "2.19.0",
+  "version": "2.20.0",
   "description": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 hosted remote MCP server (https://compliance.bltech.tech/mcp) + Agent Skill — zero local binary. Validates & converts Factur-X CII, Peppol BIS 3.0 UBL, German XRechnung 3.0, Hybrid PDF/A-3 + vector EPC SEPA QR, live OpenPeppol (BE 0208 / FR 0225 / EU-27), live EU VIES Art. 138, live French INSEE SIRENE, 31-country EU VAT, and ISO 20022 SEPA pain.001 XML.",
   "author": {
     "name": "BLTECH (Lucas Blanchard — EI)",
