@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "EU/FR 2026 B2B Compliance, Factur-X, Peppol & ISO 20022 SEPA API & Remote MCP",
+  "description": "Stateless zero-LLM REST OpenAPI 3.1 & Remote MCP API (26 read-only tools, 27 endpoints) for 6 European e-invoice formats (Factur-X PDF/A-3, Peppol UBL, XRechnung 3.0, FatturaPA v1.2, KSeF FA(3), Facturae 3.2.2), live INSEE/VIES/OpenPeppol lookups, and ISO 20022 SEPA pain.001/pain.008/camt.053.",
+  "folders": [
+    "examples",
+    "integrations",
+    "skills"
+  ],
+  "rules": [
+    "Always point REST requests to https://compliance.bltech.tech and Remote MCP clients to https://compliance.bltech.tech/mcp.",
+    "Zero runtime dependencies are required; standard fetch, urllib.request, curl, or net/http works directly without SDK packages.",
+    "Free Tier-0 sandbox requires no signup or API key (12 req/min, 25 live/generator calls per 24h); production keys use Authorization: Bearer YOUR_POLAR_KEY."
+  ]
+}
