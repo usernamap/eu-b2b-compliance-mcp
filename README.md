@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.2.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.3.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -50,6 +50,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Free Interactive Web Validators
 
+- **Bidirectional E-Invoice Converter (Peppol UBL 2.1 / XRechnung 3.0 ↔ Factur-X CII ↔ Printable Hybrid PDF/A-3 + EPC QR)**: https://compliance.bltech.tech/tools/ubl-to-facturx · [Français](https://compliance.bltech.tech/fr/convertir-ubl-factur-x) · [Deutsch XRechnung -> ZUGFeRD PDF](https://compliance.bltech.tech/de/xrechnung-zu-zugferd-pdf)
 - **Convert Any PDF (or JSON) -> Hybrid Factur-X PDF/A-3 (EN 16931)**: https://compliance.bltech.tech/tools/pdf-to-facturx · [Français](https://compliance.bltech.tech/fr/convertir-pdf-en-factur-x) · [Stripe Guide](https://compliance.bltech.tech/guides/stripe-to-facturx) · [ZUGFeRD DE](https://compliance.bltech.tech/de/zugferd-facturx-api)
 - **Live OpenPeppol Participant Lookup (BE 0208, FR 0225, EU 2026)**: https://compliance.bltech.tech/tools/peppol-lookup · [Français](https://compliance.bltech.tech/fr/verification-peppol) · [Belgium Peppol 2026](https://compliance.bltech.tech/be/peppol-2026-api)
 - **ISO 20022 SEPA Credit Transfer XML Generator (`pain.001.001.03` & `.09`)**: https://compliance.bltech.tech/tools/sepa-pain001 · [Français](https://compliance.bltech.tech/fr/generateur-sepa-xml-pain001)
@@ -75,10 +76,11 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Exposed MCP Capabilities (`2025-03-26`)
 
-### 19 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
+### 20 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
 
 | MCP Tool | REST Endpoint | Capability |
 |---|---|---|
+| `convert_einvoice_format` | `POST /v1/convert/einvoice` | **Bidirectional E-Invoice Format Converter**: Losslessly converts Peppol UBL 2.1, German XRechnung 3.0 (`BR-DE`), Factur-X CII, and Printable Hybrid PDF/A-3 (+ auto vector GiroCode/EPC SEPA QR preserving BIC + ISO 11649 `RF`/OGM references) in 1 call — also converts Hybrid PDF/A-3 -> Peppol UBL / XRechnung (`Accept: application/pdf` or `application/xml`) |
 | `verify_peppol_participant` | `POST /v1/verify/peppol` | **Live OpenPeppol Directory Lookup**: Resolves EU VAT, French SIREN (`0225`/`0002`), Belgian `0208`/`9925` enterprise IDs & company names -> exact Peppol BIS 3.0 UBL / Factur-X CII / CDV capabilities |
 | `embed_facturx_pdf` | `POST /v1/embed/facturx-pdf` | **Hybrid Factur-X PDF/A-3 Converter**: Embeds multi-VAT EN 16931 `factur-x.xml` + ISO 19005-3 XMP `pdfaid:part=3` into any existing PDF (classic `xref` & PDF 1.5+ XRef streams) OR generates a complete A4 hybrid PDF/A-3 (with optional scannable vector **EPC069-12 / GiroCode SEPA QR** via `include_epc_qr: true` & FR Art. L441-10 mentions) from JSON (`Accept: application/pdf`) |
 | `generate_epc_qr` | `POST /v1/generate/epc-qr` | **EPC069-12 / GiroCode SEPA Payment QR Generator**: Bank-scannable ISO/IEC 18004 ECC-M vector SVG (`Accept: image/svg+xml`) & EPC v002 payload with Mod-97-10 IBAN and ISO 11649 RF check |
@@ -112,6 +114,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 - **GitHub Actions CI Gate (Validate Factur-X PDFs on PR)**: [`integrations/github-actions-facturx-ci.yml`](integrations/github-actions-facturx-ci.yml)
 
 ## Examples, Ecosystem, Security & Legal
+- Curated Germany & DACH E-Rechnung 2026 Hub (XRechnung 3.0, ZUGFeRD 2.3, Leitweg-ID, GiroCode): https://github.com/usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026
 - Curated Pan-EU Peppol & E-Invoicing 2026 Hub (BE/FR/DE/PL/SEPA): https://github.com/usernamap/awesome-eu-peppol-einvoicing-2026
 - Curated France Factur-X 2026 Hub: https://github.com/usernamap/awesome-france-facturx-2026
 - cURL & JSON-RPC examples: [`examples/curl-examples.md`](examples/curl-examples.md)
