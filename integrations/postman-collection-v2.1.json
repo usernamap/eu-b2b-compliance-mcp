@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance, Factur-X, Peppol & SEPA API (v2.12.0 \u2014 25 Endpoints)",
-    "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
+    "name": "EU/FR 2026 B2B Compliance, Factur-X, Peppol & SEPA API (v2.13.0 \u2014 26 Endpoints)",
+    "description": "Zero-signup Tier-0 sandbox (12 req/min & 26 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -519,6 +519,33 @@
             "v1",
             "validate",
             "sepa-pain008"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST /v1/parse/sepa-camt \u2014 ISO 20022 CAMT.053 & CAMT.054 Bank Statement Reconciliation Parser",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:camt.053.001.08\"><!-- paste CAMT.053 or CAMT.054 XML --></Document>"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/parse/sepa-camt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "parse",
+            "sepa-camt"
           ]
         }
       }

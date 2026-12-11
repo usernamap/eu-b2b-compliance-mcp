@@ -40,3 +40,4 @@ Use the hosted, stateless, zero-LLM Remote MCP server (`https://compliance.bltec
 - **Production Keys**: Pass `Authorization: Bearer <POLAR_LICENSE_KEY>` (Indie `9 EUR/mo`, Prepaid 5k Pack `19 EUR` one-time, Starter `29 EUR/mo`, Scale `99 EUR/mo`) from https://compliance.bltech.tech/.
 
 - **SEPA Direct Debit `pain.008` + Creditor ID (`ICS` / `Gläubiger-ID`)**: `POST /v1/generate/sepa-pain008` (`generate_sepa_pain008`) & `POST /v1/validate/sepa-pain008` (`validate_sepa_pain008`) — EPC016-08 Mod-97-10 validation, CORE/B2B, FRST/RCUR/OOFF/FNAL, cent-exact CtrlSum.
+- **ISO 20022 Bank Statement Reconciliation (`camt.053` & `camt.054`)**: `POST /v1/parse/sepa-camt` (`parse_sepa_camt_to_json`) — stateless XML -> ERP JSON, OPBD/CLBD balance parity, auto-validated Belgian OGM / Swiss QRR / ISO 11649 RF refs.

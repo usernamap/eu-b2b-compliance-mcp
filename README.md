@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.12.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.13.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -143,8 +143,14 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 - Security disclosure: [`SECURITY.md`](SECURITY.md) & https://compliance.bltech.tech/.well-known/security.txt
 - Terms / Privacy (GDPR Art. 13) / Mentions Légales (LCEN): https://compliance.bltech.tech/terms · https://compliance.bltech.tech/privacy · https://compliance.bltech.tech/mentions-legales
 
-### New in v2.12.0 — ISO 20022 SEPA Direct Debit (`pain.008`) & EPC016-08 Creditor ID (`ICS` / `Gläubiger-ID`)
+### New in v2.13.0 — ISO 20022 SEPA Direct Debit (`pain.008`) & EPC016-08 Creditor ID (`ICS` / `Gläubiger-ID`)
 
 - **`POST /v1/generate/sepa-pain008`** (`generate_sepa_pain008`): Generate bank-ready ISO 20022 `pain.008.001.02` & `pain.008.001.08` Direct Debit XML (`CORE` / `B2B`, `FRST`/`RCUR`/`OOFF`/`FNAL`, Mandate `MndtId`/`DtOfSgntr`, cent-exact `CtrlSum`, EPC016-08 Mod-97-10 Creditor Identifier verification).
 - **`POST /v1/validate/sepa-pain008`** (`validate_sepa_pain008`): Pre-flight bank rejection checker for `pain.008` XML (raw `application/xml` or JSON, XXE fail-closed, Creditor ID Mod-97, IBANs, duplicate `EndToEndId`, EPC Latin charset fix suggestions).
 - **Interactive Web Tools (EN / FR / DE)**: [SEPA pain.008 Generator & Validator](https://compliance.bltech.tech/tools/sepa-pain008) · [Prélèvement SEPA XML FR](https://compliance.bltech.tech/fr/prelevement-sepa-xml-pain008) · [SEPA-Lastschrift XML DE](https://compliance.bltech.tech/de/sepa-lastschrift-xml-pain008).
+
+### New in v2.13.0 — ISO 20022 Bank Statement Reconciliation (`camt.053` & `camt.054`) + Live Status & Trust Center
+
+- **`POST /v1/parse/sepa-camt`** (`parse_sepa_camt_to_json`): Stateless parser for ISO 20022 `camt.053` bank statements and `camt.054` notifications (`.02`/`.04`/`.08`/`.10`) into ERP JSON with cent-exact `OPBD`/`CLBD` balance parity and automatic Belgian OGM, Swiss QRR & ISO 11649 RF reference validation.
+- **Interactive CAMT.053/054 Viewers & CSV Exporters (EN / FR / DE / NL)**: [EN Viewer](https://compliance.bltech.tech/tools/camt053-viewer) · [FR Lecteur](https://compliance.bltech.tech/fr/lecteur-camt053-xml) · [DE Viewer](https://compliance.bltech.tech/de/camt053-viewer-online) · [NL Lezer](https://compliance.bltech.tech/nl/camt053-lezer-belgie-nederland).
+- **Enterprise Status & Trust Center**: [https://compliance.bltech.tech/status](https://compliance.bltech.tech/status) — live 5-probe browser diagnostic, GDPR zero-retention & EU CRA pure-web posture.
