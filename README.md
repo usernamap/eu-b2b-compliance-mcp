@@ -110,12 +110,14 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 ---
 
 ## Ready-to-Import Integrations (Stripe/Node/Python/Make, n8n, Postman, GitHub Actions)
+- **AI Agents & IDE Recipes (Claude Code, Cursor, OpenAI Agents SDK, Vercel AI SDK, A2A v0.3)**: [`integrations/ai-agents-mcp-recipes.md`](integrations/ai-agents-mcp-recipes.md)
 - **Stripe / Node.js / Python / Make.com / Zapier -> Hybrid Factur-X PDF/A-3 Recipe**: [`integrations/stripe-node-python-make-facturx-pdf.md`](integrations/stripe-node-python-make-facturx-pdf.md)
 - **n8n Workflow (Factur-X 2026 PDF/A-3 + Supplier KYB)**: [`integrations/n8n-facturx-2026-and-kyb.json`](integrations/n8n-facturx-2026-and-kyb.json)
 - **Postman Collection v2.1 (All REST + MCP + A2A calls)**: [`integrations/postman-collection-v2.1.json`](integrations/postman-collection-v2.1.json)
 - **GitHub Actions CI Gate (Validate Factur-X PDFs on PR)**: [`integrations/github-actions-facturx-ci.yml`](integrations/github-actions-facturx-ci.yml)
 
 ## Examples, Ecosystem, Security & Legal
+- Curated Belgium Peppol 2026 Hub (`0208`/`9925`, OGM/VCS, UBL 2.1, SEPA): https://github.com/usernamap/awesome-belgium-peppol-2026
 - Curated Germany & DACH E-Rechnung 2026 Hub (XRechnung 3.0, ZUGFeRD 2.3, Leitweg-ID, GiroCode): https://github.com/usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026
 - Curated Pan-EU Peppol & E-Invoicing 2026 Hub (BE/FR/DE/PL/SEPA): https://github.com/usernamap/awesome-eu-peppol-einvoicing-2026
 - Curated France Factur-X 2026 Hub: https://github.com/usernamap/awesome-france-facturx-2026
