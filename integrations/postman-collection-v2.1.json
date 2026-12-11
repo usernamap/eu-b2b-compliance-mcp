@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v1.6.0)",
+    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v1.7.0)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -9,6 +9,18 @@
     { "key": "polarLicenseKey", "value": "" }
   ],
   "item": [
+    {
+      "name": "Convert JSON or PDF -> Hybrid Factur-X PDF/A-3 (EN 16931)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/v1/embed/facturx-pdf",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"invoice\": {\n    \"invoice_number\": \"FAC-2026-0099\",\n    \"issue_date\": \"2026-12-11\",\n    \"currency\": \"EUR\",\n    \"payment_iban\": \"FR7630006000011234567890189\",\n    \"seller\": { \"name\": \"BLTECH EI\", \"siren\": \"941680472\", \"country\": \"FR\", \"city\": \"Paris\", \"postal_code\": \"75001\" },\n    \"buyer\": { \"name\": \"OVH SAS\", \"siren\": \"424761419\", \"country\": \"FR\", \"city\": \"Roubaix\", \"postal_code\": \"59100\" },\n    \"lines\": [{ \"description\": \"EU B2B Compliance Scale Plan\", \"quantity\": 1, \"unit_price\": 99, \"vat_rate\": 20 }]\n  }\n}"
+        }
+      }
+    },
     {
       "name": "Generate EN 16931 Factur-X CII / Peppol UBL XML from JSON",
       "request": {
@@ -94,7 +106,7 @@
       }
     },
     {
-      "name": "Remote MCP tools/list (13 Read-Only Tools)",
+      "name": "Remote MCP tools/list (15 Read-Only Tools)",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
