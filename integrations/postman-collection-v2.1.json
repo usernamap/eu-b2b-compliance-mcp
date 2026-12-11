@@ -1,19 +1,130 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v1.9.0)",
+    "name": "EU/FR/BE/DE 2026 B2B Compliance & Factur-X API (v2.1.0)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "https://compliance.bltech.tech" },
-    { "key": "polarLicenseKey", "value": "" }
+    {
+      "key": "baseUrl",
+      "value": "https://compliance.bltech.tech"
+    },
+    {
+      "key": "polarLicenseKey",
+      "value": ""
+    }
   ],
   "item": [
+    {
+      "name": "Generate ISO 20022 SEPA Credit Transfer pain.001 XML",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{polar_license_key}}",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schema\": \"pain.001.001.03\",\n  \"execution_date\": \"2026-12-15\",\n  \"debtor\": {\n    \"name\": \"BLTECH EI\",\n    \"iban\": \"FR7630006000011234567890189\",\n    \"bic\": \"AGRIFRPP\"\n  },\n  \"transfers\": [\n    {\n      \"creditor_name\": \"OVH SAS\",\n      \"creditor_iban\": \"FR7630001007941234567890185\",\n      \"amount\": 118.8,\n      \"remittance_info\": \"FAC-2026-210\"\n    }\n  ]\n}"
+        },
+        "url": "{{base_url}}/v1/generate/sepa-pain001"
+      }
+    },
+    {
+      "name": "Generate Hybrid Factur-X PDF/A-3 + Embedded Vector EPC SEPA QR",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/pdf"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{polar_license_key}}",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"include_epc_qr\": true,\n  \"invoice\": {\n    \"invoice_number\": \"INV-2026-210\",\n    \"issue_date\": \"2026-12-11\",\n    \"currency\": \"EUR\",\n    \"payment_iban\": \"FR7630006000011234567890189\",\n    \"payment_bic\": \"AGRIFRPP\",\n    \"seller\": {\n      \"name\": \"BLTECH EI\",\n      \"siren\": \"732829320\",\n      \"country\": \"FR\"\n    },\n    \"buyer\": {\n      \"name\": \"ACME BELGIUM NV\",\n      \"vat\": \"BE0403199702\",\n      \"country\": \"BE\"\n    },\n    \"lines\": [\n      {\n        \"description\": \"B2B SaaS Scale\",\n        \"quantity\": 1,\n        \"unit_price\": 990,\n        \"vat_rate\": 20\n      }\n    ]\n  }\n}"
+        },
+        "url": "{{base_url}}/v1/embed/facturx-pdf"
+      }
+    },
+    {
+      "name": "Live OpenPeppol Participant Lookup (BE 0208 / FR 0225 / EU)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{polar_license_key}}",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vat\": \"BE0403199702\"\n}"
+        },
+        "url": "{{base_url}}/v1/verify/peppol"
+      }
+    },
+    {
+      "name": "Generate EPC069-12 / GiroCode SEPA Payment QR (Vector SVG)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "image/svg+xml"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{polar_license_key}}",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"beneficiary_name\": \"BLTECH EI\",\n  \"iban\": \"FR7630006000011234567890189\",\n  \"bic\": \"AGRIFRPP\",\n  \"amount_eur\": 1200.0,\n  \"remittance_text\": \"Facture INV-2026-210\"\n}"
+        },
+        "url": "{{base_url}}/v1/generate/epc-qr"
+      }
+    },
     {
       "name": "Live OpenPeppol Participant & Capability Lookup (BE 0208 / FR 0225)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/verify/peppol",
         "body": {
           "mode": "raw",
@@ -25,7 +136,12 @@
       "name": "Generate ISO 20022 SEPA Credit Transfer XML (pain.001)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/generate/sepa-pain001",
         "body": {
           "mode": "raw",
@@ -37,7 +153,12 @@
       "name": "Convert JSON or PDF -> Hybrid Factur-X PDF/A-3 (EN 16931)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/embed/facturx-pdf",
         "body": {
           "mode": "raw",
@@ -49,7 +170,12 @@
       "name": "Generate EN 16931 Factur-X CII / Peppol UBL XML from JSON",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/generate/facturx-xml",
         "body": {
           "mode": "raw",
@@ -61,7 +187,12 @@
       "name": "1-Call EU/FR Supplier KYB (INSEE + VIES Art. 138 + IBAN)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/kyb/eu-supplier",
         "body": {
           "mode": "raw",
@@ -73,7 +204,12 @@
       "name": "Live EU Commission VIES (Art. 138 Consultation Number)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/verify/eu-vies",
         "body": {
           "mode": "raw",
@@ -85,7 +221,12 @@
       "name": "Live French INSEE SIRENE Active Status",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/enrich/fr-company",
         "body": {
           "mode": "raw",
@@ -97,7 +238,12 @@
       "name": "31-Country European VAT Offline Math",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/validate/vat",
         "body": {
           "mode": "raw",
@@ -109,7 +255,12 @@
       "name": "ISO 13616 SEPA IBAN & BIC",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/validate/iban",
         "body": {
           "mode": "raw",
@@ -121,7 +272,12 @@
       "name": "Atomic Batch Validator (5 Free / 50-100 Paid)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/v1/validate/batch",
         "body": {
           "mode": "raw",
@@ -133,7 +289,12 @@
       "name": "Remote MCP tools/list (17 Read-Only Tools)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/mcp",
         "body": {
           "mode": "raw",
@@ -145,7 +306,12 @@
       "name": "A2A v0.3 message/send (1-Call KYB Agent)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/a2a",
         "body": {
           "mode": "raw",

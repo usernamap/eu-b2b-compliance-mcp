@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.0.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.1.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -53,6 +53,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 - **Convert Any PDF (or JSON) -> Hybrid Factur-X PDF/A-3 (EN 16931)**: https://compliance.bltech.tech/tools/pdf-to-facturx · [Français](https://compliance.bltech.tech/fr/convertir-pdf-en-factur-x) · [Stripe Guide](https://compliance.bltech.tech/guides/stripe-to-facturx) · [ZUGFeRD DE](https://compliance.bltech.tech/de/zugferd-facturx-api)
 - **Live OpenPeppol Participant Lookup (BE 0208, FR 0225, EU 2026)**: https://compliance.bltech.tech/tools/peppol-lookup · [Français](https://compliance.bltech.tech/fr/verification-peppol) · [Belgium Peppol 2026](https://compliance.bltech.tech/be/peppol-2026-api)
 - **ISO 20022 SEPA Credit Transfer XML Generator (`pain.001.001.03` & `.09`)**: https://compliance.bltech.tech/tools/sepa-pain001 · [Français](https://compliance.bltech.tech/fr/generateur-sepa-xml-pain001)
+- **EPC069-12 / GiroCode SEPA Payment QR Code Generator (Vector SVG + PDF/A-3)**: https://compliance.bltech.tech/tools/epc-sepa-qr · [Français](https://compliance.bltech.tech/fr/generateur-qr-code-sepa-epc) · [Deutsch / GiroCode](https://compliance.bltech.tech/de/girocode-epc-qr-api)
 - **n8n / Make.com / Zapier Factur-X & SEPA Blueprint**: https://compliance.bltech.tech/guides/n8n-make-facturx-automation
 - **Zero-Trust Cryptographic Receipt Verifier (SHA-256 & HMAC)**: https://compliance.bltech.tech/tools/verify-receipt
 - **Generate EN 16931 Factur-X CII & Peppol UBL 2.1 XML (JSON -> XML)**: https://compliance.bltech.tech/tools/facturx-generator · [Français](https://compliance.bltech.tech/fr/generateur-factur-x)
@@ -72,12 +73,13 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Exposed MCP Capabilities (`2025-03-26`)
 
-### 17 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
+### 18 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
 
 | MCP Tool | REST Endpoint | Capability |
 |---|---|---|
 | `verify_peppol_participant` | `POST /v1/verify/peppol` | **Live OpenPeppol Directory Lookup**: Resolves EU VAT, French SIREN (`0225`/`0002`), Belgian `0208`/`9925` enterprise IDs & company names -> exact Peppol BIS 3.0 UBL / Factur-X CII / CDV capabilities |
-| `embed_facturx_pdf` | `POST /v1/embed/facturx-pdf` | **Hybrid Factur-X PDF/A-3 Converter**: Embeds multi-VAT EN 16931 `factur-x.xml` + ISO 19005-3 XMP `pdfaid:part=3` into any existing PDF (classic `xref` & PDF 1.5+ XRef streams) OR generates a complete A4 hybrid PDF/A-3 (incl. FR Art. L441-10 mentions) from JSON (`Accept: application/pdf`) |
+| `embed_facturx_pdf` | `POST /v1/embed/facturx-pdf` | **Hybrid Factur-X PDF/A-3 Converter**: Embeds multi-VAT EN 16931 `factur-x.xml` + ISO 19005-3 XMP `pdfaid:part=3` into any existing PDF (classic `xref` & PDF 1.5+ XRef streams) OR generates a complete A4 hybrid PDF/A-3 (with optional scannable vector **EPC069-12 / GiroCode SEPA QR** via `include_epc_qr: true` & FR Art. L441-10 mentions) from JSON (`Accept: application/pdf`) |
+| `generate_epc_qr` | `POST /v1/generate/epc-qr` | **EPC069-12 / GiroCode SEPA Payment QR Generator**: Bank-scannable ISO/IEC 18004 ECC-M vector SVG (`Accept: image/svg+xml`) & EPC v002 payload with Mod-97-10 IBAN and ISO 11649 RF check |
 | `generate_sepa_pain001` | `POST /v1/generate/sepa-pain001` | **ISO 20022 SEPA `pain.001.001.03` / `.09` Generator**: Bank-ready SEPA XML transfer batches (`5` Free / `50` Indie / `250` Paid) with Mod-97-10 IBAN check, EPC charset transliteration & cent-exact `CtrlSum` (`Accept: application/xml`) |
 | `verify_compliance_receipt` | `POST /v1/receipts/verify` | **Zero-Trust Receipt Verifier**: Cryptographically verifies full-payload SHA-256 integrity & constant-time server HMAC-SHA256 authenticity |
 | `generate_facturx_xml` | `POST /v1/generate/facturx-xml` | **JSON -> EN 16931 XML Generator**: Generates self-validated **Factur-X CII (`factur-x.xml`)** or **Peppol BIS 3.0 UBL 2.1** XML with cent-accurate `BR-CO-10/13/15/16` totals, auto FR VAT from SIREN & SHA-256 receipt |
@@ -92,7 +94,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 | `validate_facturx_xml` | `POST /v1/validate/facturx-xml` | Linear-time `O(N)` zero-ReDoS validator for **Factur-X CII & Peppol UBL 2.1** (EN 16931 `BR-16`, `BR-CO-10/13/15/16`, XXE fail-closed) |
 | `validate_facturx_pdf` | `POST /v1/validate/facturx-pdf` | Native zero-dependency **Factur-X / ZUGFeRD PDF/A-3** extractor (`application/pdf` or `pdf_base64`, `FlateDecode` zlib, `512 KiB` zip-bomb hard cap) + EN 16931 audit |
 | `calculate_fr_2026_fiscal` | `POST /v1/fiscal/fr-2026` | France 2026 Micro-BNC (25.8% SSI+CFP, Art. 293 E) vs SASU (PFU 31.4% / PUMa) |
-| `validate_batch` | `POST /v1/validate/batch` | Atomic multi-item deterministic compliance batch (`5` items Free Tier-0 / `100` items Paid) with single SHA-256 receipt |
+| `validate_batch` | `POST /v1/validate/batch` | Atomic multi-item compliance & live OpenPeppol readiness (`type: "peppol"`) batch (`5` items Free Tier-0 / `50` Indie / `100` Paid, up to `20` live Peppol/batch) with single SHA-256 receipt |
 
 ### 3 MCP Resources & 2 MCP Prompts
 - **Resources (`resources/list`, `resources/read`)**: `compliance://eu/factur-x-2026-rules`, `compliance://eu/vat-vies-art138-guide`, `compliance://eu/pricing-and-auth`.
