@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "tech.bltech/eu-b2b-compliance-api",
   "title": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 MCP",
-  "description": "EU/FR B2B KYB & Factur-X PDF/A-3 2026 compliance: SIREN, 31-country VAT, live VIES Art. 138, INSEE",
-  "version": "1.5.0",
+  "description": "EU/FR 2026 B2B KYB, Factur-X PDF/A-3 & EN 16931 XML generator: 31-country VAT, live VIES, INSEE",
+  "version": "1.6.0",
   "websiteUrl": "https://compliance.bltech.tech/",
   "repository": {
     "url": "https://github.com/usernamap/eu-b2b-compliance-mcp",

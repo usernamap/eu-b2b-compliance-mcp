@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.5.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.6.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -50,6 +50,9 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Free Interactive Web Validators
 
+- **Generate EN 16931 Factur-X CII & Peppol UBL 2.1 XML (JSON -> XML)**: https://compliance.bltech.tech/tools/facturx-generator · [Français](https://compliance.bltech.tech/fr/generateur-factur-x)
+- **French Factur-X 2026 / EN 16931 Error Decoder**: https://compliance.bltech.tech/fr/erreurs-factur-x-en16931
+- **31 European Country VAT Format & Live VIES Pages**: `/vat/fr`, `/vat/de`, `/vat/es`, `/vat/it`, `/vat/be`, `/vat/nl`, ... ([all 31 jurisdictions](https://compliance.bltech.tech/sitemap.xml))
 - **1-Call EU/FR B2B Supplier KYB & IBAN Fraud Check**: https://compliance.bltech.tech/tools/kyb-supplier · [Français](https://compliance.bltech.tech/fr/verification-fournisseur-kyb)
 - **Bulk CSV / List Batch Compliance Validator (5 Free -> 50–100 Paid)**: https://compliance.bltech.tech/tools/batch-validator
 - **Factur-X PDF/A-3 & Peppol UBL 2.1 EN 16931 Validator**: https://compliance.bltech.tech/tools/factur-x-validator
@@ -64,10 +67,11 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Exposed MCP Capabilities (`2025-03-26`)
 
-### 12 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
+### 13 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
 
 | MCP Tool | REST Endpoint | Capability |
 |---|---|---|
+| `generate_facturx_xml` | `POST /v1/generate/facturx-xml` | **JSON -> EN 16931 XML Generator**: Generates self-validated **Factur-X CII (`factur-x.xml`)** or **Peppol BIS 3.0 UBL 2.1** XML with cent-accurate `BR-CO-10/13/15/16` totals, auto FR VAT from SIREN & SHA-256 receipt |
 | `audit_eu_supplier_kyb` | `POST /v1/kyb/eu-supplier` | **1-Call KYB Gate**: Live INSEE SIRENE active/ceased + Live EU VIES Art. 138 `consultation_number` + SEPA IBAN country fraud check + `0–100` risk score |
 | `audit_facturx_2026` | `POST /v1/audit/facturx-2026` | **1-Call Factur-X 2026 Audit**: PDF/A-3 or XML + EN 16931 math + France Sept 2026 rules + live seller/buyer INSEE & VIES cross-verification |
 | `validate_siren` | `POST /v1/validate/siren` | French 9-digit SIREN (Luhn) + exact FR Intra-EU VAT derivation |
@@ -92,7 +96,8 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 - **Postman Collection v2.1 (All REST + MCP + A2A calls)**: [`integrations/postman-collection-v2.1.json`](integrations/postman-collection-v2.1.json)
 - **GitHub Actions CI Gate (Validate Factur-X PDFs on PR)**: [`integrations/github-actions-facturx-ci.yml`](integrations/github-actions-facturx-ci.yml)
 
-## Examples, Security & Legal
+## Examples, Ecosystem, Security & Legal
+- Curated France Factur-X 2026 Hub: https://github.com/usernamap/awesome-france-facturx-2026
 - cURL & JSON-RPC examples: [`examples/curl-examples.md`](examples/curl-examples.md)
 - Sample EN 16931 Factur-X CII invoice: [`examples/facturx-cii-sample.xml`](examples/facturx-cii-sample.xml)
 - Security disclosure: [`SECURITY.md`](SECURITY.md) & https://compliance.bltech.tech/.well-known/security.txt
