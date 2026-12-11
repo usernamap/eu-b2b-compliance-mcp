@@ -5,11 +5,12 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server and REST API (`v1.3.3`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server and REST API (`v1.3.4`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
 - **MCP Server Card**: https://compliance.bltech.tech/.well-known/mcp.json
+- **A2A Agent Card**: https://compliance.bltech.tech/.well-known/agent.json
 - **Official MCP Registry**: `tech.bltech/eu-b2b-compliance-api` — [Live Registry Listing](https://registry.modelcontextprotocol.io/v0/servers?search=tech.bltech)
 - **Glama Verified Connector**: https://glama.ai/mcp/connectors/tech.bltech/eu-b2b-compliance-api
 - **OpenAPI 3.1 Spec**: https://compliance.bltech.tech/openapi.json
@@ -57,7 +58,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Exposed MCP Capabilities (`2025-03-26`)
 
-### 8 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
+### 9 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
 
 | MCP Tool | REST Endpoint | Capability |
 |---|---|---|
@@ -69,6 +70,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 | `validate_iban` | `POST /v1/validate/iban` | ISO 13616 IBAN (75+ countries, Mod-97-10, rejects impossible 00/01/99) & ISO 9362 BIC |
 | `validate_facturx_xml` | `POST /v1/validate/facturx-xml` | Linear-time `O(N)` zero-ReDoS validator for **Factur-X CII & Peppol UBL 2.1** (EN 16931 `BR-16`, `BR-CO-10/13/15/16`, XXE fail-closed) |
 | `calculate_fr_2026_fiscal` | `POST /v1/fiscal/fr-2026` | France 2026 Micro-BNC (25.8% SSI+CFP, Art. 293 E) vs SASU (PFU 31.4% / PUMa) |
+| `validate_batch` | `POST /v1/validate/batch` | Atomic multi-item deterministic compliance batch (`5` items Free Tier-0 / `100` items Paid) with single SHA-256 receipt |
 
 ### 3 MCP Resources & 2 MCP Prompts
 - **Resources (`resources/list`, `resources/read`)**: `compliance://eu/factur-x-2026-rules`, `compliance://eu/vat-vies-art138-guide`, `compliance://eu/pricing-and-auth`.
