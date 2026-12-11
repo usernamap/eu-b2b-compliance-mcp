@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "tech.bltech/eu-b2b-compliance-api",
+  "title": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 MCP",
+  "description": "EU/FR B2B compliance: SIREN/SIRET, 31-country VAT, live VIES Art. 138, INSEE, IBAN & Factur-X XML",
+  "version": "1.3.2",
+  "websiteUrl": "https://compliance.bltech.tech/",
+  "repository": {
+    "url": "https://github.com/usernamap/eu-b2b-compliance-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://compliance.bltech.tech/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Polar License Key (Bearer EUB2BSTR-... or EUB2BSCL-...) for 100k-1M req/mo. Omit for free Tier-0 sandbox (30 req/min).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
