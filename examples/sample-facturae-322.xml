@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fe:Facturae xmlns:fe="http://www.facturae.gob.es/formato/Versiones/Facturaev3_2_2.xml">
+  <FileHeader><SchemaVersion>3.2.2</SchemaVersion></FileHeader>
+  <Parties>
+    <SellerParty><TaxIdentification><TaxIdentificationNumber>ESA58818501</TaxIdentificationNumber></TaxIdentification><LegalEntity><CorporateName>Madrid Cloud SA</CorporateName><AddressInSpain><Town>Madrid</Town><CountryCode>ESP</CountryCode></AddressInSpain></LegalEntity></SellerParty>
+    <BuyerParty><TaxIdentification><TaxIdentificationNumber>FR44732829320</TaxIdentificationNumber></TaxIdentification><LegalEntity><CorporateName>Paris Tech SAS</CorporateName><OverseasAddress><Town>Paris</Town><CountryCode>FRA</CountryCode></OverseasAddress></LegalEntity></BuyerParty>
+  </Parties>
+  <Invoices><Invoice>
+    <InvoiceHeader><InvoiceNumber>2026-0045</InvoiceNumber><InvoiceSeriesCode>ES</InvoiceSeriesCode><InvoiceClass>OO</InvoiceClass></InvoiceHeader>
+    <InvoiceIssueData><IssueDate>2026-12-11</IssueDate><InvoiceCurrencyCode>EUR</InvoiceCurrencyCode></InvoiceIssueData>
+    <TaxesOutputs><Tax><TaxRate>21.00</TaxRate><TaxableBase><TotalAmount>1000.00</TotalAmount></TaxableBase><TaxAmount><TotalAmount>210.00</TotalAmount></TaxAmount></Tax></TaxesOutputs>
+    <InvoiceTotals><TotalGrossAmountBeforeTaxes>1000.00</TotalGrossAmountBeforeTaxes><TotalTaxOutputs>210.00</TotalTaxOutputs><InvoiceTotal>1210.00</InvoiceTotal><TotalExecutableAmount>1210.00</TotalExecutableAmount></InvoiceTotals>
+    <Items><InvoiceLine><ItemDescription>API Compliance</ItemDescription><Quantity>1</Quantity><UnitPriceWithoutTax>1000.00</UnitPriceWithoutTax><TotalCost>1000.00</TotalCost><TaxesOutputs><Tax><TaxRate>21.00</TaxRate></Tax></TaxesOutputs></InvoiceLine></Items>
+  </Invoice></Invoices>
+</fe:Facturae>
