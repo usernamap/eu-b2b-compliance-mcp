@@ -5,12 +5,13 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.3.5`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.3.6`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
 - **A2A v0.3 Endpoint & Agent Card**: `https://compliance.bltech.tech/a2a` · https://compliance.bltech.tech/.well-known/agent.json
 - **MCP Server Card**: https://compliance.bltech.tech/.well-known/mcp.json
+- **Glama Ownership Manifest**: https://compliance.bltech.tech/.well-known/glama.json
 - **Official MCP Registry**: `tech.bltech/eu-b2b-compliance-api` — [Live Registry Listing](https://registry.modelcontextprotocol.io/v0/servers?search=tech.bltech)
 - **Glama Verified Connector**: https://glama.ai/mcp/connectors/tech.bltech/eu-b2b-compliance-api
 - **OpenAPI 3.1 Spec**: https://compliance.bltech.tech/openapi.json
@@ -47,12 +48,14 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Free Interactive Web Validators
 
+- **Bulk CSV / List Batch Compliance Validator (5 Free -> 100 Paid)**: https://compliance.bltech.tech/tools/batch-validator
 - **Factur-X CII & Peppol UBL 2.1 EN 16931 XML Validator**: https://compliance.bltech.tech/tools/factur-x-validator
 - **Validateur Factur-X 2026 EN 16931 (Français)**: https://compliance.bltech.tech/fr/validateur-factur-x
-- **31-Country EU VAT & Live VIES Article 138 Proof Generator**: https://compliance.bltech.tech/tools/eu-vat-vies
-- **French SIREN / SIRET -> FR Intra-EU VAT & Live INSEE SIRENE**: https://compliance.bltech.tech/tools/siren-tva
+- **31-Country EU VAT & Live VIES Article 138 Proof Generator**: https://compliance.bltech.tech/tools/eu-vat-vies · [Français](https://compliance.bltech.tech/fr/verification-tva-vies)
+- **French SIREN / SIRET -> FR Intra-EU VAT & Live INSEE SIRENE**: https://compliance.bltech.tech/tools/siren-tva · [Français](https://compliance.bltech.tech/fr/siren-tva-insee)
+- **Simulateur Fiscal France 2026 Micro-BNC 293 E vs SASU (Français)**: https://compliance.bltech.tech/fr/calculateur-micro-bnc-sasu-2026
 - **ISO 13616 SEPA IBAN & BIC/SWIFT Validator**: https://compliance.bltech.tech/tools/iban-validator
-- **Remote MCP Setup Guide**: https://compliance.bltech.tech/docs/mcp
+- **Remote MCP & A2A v0.3 Setup Guide**: https://compliance.bltech.tech/docs/mcp
 
 ---
 
