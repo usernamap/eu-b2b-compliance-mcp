@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.6.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.7.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -60,6 +60,8 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 ## Free Interactive Web Validators
 
 - **1-Call Pan-EU 2026 E-Invoicing Readiness Audit (Live INSEE GE/ETI vs PME + EU VIES Art. 138 + OpenPeppol Score 0–100 + CSV Batch)**: https://compliance.bltech.tech/tools/einvoice-readiness-2026 · [Français](https://compliance.bltech.tech/fr/test-eligibilite-facture-electronique-2026) · [Belgium](https://compliance.bltech.tech/be/peppol-readiness-check) · [Deutsch](https://compliance.bltech.tech/de/e-rechnung-check-2026)
+- **Universal E-Invoice Viewer & ERP JSON Parser (XML / Hybrid PDF/A-3 -> JSON & Readable Preview)**: https://compliance.bltech.tech/tools/einvoice-viewer · [Français](https://compliance.bltech.tech/fr/lecteur-factur-x-xml) · [Deutsch XRechnung Viewer](https://compliance.bltech.tech/de/xrechnung-viewer-online) · [Nederlands UBL Lezer](https://compliance.bltech.tech/nl/ubl-factuur-lezer)
+- **Dutch / Flemish Belgium 2026 Peppol & OGM Tools (NL)**: https://compliance.bltech.tech/nl/peppol-check-belgie · https://compliance.bltech.tech/nl/ogm-gestructureerde-mededeling
 - **Bidirectional E-Invoice Converter (Peppol UBL 2.1 / XRechnung 3.0 ↔ Factur-X CII ↔ Printable Hybrid PDF/A-3 + EPC QR)**: https://compliance.bltech.tech/tools/ubl-to-facturx · [Français](https://compliance.bltech.tech/fr/convertir-ubl-factur-x) · [Deutsch XRechnung -> ZUGFeRD PDF](https://compliance.bltech.tech/de/xrechnung-zu-zugferd-pdf)
 - **Convert Any PDF (or JSON) -> Hybrid Factur-X PDF/A-3 (EN 16931)**: https://compliance.bltech.tech/tools/pdf-to-facturx · [Français](https://compliance.bltech.tech/fr/convertir-pdf-en-factur-x) · [Stripe Guide](https://compliance.bltech.tech/guides/stripe-to-facturx) · [ZUGFeRD DE](https://compliance.bltech.tech/de/zugferd-facturx-api)
 - **Live OpenPeppol Participant Lookup (BE 0208, FR 0225, EU 2026)**: https://compliance.bltech.tech/tools/peppol-lookup · [Français](https://compliance.bltech.tech/fr/verification-peppol) · [Belgium Peppol 2026](https://compliance.bltech.tech/be/peppol-2026-api)

@@ -7,11 +7,12 @@ description: Deterministic + live-registry European & French 2026 B2B compliance
 
 Use the hosted, stateless, zero-LLM Remote MCP server (`https://compliance.bltech.tech/mcp`) or REST API (`https://compliance.bltech.tech/openapi.json`) whenever an application, ERP, SaaS billing pipeline, or AI agent needs deterministic validation, conversion, or official registry verification for European B2B invoicing and payments.
 
-## Quick Tool Routing (`22` Read-Only Tools)
+## Quick Tool Routing (`23` Read-Only Tools)
 
 | Task | MCP Tool | REST Endpoint |
 | :--- | :--- | :--- |
 | Audit any EU company's 2026 e-invoicing readiness (INSEE + VIES + OpenPeppol score 0–100) | `audit_einvoice_readiness_2026` | `POST /v1/readiness/einvoice-2026` |
+| Parse incoming Factur-X / Peppol UBL / XRechnung 3.0 XML or PDF/A-3 -> ERP JSON | `parse_einvoice_to_json` | `POST /v1/parse/einvoice` |
 | Convert Peppol UBL / XRechnung 3.0 ↔ Factur-X CII ↔ Hybrid PDF/A-3 (+ EPC QR) | `convert_einvoice_format` | `POST /v1/convert/einvoice` |
 | Embed `factur-x.xml` + ISO 19005-3 XMP into any PDF (or render from JSON) | `embed_facturx_pdf` | `POST /v1/embed/facturx-pdf` |
 | Extract & validate Factur-X / ZUGFeRD PDF/A-3 or EN 16931 XML (`BR-16`, `BR-CO-10..16`) | `validate_facturx_pdf` / `validate_facturx_xml` | `POST /v1/validate/facturx-pdf` / `/v1/validate/facturx-xml` |

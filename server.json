@@ -1,26 +1,26 @@
 {
-    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-    "name": "tech.bltech/eu-b2b-compliance-api",
-    "title": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 MCP",
-    "description": "EU/FR 2026 B2B KYB, hybrid Factur-X PDF/A-3 converter & EN 16931 API: 31-country VAT, VIES, INSEE",
-    "version": "2.6.0",
-    "websiteUrl": "https://compliance.bltech.tech/",
-    "repository": {
-        "url": "https://github.com/usernamap/eu-b2b-compliance-mcp",
-        "source": "github"
-    },
-    "remotes": [
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "tech.bltech/eu-b2b-compliance-api",
+  "title": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 MCP",
+  "description": "EU/FR 2026 B2B KYB, hybrid Factur-X PDF/A-3 converter & EN 16931 API: 31-country VAT, VIES, INSEE",
+  "version": "2.7.0",
+  "websiteUrl": "https://compliance.bltech.tech/",
+  "repository": {
+    "url": "https://github.com/usernamap/eu-b2b-compliance-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://compliance.bltech.tech/mcp",
+      "headers": [
         {
-            "type": "streamable-http",
-            "url": "https://compliance.bltech.tech/mcp",
-            "headers": [
-                {
-                    "name": "Authorization",
-                    "description": "Optional Polar License Key (Bearer EUB2BDEV-/EUB2BPK5-/EUB2BSTR-/EUB2BSCL-...) starting at 9 EUR/mo or 19 EUR prepaid pack. Omit for free Tier-0 sandbox.",
-                    "isRequired": false,
-                    "isSecret": true
-                }
-            ]
+          "name": "Authorization",
+          "description": "Optional Polar License Key (Bearer EUB2BDEV-/EUB2BPK5-/EUB2BSTR-/EUB2BSCL-...) starting at 9 EUR/mo or 19 EUR prepaid pack. Omit for free Tier-0 sandbox.",
+          "isRequired": false,
+          "isSecret": true
         }
-    ]
+      ]
+    }
+  ]
 }

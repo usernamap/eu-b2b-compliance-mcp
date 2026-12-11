@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR/BE/DE 2026 B2B Compliance & Factur-X API (v2.5.0)",
+    "name": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 API (v2.7.0)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -15,6 +15,33 @@
     }
   ],
   "item": [
+    {
+      "name": "Parse E-Invoice XML/PDF -> ERP JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/v1/parse/einvoice",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "parse",
+            "einvoice"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"xml\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><Invoice xmlns=\\\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\\\" xmlns:cac=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\\\" xmlns:cbc=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\\\"><cbc:ID>BE-2026-0881</cbc:ID><cbc:IssueDate>2026-12-11</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyTaxScheme><cbc:CompanyID>BE0403199702</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Vlaanderen SaaS NV</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyTaxScheme><cbc:CompanyID>BE0403227515</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Gent Logistics BV</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID=\\\"EUR\\\">105.00</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">500.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\\\"EUR\\\">500.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\\\"EUR\\\">605.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\\\"EUR\\\">605.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\\\"C62\\\">5</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">500.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Peppol Pack</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\\\"EUR\\\">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>\"\n}"
+        }
+      }
+    },
     {
       "name": "Validate / Generate EU Payment Ref (BE OGM, DE Leitweg-ID, ISO 11649 RF, CH QRR)",
       "request": {
