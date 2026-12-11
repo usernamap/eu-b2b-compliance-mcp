@@ -1,6 +1,6 @@
 ---
 name: eu-einvoicing-en16931-compliance
-description: Deterministic + live-registry European & French 2026 B2B compliance workflows via hosted Streamable HTTP MCP (https://compliance.bltech.tech/mcp): Pan-EU 2026 E-Invoicing Readiness (INSEE + VIES + OpenPeppol), Factur-X / ZUGFeRD / Peppol BIS 3.0 UBL / German XRechnung 3.0 validation & bidirectional conversion, Hybrid PDF/A-3 + EPC069-12 SEPA QR embedding, ISO 20022 SEPA pain.001 generation & pre-flight bank validation, 31-country EU VAT math, and signed SHA-256 receipts.
+description: "Deterministic and live-registry Pan-EU 2026 B2B compliance workflows via hosted Streamable HTTP MCP (https://compliance.bltech.tech/mcp): 6-format EU e-invoice parsing & conversion (Factur-X/ZUGFeRD PDF/A-3, Peppol BIS 3.0 UBL, German XRechnung 3.0, Italian FatturaPA v1.2, Polish KSeF FA(2)/FA(3), Spanish Facturae 3.2.2), ISO 20022 SEPA pain.001/pain.008/CAMT.053 reconciliation, live INSEE SIRENE, EU VIES Art. 138 consultation proofs, and OpenPeppol reachability."
 ---
 
 # EU & France 2026 B2B E-Invoicing, Peppol & SEPA Compliance
