@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.9.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.10.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -23,6 +23,8 @@ Hosted, 100% deterministic + live-registry **European & French 2026 B2B Complian
 ---
 
 ## Quick Connect (Zero Signup Free Tier-0 Sandbox)
+
+- **[Install in Cursor (1 Click)](cursor://anysphere.cursor-deeplink/mcp/install?name=eu-b2b-compliance&config=eyJ0eXBlIjogImh0dHAiLCAidXJsIjogImh0dHBzOi8vY29tcGxpYW5jZS5ibHRlY2gudGVjaC9tY3AifQ%3D%3D)** · **[Install in VS Code (1 Click)](vscode:mcp/install?%7B%22name%22%3A%20%22eu-b2b-compliance%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A//compliance.bltech.tech/mcp%22%7D)** · **[Live Browser MCP Handshake Tester](https://compliance.bltech.tech/docs/mcp)** · **[LobeChat Plugin Manifest](https://compliance.bltech.tech/.well-known/lobe-plugin.json)**
 
 Add to **Claude Desktop**, **Cursor**, **Windsurf**, **VS Code**, **Antigravity**, or any **MCP `2025-03-26` Streamable HTTP** client:
 

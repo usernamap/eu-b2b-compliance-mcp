@@ -3,7 +3,7 @@
   "name": "tech.bltech/eu-b2b-compliance-api",
   "title": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 MCP",
   "description": "EU/FR 2026 B2B KYB, hybrid Factur-X PDF/A-3 converter & EN 16931 API: 31-country VAT, VIES, INSEE",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "websiteUrl": "https://compliance.bltech.tech/",
   "repository": {
     "url": "https://github.com/usernamap/eu-b2b-compliance-mcp",
