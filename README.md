@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.10.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.11.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -74,6 +74,8 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 - **Belgian OGM/VCS (`+++XXX/XXXX/XXXXX+++` Mod-97) & EU Payment References (ISO 11649 `RF`, Swiss `QRR`)**: https://compliance.bltech.tech/be/ogm-vcs-peppol-api · https://compliance.bltech.tech/tools/eu-payment-references
 - **n8n / Make.com / Zapier Factur-X & SEPA Blueprint**: https://compliance.bltech.tech/guides/n8n-make-facturx-automation
 - **Zero-Trust Cryptographic Receipt Verifier (SHA-256 & HMAC)**: https://compliance.bltech.tech/tools/verify-receipt
+- **Generate EN 16931 Credit Notes (TypeCode 381 + BT-25 Preceding Ref)**: https://compliance.bltech.tech/tools/credit-note-generator · [Français Avoir](https://compliance.bltech.tech/fr/generateur-avoir-factur-x) · [Deutsch Gutschrift](https://compliance.bltech.tech/de/gutschrift-xrechnung-api)
+- **ERP & Banking Integration Guides (Qonto/Shine, DATEV, Odoo/Exact)**: https://compliance.bltech.tech/fr/sepa-pain001-qonto-shine-api · https://compliance.bltech.tech/de/datev-xrechnung-zugferd-api · https://compliance.bltech.tech/be/odoo-exact-peppol-api
 - **Generate EN 16931 Factur-X CII & Peppol UBL 2.1 XML (JSON -> XML)**: https://compliance.bltech.tech/tools/facturx-generator · [Français](https://compliance.bltech.tech/fr/generateur-factur-x)
 - **French Factur-X 2026 / EN 16931 Error Decoder**: https://compliance.bltech.tech/fr/erreurs-factur-x-en16931
 - **31 European Country VAT Format & Live VIES Pages**: `/vat/fr`, `/vat/de`, `/vat/es`, `/vat/it`, `/vat/be`, `/vat/nl`, ... ([all 31 jurisdictions](https://compliance.bltech.tech/sitemap.xml))
