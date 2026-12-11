@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v1.8.0)",
+    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v1.9.0)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -9,6 +9,18 @@
     { "key": "polarLicenseKey", "value": "" }
   ],
   "item": [
+    {
+      "name": "Live OpenPeppol Participant & Capability Lookup (BE 0208 / FR 0225)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/v1/verify/peppol",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vat\": \"BE0403199702\"\n}"
+        }
+      }
+    },
     {
       "name": "Generate ISO 20022 SEPA Credit Transfer XML (pain.001)",
       "request": {
@@ -118,7 +130,7 @@
       }
     },
     {
-      "name": "Remote MCP tools/list (16 Read-Only Tools)",
+      "name": "Remote MCP tools/list (17 Read-Only Tools)",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
