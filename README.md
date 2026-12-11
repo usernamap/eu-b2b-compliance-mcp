@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.4.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v1.5.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -36,11 +36,13 @@ Add to **Claude Desktop**, **Cursor**, **Windsurf**, **VS Code**, **Antigravity*
 }
 ```
 
-### Production High-Volume Auth (Polar License Keys)
+### Production Auth (Instant Polar License Keys — EUR excl. VAT)
 
-- **Tier-0 Free Sandbox**: `0 EUR/mo` · `30 req/min` per IP · Zero signup.
-- **Starter (`29 EUR/mo HT`)**: `100,000 req/mo` · Instant Polar License Key (`EUB2BSTR-...`) — [Subscribe via Polar](https://buy.polar.sh/polar_cl_VUulhznEgTHoizRs8hsVz7QxNB8Mj6J1MOesE0C6XFK)
-- **Scale (`99 EUR/mo HT`)**: `1,000,000 req/mo` · Instant Polar License Key (`EUB2BSCL-...`) — [Subscribe via Polar](https://buy.polar.sh/polar_cl_ka0kM1WKUXIdRJxsQmnPtJ6Hgy3m9gO8kSs0e137kmS)
+- **Tier-0 Free Sandbox**: `0 EUR/mo` · `12 req/min` & `25 live/KYB calls/24h` per IP · Zero signup.
+- **Indie Dev (`9 EUR/mo HT`)**: `10,000 req/mo` · `50` items/batch · Polar Key (`EUB2BDEV-...`) — [Subscribe Indie](https://buy.polar.sh/polar_cl_X7WOmiqRPzBi8Eh63LsTLugGPVlUGUFxkHzya35akp1)
+- **Prepaid 5k Pack (`19 EUR HT` One-Time — Zero Subscription)**: `5,000` prepaid calls · `100` items/batch · Polar Key (`EUB2BPK5-...`) — [Buy 5k Pack](https://buy.polar.sh/polar_cl_3P19e7hGRDNtCfRdCD0gyBUos6TlhoNimgWyz0g0B7z)
+- **Starter (`29 EUR/mo HT`)**: `100,000 req/mo` · `100` items/batch · Polar Key (`EUB2BSTR-...`) — [Subscribe Starter](https://buy.polar.sh/polar_cl_VUulhznEgTHoizRs8hsVz7QxNB8Mj6J1MOesE0C6XFK)
+- **Scale (`99 EUR/mo HT`)**: `1,000,000 req/mo` · `100` items/batch · Polar Key (`EUB2BSCL-...`) — [Subscribe Scale](https://buy.polar.sh/polar_cl_ka0kM1WKUXIdRJxsQmnPtJ6Hgy3m9gO8kSs0e137kmS)
 
 Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key`).
 
@@ -48,7 +50,8 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Free Interactive Web Validators
 
-- **Bulk CSV / List Batch Compliance Validator (5 Free -> 100 Paid)**: https://compliance.bltech.tech/tools/batch-validator
+- **1-Call EU/FR B2B Supplier KYB & IBAN Fraud Check**: https://compliance.bltech.tech/tools/kyb-supplier · [Français](https://compliance.bltech.tech/fr/verification-fournisseur-kyb)
+- **Bulk CSV / List Batch Compliance Validator (5 Free -> 50–100 Paid)**: https://compliance.bltech.tech/tools/batch-validator
 - **Factur-X PDF/A-3 & Peppol UBL 2.1 EN 16931 Validator**: https://compliance.bltech.tech/tools/factur-x-validator
 - **Validateur Factur-X 2026 PDF/A-3 & XML EN 16931 (Français)**: https://compliance.bltech.tech/fr/validateur-factur-x
 - **31-Country EU VAT & Live VIES Article 138 Proof Generator**: https://compliance.bltech.tech/tools/eu-vat-vies · [Français](https://compliance.bltech.tech/fr/verification-tva-vies)
@@ -61,10 +64,12 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Exposed MCP Capabilities (`2025-03-26`)
 
-### 10 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
+### 12 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`)
 
 | MCP Tool | REST Endpoint | Capability |
 |---|---|---|
+| `audit_eu_supplier_kyb` | `POST /v1/kyb/eu-supplier` | **1-Call KYB Gate**: Live INSEE SIRENE active/ceased + Live EU VIES Art. 138 `consultation_number` + SEPA IBAN country fraud check + `0–100` risk score |
+| `audit_facturx_2026` | `POST /v1/audit/facturx-2026` | **1-Call Factur-X 2026 Audit**: PDF/A-3 or XML + EN 16931 math + France Sept 2026 rules + live seller/buyer INSEE & VIES cross-verification |
 | `validate_siren` | `POST /v1/validate/siren` | French 9-digit SIREN (Luhn) + exact FR Intra-EU VAT derivation |
 | `validate_siret` | `POST /v1/validate/siret` | French 14-digit SIRET (Luhn + official INSEE La Poste HQ & post-2012 mod-5 rule) |
 | `validate_eu_vat` | `POST /v1/validate/vat` | Offline check-digit validation across **31/31** European jurisdictions (EU-27 + XI + GB + CH + NO) |
@@ -81,6 +86,11 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 - **Prompts (`prompts/list`, `prompts/get`)**: `audit_eu_b2b_supplier`, `audit_facturx_invoice`.
 
 ---
+
+## Ready-to-Import Integrations (n8n, Postman, GitHub Actions)
+- **n8n Workflow (Factur-X 2026 PDF/A-3 + Supplier KYB)**: [`integrations/n8n-facturx-2026-and-kyb.json`](integrations/n8n-facturx-2026-and-kyb.json)
+- **Postman Collection v2.1 (All REST + MCP + A2A calls)**: [`integrations/postman-collection-v2.1.json`](integrations/postman-collection-v2.1.json)
+- **GitHub Actions CI Gate (Validate Factur-X PDFs on PR)**: [`integrations/github-actions-facturx-ci.yml`](integrations/github-actions-facturx-ci.yml)
 
 ## Examples, Security & Legal
 - cURL & JSON-RPC examples: [`examples/curl-examples.md`](examples/curl-examples.md)

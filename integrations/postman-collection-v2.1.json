@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v1.5.0)",
+    "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://compliance.bltech.tech" },
+    { "key": "polarLicenseKey", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1-Call EU/FR Supplier KYB (INSEE + VIES Art. 138 + IBAN)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/v1/kyb/eu-supplier",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"424761419\",\n  \"iban\": \"FR7630006000011234567890189\",\n  \"requester_vat\": \"FR22424761419\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Live EU Commission VIES (Art. 138 Consultation Number)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/v1/verify/eu-vies",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vat\": \"FR22424761419\",\n  \"requester_vat\": \"FR22424761419\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Live French INSEE SIRENE Active Status",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/v1/enrich/fr-company",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"424761419\"\n}"
+        }
+      }
+    },
+    {
+      "name": "31-Country European VAT Offline Math",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/v1/validate/vat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vat\": \"DE136695976\",\n  \"supplier_country\": \"FR\"\n}"
+        }
+      }
+    },
+    {
+      "name": "ISO 13616 SEPA IBAN & BIC",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/v1/validate/iban",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"iban\": \"FR7630006000011234567890189\",\n  \"bic\": \"AGRIFRPP\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Atomic Batch Validator (5 Free / 50-100 Paid)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/v1/validate/batch",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    { \"id\": \"1\", \"type\": \"siren\", \"value\": \"732829320\" },\n    { \"id\": \"2\", \"type\": \"vat\", \"value\": \"DE136695976\" },\n    { \"id\": \"3\", \"type\": \"iban\", \"value\": \"FR7630006000011234567890189\" }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Remote MCP tools/list (12 Read-Only Tools)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/mcp",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+        }
+      }
+    },
+    {
+      "name": "A2A v0.3 message/send (1-Call KYB Agent)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/a2a",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"a2a-1\",\n  \"method\": \"message/send\",\n  \"params\": {\n    \"message\": {\n      \"role\": \"user\",\n      \"parts\": [{ \"kind\": \"data\", \"data\": { \"tool\": \"validate_siren\", \"arguments\": { \"siren\": \"732829320\" } } }]\n    }\n  }\n}"
+        }
+      }
+    }
+  ]
+}

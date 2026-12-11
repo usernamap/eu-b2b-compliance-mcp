@@ -1,0 +1,34 @@
+name: Factur-X 2026 & EN 16931 Invoice CI Gate
+
+on:
+  pull_request:
+    paths:
+      - "invoices/**/*.pdf"
+      - "invoices/**/*.xml"
+
+jobs:
+  validate-facturx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Audit Factur-X PDF/A-3 Invoices via EU B2B Compliance API
+        env:
+          # Optional Polar License Key for > 25 live audits/24h (from 9 EUR/mo or 19 EUR 5k pack)
+          COMPLIANCE_API_KEY: ${{ secrets.COMPLIANCE_API_KEY }}
+        run: |
+          set -euo pipefail
+          AUTH_HEADER=()
+          if [ -n "${COMPLIANCE_API_KEY:-}" ]; then
+            AUTH_HEADER=(-H "Authorization: Bearer ${COMPLIANCE_API_KEY}")
+          fi
+          for pdf in invoices/**/*.pdf; do
+            [ -e "$pdf" ] || continue
+            echo "Validating $pdf ..."
+            RES=$(curl -fsS -X POST "https://compliance.bltech.tech/v1/validate/facturx-pdf" \
+              -H "Content-Type: application/pdf" \
+              "${AUTH_HEADER[@]}" \
+              --data-binary "@${pdf}")
+            echo "$RES" | jq '{valid, syntax, embedded_filename, en16931_errors, receipt: .receipt.receipt_sha256}'
+            echo "$RES" | jq -e '.valid == true' > /dev/null
+          done
