@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="http://www.ebinterface.at/schema/6p1/" InvoiceCurrency="EUR" DocumentType="Invoice">
+  <InvoiceNumber>AT-2026-0610</InvoiceNumber>
+  <InvoiceDate>2026-12-11</InvoiceDate>
+  <Biller><VATIdentificationNumber>ATU13585627</VATIdentificationNumber><Address><Name>AlpenTech Software GmbH</Name><ZIP>1010</ZIP><Town>Wien</Town><Country CountryCode="AT">Austria</Country></Address></Biller>
+  <InvoiceRecipient><VATIdentificationNumber>ATU36801500</VATIdentificationNumber><OrderReference><OrderID>AT-PO-2026-44</OrderID></OrderReference><Address><Name>Donau Industrie AG</Name><ZIP>4020</ZIP><Town>Linz</Town><Country CountryCode="AT">Austria</Country></Address></InvoiceRecipient>
+  <Details><ItemList><ListLineItem><Description>Cloud ERP Compliance Modul</Description><Quantity>2</Quantity><UnitPrice>500.00</UnitPrice><TaxItem><TaxPercent>20</TaxPercent></TaxItem><LineItemAmount>1000.00</LineItemAmount></ListLineItem></ItemList></Details>
+  <Tax><TaxItem><TaxableAmount>1000.00</TaxableAmount><TaxPercent>20</TaxPercent><TaxAmount>200.00</TaxAmount></TaxItem></Tax>
+  <TotalGrossAmount>1200.00</TotalGrossAmount><PayableAmount>1200.00</PayableAmount>
+</Invoice>
