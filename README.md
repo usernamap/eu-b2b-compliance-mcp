@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.4.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
+Hosted, 100% deterministic + live-registry **European & French 2026 B2B Compliance** Remote MCP server, A2A v0.3 agent, and REST API (`v2.5.0`) — **zero local installation, zero binary download, zero LLM runtime, zero payload persistence**, with self-verifiable full-payload **SHA-256 / HMAC audit receipts**.
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
 - **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
@@ -50,6 +50,7 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Free Interactive Web Validators
 
+- **1-Call Pan-EU 2026 E-Invoicing Readiness Audit (Live INSEE GE/ETI vs PME + EU VIES Art. 138 + OpenPeppol Score 0–100 + CSV Batch)**: https://compliance.bltech.tech/tools/einvoice-readiness-2026 · [Français](https://compliance.bltech.tech/fr/test-eligibilite-facture-electronique-2026) · [Belgium](https://compliance.bltech.tech/be/peppol-readiness-check) · [Deutsch](https://compliance.bltech.tech/de/e-rechnung-check-2026)
 - **Bidirectional E-Invoice Converter (Peppol UBL 2.1 / XRechnung 3.0 ↔ Factur-X CII ↔ Printable Hybrid PDF/A-3 + EPC QR)**: https://compliance.bltech.tech/tools/ubl-to-facturx · [Français](https://compliance.bltech.tech/fr/convertir-ubl-factur-x) · [Deutsch XRechnung -> ZUGFeRD PDF](https://compliance.bltech.tech/de/xrechnung-zu-zugferd-pdf)
 - **Convert Any PDF (or JSON) -> Hybrid Factur-X PDF/A-3 (EN 16931)**: https://compliance.bltech.tech/tools/pdf-to-facturx · [Français](https://compliance.bltech.tech/fr/convertir-pdf-en-factur-x) · [Stripe Guide](https://compliance.bltech.tech/guides/stripe-to-facturx) · [ZUGFeRD DE](https://compliance.bltech.tech/de/zugferd-facturx-api)
 - **Live OpenPeppol Participant Lookup (BE 0208, FR 0225, EU 2026)**: https://compliance.bltech.tech/tools/peppol-lookup · [Français](https://compliance.bltech.tech/fr/verification-peppol) · [Belgium Peppol 2026](https://compliance.bltech.tech/be/peppol-2026-api)
@@ -77,10 +78,11 @@ Pass your key as `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>` (or `X-API-Key
 
 ## Exposed MCP Capabilities (`2025-03-26`)
 
-### 21 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`) + `GET /v1/auth/whoami`
+### 22 Read-Only Annotated Tools (`readOnlyHint: true`, `destructiveHint: false`) + `GET /v1/auth/whoami`
 
 | MCP Tool | REST Endpoint | Capability |
 |---|---|---|
+| `audit_einvoice_readiness_2026` | `POST /v1/readiness/einvoice-2026` | **1-Call Pan-EU 2026 E-Invoicing Readiness Audit**: Parallel live INSEE SIRENE (`GE`/`ETI` vs `PME`/`TPE` Sept 2026/2027 deadline), live EU VIES Art. 138 & live OpenPeppol (`0208`/`0225`/`9930`/EU-27) -> `0–100` score, recommended format & bulk CSV `type: "readiness"` mode |
 | `validate_sepa_pain001` | `POST /v1/validate/sepa-pain001` | **ISO 20022 SEPA `pain.001.001.03`/`.09` Bank Pre-Flight Validator**: Catches `NbOfTxs`, cent-exact `CtrlSum`, Mod-97-10 IBAN/BIC, non-EPC Latin characters (with sanitized fix suggestions), duplicate `EndToEndId` & structured `RF`/OGM references before bank upload (`5` Free / `50` Indie / `250` Paid) |
 | `convert_einvoice_format` | `POST /v1/convert/einvoice` | **Bidirectional E-Invoice Format Converter**: Losslessly converts Peppol UBL 2.1, German XRechnung 3.0 (`BR-DE`), Factur-X CII, and Printable Hybrid PDF/A-3 (+ auto vector GiroCode/EPC SEPA QR preserving BIC + ISO 11649 `RF`/OGM references) in 1 call — also converts Hybrid PDF/A-3 -> Peppol UBL / XRechnung (`Accept: application/pdf` or `application/xml`) |
 | `verify_peppol_participant` | `POST /v1/verify/peppol` | **Live OpenPeppol Directory Lookup**: Resolves EU VAT, French SIREN (`0225`/`0002`), Belgian `0208`/`9925` enterprise IDs & company names -> exact Peppol BIS 3.0 UBL / Factur-X CII / CDV capabilities |

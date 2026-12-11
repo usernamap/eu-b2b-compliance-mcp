@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR/BE/DE 2026 B2B Compliance & Factur-X API (v2.4.0)",
+    "name": "EU/FR/BE/DE 2026 B2B Compliance & Factur-X API (v2.5.0)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -418,6 +418,28 @@
           "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.001.001.09\"><CstmrCdtTrfInitn><GrpHdr><MsgId>MSG-01</MsgId><CreDtTm>2026-12-11T10:00:00Z</CreDtTm><NbOfTxs>1</NbOfTxs><CtrlSum>50.00</CtrlSum></GrpHdr><PmtInf><PmtInfId>PMT-01</PmtInfId><PmtMtd>TRF</PmtMtd><ReqdExctnDt><Dt>2026-12-15</Dt></ReqdExctnDt><Dbtr><Nm>BLTECH EI</Nm></Dbtr><DbtrAcct><Id><IBAN>FR7630006000011234567890189</IBAN></Id></DbtrAcct><DbtrAgt><FinInstnId><BICFI>AGRIFRPP</BICFI></FinInstnId></DbtrAgt><CdtTrfTxInf><PmtId><EndToEndId>E2E-01</EndToEndId></PmtId><Amt><InstdAmt Ccy=\"EUR\">50.00</InstdAmt></Amt><Cdtr><Nm>OVH SAS</Nm></Cdtr><CdtrAcct><Id><IBAN>FR7630001007941234567890185</IBAN></Id></CdtrAcct></CdtTrfTxInf></PmtInf></CstmrCdtTrfInitn></Document>"
         },
         "url": "{{baseUrl}}/v1/validate/sepa-pain001"
+      }
+    },
+    {
+      "name": "1-Call Pan-EU 2026 E-Invoicing Readiness Audit (INSEE + VIES + OpenPeppol)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{polarApiKey}}",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"BE0403199702\",\n  \"requester_vat\": \"FR22424761419\"\n}"
+        },
+        "url": "{{baseUrl}}/v1/readiness/einvoice-2026"
       }
     }
   ]
