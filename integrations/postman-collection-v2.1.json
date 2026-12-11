@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR/BE/DE 2026 B2B Compliance & Factur-X API (v2.3.0)",
+    "name": "EU/FR/BE/DE 2026 B2B Compliance & Factur-X API (v2.4.0)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 25 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -382,6 +382,42 @@
           "raw": "{\n  \"xml\": \"<Invoice xmlns=\\\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\\\" xmlns:cac=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\\\" xmlns:cbc=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\\\"><cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID><cbc:ID>XR-2026-001</cbc:ID><cbc:IssueDate>2026-12-11</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cbc:BuyerReference>991-1234512345-98</cbc:BuyerReference><cac:AccountingSupplierParty><cac:Party><cac:PostalAddress><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyTaxScheme><cbc:CompanyID>DE123456789</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Muster GmbH</cbc:RegistrationName></cac:PartyLegalEntity><cac:Contact><cbc:Name>Finance</cbc:Name><cbc:Telephone>+4930123456</cbc:Telephone><cbc:ElectronicMail>billing@example.de</cbc:ElectronicMail></cac:Contact></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PostalAddress><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyLegalEntity><cbc:RegistrationName>Kunde AG</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty><cac:PaymentMeans><cbc:PaymentMeansCode>58</cbc:PaymentMeansCode><cbc:PaymentID>RF18539007547034</cbc:PaymentID><cac:PayeeFinancialAccount><cbc:ID>DE89370400440532013000</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans><cac:TaxTotal><cbc:TaxAmount currencyID=\\\"EUR\\\">190.00</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID=\\\"EUR\\\">1000.00</cbc:TaxableAmount><cbc:TaxAmount currencyID=\\\"EUR\\\">190.00</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">1000.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\\\"EUR\\\">1000.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\\\"EUR\\\">1190.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\\\"EUR\\\">1190.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\\\"C62\\\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">1000.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>API Plan</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID=\\\"EUR\\\">1000.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>\",\n  \"target_format\": \"pdfa3\",\n  \"include_epc_qr\": true\n}"
         },
         "url": "{{baseUrl}}/v1/convert/einvoice"
+      }
+    },
+    {
+      "name": "Verify API Key & Live Quota (0 Credits Consumed)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{polarApiKey}}",
+            "disabled": true
+          }
+        ],
+        "url": "{{baseUrl}}/v1/auth/whoami"
+      }
+    },
+    {
+      "name": "Validate SEPA pain.001 XML Pre-Flight (Bank Rejection Catcher)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/xml"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{polarApiKey}}",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.001.001.09\"><CstmrCdtTrfInitn><GrpHdr><MsgId>MSG-01</MsgId><CreDtTm>2026-12-11T10:00:00Z</CreDtTm><NbOfTxs>1</NbOfTxs><CtrlSum>50.00</CtrlSum></GrpHdr><PmtInf><PmtInfId>PMT-01</PmtInfId><PmtMtd>TRF</PmtMtd><ReqdExctnDt><Dt>2026-12-15</Dt></ReqdExctnDt><Dbtr><Nm>BLTECH EI</Nm></Dbtr><DbtrAcct><Id><IBAN>FR7630006000011234567890189</IBAN></Id></DbtrAcct><DbtrAgt><FinInstnId><BICFI>AGRIFRPP</BICFI></FinInstnId></DbtrAgt><CdtTrfTxInf><PmtId><EndToEndId>E2E-01</EndToEndId></PmtId><Amt><InstdAmt Ccy=\"EUR\">50.00</InstdAmt></Amt><Cdtr><Nm>OVH SAS</Nm></Cdtr><CdtrAcct><Id><IBAN>FR7630001007941234567890185</IBAN></Id></CdtrAcct></CdtTrfTxInf></PmtInf></CstmrCdtTrfInitn></Document>"
+        },
+        "url": "{{baseUrl}}/v1/validate/sepa-pain001"
       }
     }
   ]
