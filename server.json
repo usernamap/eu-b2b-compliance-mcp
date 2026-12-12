@@ -3,7 +3,7 @@
   "name": "tech.bltech/eu-b2b-compliance-api",
   "title": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 MCP",
   "description": "EU/FR/BE/DE 2026 B2B KYB, Factur-X PDF/A-3, live Peppol lookup & SEPA pain.001 API (31 VAT, VIES)",
-  "version": "2.28.0",
+  "version": "2.28.2",
   "websiteUrl": "https://compliance.bltech.tech/",
   "repository": {
     "url": "https://github.com/usernamap/eu-b2b-compliance-mcp",

@@ -5,12 +5,18 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.0`.
+Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.2`.
 
 | Start with | English | Français | Deutsch |
 |---|---|---|---|
 | CSV → invoice XML | [Convert a CSV](https://compliance.bltech.tech/tools/csv-to-facturx) | [Créer un fichier Factur-X](https://compliance.bltech.tech/fr/convertir-csv-en-factur-x) | [XRechnung oder ZUGFeRD erstellen](https://compliance.bltech.tech/de/csv-zu-xrechnung-zugferd) |
 | Usage and plans | [Compare plans](https://compliance.bltech.tech/pricing) | [Voir les tarifs](https://compliance.bltech.tech/fr/tarifs) | [Preise vergleichen](https://compliance.bltech.tech/de/preise) |
+
+### Try two sample invoices
+
+[Download the CSV sample](https://github.com/usernamap/eu-b2b-compliance-mcp/raw/refs/heads/main/examples/invoice-register.csv) and open the [conversion guide](examples/csv-to-facturx.md). The preview should show **2 invoices totaling €200.00 before VAT**. Previewing a file in your browser costs no credits. Generating invoices sends the entered data to the service, one request per attempted invoice.
+
+Before using your own spreadsheet, check the seller details and payment account. Importing a CSV clears the demo seller and bank account. If you generated documents with an earlier version, review the payment details before sending them.
 
 ### Try a checksum without an account
 
@@ -68,9 +74,9 @@ For clients using an `mcpServers` configuration, add this entry. Other clients c
 
 ### Plans and API keys
 
-The free sandbox accepts up to 12 requests per minute per IP, with a separate daily allowance of 25 for operations subject to the live and audit limit. Start there to check your inputs. [Compare the plans](https://compliance.bltech.tech/pricing) before opening Polar checkout.
+The free sandbox accepts up to 12 requests per minute per IP, with a separate limit of 25 premium calls per 24 hours per IP. Start there to check your inputs. [Compare the plans](https://compliance.bltech.tech/pricing) before opening Polar checkout.
 
-| Plan | Price before VAT | Calls on the key | Items per validation batch |
+| Plan | Price before VAT | Calls included per paid month or pack | Items per validation batch |
 |---|---|---:|---:|
 | Free | €0 | Rate limited | 5 |
 | [Indie](https://buy.polar.sh/polar_cl_X7WOmiqRPzBi8Eh63LsTLugGPVlUGUFxkHzya35akp1) | €9 per month | 10,000 | 50 |
@@ -78,9 +84,15 @@ The free sandbox accepts up to 12 requests per minute per IP, with a separate da
 | [Starter](https://buy.polar.sh/polar_cl_VUulhznEgTHoizRs8hsVz7QxNB8Mj6J1MOesE0C6XFK) | €29 per month | 100,000 | 100 |
 | [Scale](https://buy.polar.sh/polar_cl_ka0kM1WKUXIdRJxsQmnPtJ6Hgy3m9gO8kSs0e137kmS) | €99 per month | 1,000,000 | 100 |
 
-In a paid validation batch, the combined limit for Peppol and VIES lookups is 20. XML validation is limited to 15 items and 150,000 bytes of XML in total per paid batch.
+The first month is included with your subscription license. Each subsequent full paid month adds the plan allowance once after payment verification. Unused calls carry forward while the same subscription is active. The prepaid pack is a separate, one-time balance.
 
-After purchase, use the license key issued by Polar. Keep it in a secret store and pass it in `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>`. Keep keys out of URLs, prompts and shared configuration files. `GET /v1/auth/whoami` checks the key without spending a call. Inspect `authenticated`, `tier` and `remaining_calls`. A `null` balance means the service has no numeric balance to display.
+For example, after a verified Indie renewal your cumulative limit reaches 20,000 calls. If you have used 7,000 in total, you have 13,000 left.
+
+In a paid validation batch, the combined limit for Peppol lookups, VIES checks and readiness checks is 20. XML validation is limited to 15 items and 150,000 bytes of XML in total per paid batch.
+
+After purchase, use the license key issued by Polar. Keep it in a secret store and pass it in `Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>`. Keep keys out of URLs, prompts and shared configuration files. `GET /v1/auth/whoami` checks the key without spending a call. Inspect `authenticated`, `tier`, `usage`, `limit_usage` and `remaining_calls`. A balance of `0` is exhausted. A `null` balance is unknown.
+
+In the browser, choose **Verify and activate in this tab** only when you want tools to use that key. **Refresh balance** checks the saved key for free. A checkout return page alone does not activate the key. If a call returns `402` with `license_quota_exceeded`, refresh the balance before retrying. Failed or ambiguous provider responses never trigger a second debit attempt by the service.
 
 ---
 

@@ -1,0 +1,3 @@
+invoice_number;buyer_name;buyer_vat;buyer_country;description;amount_ht;vat_rate;issue_date;currency
+DEMO-001;Demo Buyer A;;FR;Sample setup;125,50;20;2026-03-02;EUR
+DEMO-002;Demo Buyer B;;FR;"Sample support; March";74,50;20;2026-03-03;EUR

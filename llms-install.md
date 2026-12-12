@@ -56,4 +56,13 @@ After payment, configure your client to inject `Authorization: Bearer YOUR_POLAR
 }
 ```
 
-Send an authenticated `GET https://compliance.bltech.tech/v1/auth/whoami` to check your tier and remaining balance. This check consumes zero credits. If the key is rejected, verify that the header is being sent to the correct host. Never paste the key into an issue.
+Send an authenticated `GET https://compliance.bltech.tech/v1/auth/whoami` to check the plan and balance for free. Use the same key as your MCP client.
+
+- `usage` counts calls used. `limit_usage` is the cumulative limit. `remaining_calls` is the difference when both are known.
+- `remaining_calls: 0` means the balance is exhausted. A `null` value means the balance could not be determined.
+- An active subscription carries unused calls forward. Each subsequent fully paid month adds its allowance once after verification. The one-time Pack has a separate balance.
+- If the service reports `license_quota_exceeded`, check the balance before retrying. A `503` is a temporary validation or service failure. Avoid automatically repeating a paid request after a timeout.
+
+MCP discovery and the balance check cost no credits. A normal tool call, including an accepted validation batch, counts as one call even when the result identifies invalid input.
+
+[Try the sample CSV](examples/csv-to-facturx.md) or [compare the four plans](https://compliance.bltech.tech/pricing).
