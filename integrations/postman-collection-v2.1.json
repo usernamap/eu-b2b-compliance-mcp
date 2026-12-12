@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance, Factur-X, Peppol & SEPA API (v2.13.0 \u2014 26 Endpoints)",
+    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v2.26.0 — 28 Endpoints)",
     "description": "Zero-signup Tier-0 sandbox (12 req/min & 26 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -518,7 +518,7 @@
       }
     },
     {
-      "name": "POST /v1/generate/sepa-pain008 \u2014 ISO 20022 SEPA Direct Debit XML (.02/.08 CORE/B2B)",
+      "name": "POST /v1/generate/sepa-pain008 — ISO 20022 SEPA Direct Debit XML (.02/.08 CORE/B2B)",
       "request": {
         "method": "POST",
         "header": [
@@ -545,7 +545,7 @@
       }
     },
     {
-      "name": "POST /v1/validate/sepa-pain008 \u2014 Pre-Flight SEPA Direct Debit & Creditor ID (ICS / Gl\u00e4ubiger-ID) Validator",
+      "name": "POST /v1/validate/sepa-pain008 — Pre-Flight SEPA Direct Debit & Creditor ID (ICS / Gläubiger-ID) Validator",
       "request": {
         "method": "POST",
         "header": [
@@ -572,7 +572,7 @@
       }
     },
     {
-      "name": "POST /v1/parse/sepa-camt \u2014 ISO 20022 CAMT.053 & CAMT.054 Bank Statement Reconciliation Parser",
+      "name": "POST /v1/parse/sepa-camt — ISO 20022 CAMT.053 & CAMT.054 Bank Statement Reconciliation Parser",
       "request": {
         "method": "POST",
         "header": [
