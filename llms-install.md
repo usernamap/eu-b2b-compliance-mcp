@@ -1,12 +1,10 @@
-# Installing EU B2B Compliance & Factur-X 2026 Remote MCP Server (Zero Local Binary)
+# Connect to the EU B2B Compliance remote MCP server
 
-This is a **remote hosted Streamable HTTP MCP server** (`2025-03-26` / `2025-06-18`) exposing **27 read-only tools** for Pan-EU 2026 B2B compliance (Factur-X PDF/A-3, Peppol BIS 3.0 UBL, German XRechnung 3.0, Dutch NLCIUS SI-UBL 2.0, Austrian ebInterface 6.1, Italian FatturaPA, Polish KSeF, Spanish Facturae, Stripe/Paddle/Polar webhooks -> PDF/A-3, live INSEE SIRENE, EU VIES Art. 138, OpenPeppol, and ISO 20022 SEPA `pain.001`/`pain.008`/`camt.053`).
+Connect your client to `https://compliance.bltech.tech/mcp` using Streamable HTTP. The hosted service exposes 27 read-only tools. Try the free sandbox with sample data. The first call needs no API key or local server.
 
-No local packages, npm binaries, Docker containers, or API keys are required to start (zero-signup Free Tier-0 sandbox: 12 req/min & 25 live/generator calls/24h).
+## 1. Add the endpoint
 
-## Step 1: Add the Remote MCP Server to MCP Settings
-
-Add the following entry to your MCP client configuration (Cline `cline_mcp_settings.json`, Cursor `.cursor/mcp.json`, Claude Desktop, VS Code, or Windsurf):
+Use the configuration format supported by your MCP client.
 
 ```json
 {
@@ -19,7 +17,7 @@ Add the following entry to your MCP client configuration (Cline `cline_mcp_setti
 }
 ```
 
-For clients expecting `"type": "http"`:
+Clients using `"type": "http"` can use this configuration instead.
 
 ```json
 {
@@ -32,9 +30,17 @@ For clients expecting `"type": "http"`:
 }
 ```
 
-## Step 2 (Optional): Production Polar License Key
+## 2. Verify the connection
 
-For production quotas (Indie 10k req/mo at 9 EUR/mo, Prepaid 5k Pack at 19 EUR one-time, Starter 100k at 29 EUR/mo, Scale 1M at 99 EUR/mo — https://compliance.bltech.tech/pricing), add an `Authorization` header:
+Call `tools/list` and check that `validate_siren` is available. Run it with `{"siren":"732829320"}`. The response includes `"valid":true` and `"normalized":"732829320"`. This example checks the number locally in the service, without a live company lookup.
+
+If the client gets HTTP 405 with a browser GET, select Streamable HTTP and send a JSON-RPC POST to `/mcp`. For HTTP 429, wait for the retry interval before sending another call.
+
+## 3. Add a key if you need higher quotas
+
+Compare [plans in English](https://compliance.bltech.tech/pricing), [tarifs en français](https://compliance.bltech.tech/fr/tarifs) or [Preise auf Deutsch](https://compliance.bltech.tech/de/preise). Polar offers a one-time pack and three subscriptions. The free sandbox works without a purchase.
+
+After payment, configure your client to inject `Authorization: Bearer YOUR_POLAR_LICENSE_KEY` from a private secret store. The value in this example is a placeholder. Keep real keys out of prompts and shared files.
 
 ```json
 {
@@ -50,6 +56,4 @@ For production quotas (Indie 10k req/mo at 9 EUR/mo, Prepaid 5k Pack at 19 EUR o
 }
 ```
 
-## Step 3: Verify Connection
-
-Call `validate_siren` with `{"siren": "732829320"}` or `audit_einvoice_readiness_2026` with `{"identifier": "BE0403199702"}`.
+Send an authenticated `GET https://compliance.bltech.tech/v1/auth/whoami` to check your tier and remaining balance. This check consumes zero credits. If the key is rejected, verify that the header is being sent to the correct host. Never paste the key into an issue.
