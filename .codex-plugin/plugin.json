@@ -1,6 +1,6 @@
 {
   "name": "eu-b2b-compliance",
-  "version": "2.24.0",
+  "version": "2.25.0",
   "description": "Zero-install remote Streamable HTTP MCP server & Agent Skill (27 read-only tools) for 7 European e-invoice formats (Factur-X PDF/A-3, Peppol UBL, XRechnung 3.0, NLCIUS SI-UBL 2.0, Austria ebInterface 6.1, Italy FatturaPA v1.2, Poland KSeF FA(3), Spain Facturae 3.2.2), Stripe/Paddle/Polar -> PDF/A-3, live INSEE/VIES Art. 138/OpenPeppol checks, and ISO 20022 SEPA pain.001/pain.008/camt.053.",
   "author": {
     "name": "BLTECH (Lucas Blanchard \u2014 EI)"
