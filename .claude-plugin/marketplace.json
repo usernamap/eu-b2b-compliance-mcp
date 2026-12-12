@@ -10,7 +10,7 @@
     {
       "name": "eu-b2b-compliance",
       "description": "26 read-only deterministic & live-registry compliance tools via hosted Streamable HTTP MCP (https://compliance.bltech.tech/mcp): 2026 E-Invoicing Readiness Audit (INSEE + VIES + OpenPeppol), bidirectional Peppol UBL / XRechnung 3.0 <-> Factur-X CII <-> Hybrid PDF/A-3 + EPC QR converter, ISO 20022 SEPA pain.001 generator & validator, 31-country EU VAT, SIREN/SIRET, and signed SHA-256 receipts.",
-      "version": "2.26.0",
+      "version": "2.27.0",
       "author": {
         "name": "BLTECH (Lucas Blanchard — EI)",
         "email": "support@bltech.tech"
