@@ -1,62 +1,54 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency Stripe Billing `invoice.finalized` -> Hybrid Factur-X PDF/A-3B example.
- * Runs live against https://compliance.bltech.tech/v1/convert/stripe-to-facturx (Free Tier-0 sandbox).
- * Pass POLAR_LICENSE_KEY env var for production quotas (from 9 EUR/mo or 19 EUR 5k pack).
+ * Verify the remaining balance on a synthetic Stripe invoice.
+ * One free anonymous call. This example never reads or sends a license key.
+ * It creates no Stripe objects and does not send an invoice to anyone.
  */
-const API = process.env.COMPLIANCE_API_URL || "https://compliance.bltech.tech";
-const KEY = process.env.POLAR_LICENSE_KEY || "";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 
-const stripeWebhookEvent = {
-  id: "evt_demo_invoice_finalized",
-  object: "event",
-  type: "invoice.finalized",
-  data: {
-    object: {
-      id: "in_demo_2026_fr",
-      object: "invoice",
-      number: "STR-2026-0042",
-      created: 1796990400,
-      currency: "eur",
-      customer_name: "ACME France SAS",
-      customer_address: { line1: "10 Rue de Rivoli", postal_code: "75004", city: "Paris", country: "FR" },
-      customer_tax_ids: [{ type: "eu_vat", value: "FR22424761419" }],
-      metadata: { po_number: "PO-2026-8841", contract_reference: "SAAS-ENT-2026" },
-      lines: {
-        data: [
-          { description: "Starter SaaS Platform — Monthly Plan", quantity: 1, amount: 29000, tax_rates: [{ percentage: 20, inclusive: false }] },
-          { description: "Additional Enterprise Seats", quantity: 3, amount: 15000, tax_rates: [{ percentage: 20, inclusive: false }] },
-        ],
-      },
-    },
+const invoice = {
+  id: "in_example_partial",
+  object: "invoice",
+  number: "DEMO-120-40",
+  created: 1796990400,
+  currency: "eur",
+  status: "open",
+  collection_method: "send_invoice",
+  customer_name: "Example buyer",
+  customer_address: { country: "FR" },
+  lines: {
+    has_more: false,
+    data: [
+      { description: "Example only", quantity: 1, amount: 10000, tax_rates: [{ percentage: 20, inclusive: false }] },
+    ],
   },
+  total: 12000,
+  amount_due: 12000,
+  amount_paid: 4000,
+  amount_remaining: 8000,
 };
 
-const headers = {
-  "Content-Type": "application/json",
-  Accept: "application/pdf",
-  ...(KEY ? { Authorization: `Bearer ${KEY}` } : {}),
-};
-
-const resp = await fetch(`${API}/v1/convert/stripe-to-facturx`, {
+const response = await fetch("https://compliance.bltech.tech/v1/convert/stripe-to-facturx", {
   method: "POST",
-  headers,
+  redirect: "error",
+  headers: { "Content-Type": "application/json", Accept: "application/json" },
   body: JSON.stringify({
-    stripe_invoice: stripeWebhookEvent,
+    stripe_invoice: invoice,
     target_format: "pdf_a3",
-    seller: { name: "BLTECH SAAS SAS", siren: "732829320", country: "FR", iban: "FR7630006000011234567890189" },
+    seller: { name: "Example only", siren: "732829320", country: "FR" },
   }),
+  signal: AbortSignal.timeout(20000),
 });
-
-if (!resp.ok) {
-  console.error("HTTP", resp.status, await resp.text());
-  process.exit(1);
-}
-const pdf = new Uint8Array(await resp.arrayBuffer());
-console.log(JSON.stringify({
-  ok: true,
-  bytes: pdf.byteLength,
-  pdf_header: new TextDecoder("latin1").decode(pdf.slice(0, 8)),
-  pdf_sha256: resp.headers.get("x-compliance-pdf-sha256"),
-  receipt_sha256: resp.headers.get("x-compliance-receipt-sha256"),
-}));
+if (!response.ok) throw new Error("Invoice conversion refused (HTTP " + response.status + ")");
+const result = await response.json();
+assert.equal(result.valid, true);
+assert.equal(result.settlement, "partial");
+assert.equal(result.epc_qr_embedded, false);
+const { bt5_currency, bt112_grand_total, bt113_prepaid_amount, bt115_due_payable } = result.summary;
+assert.deepEqual([bt5_currency, bt112_grand_total, bt113_prepaid_amount, bt115_due_payable], ["EUR", 120, 40, 80]);
+const pdf = Buffer.from(result.pdf_base64, "base64");
+assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+assert.equal(createHash("sha256").update(pdf).digest("hex"), result.pdf_sha256);
+console.log(JSON.stringify({ currency: bt5_currency, gross: bt112_grand_total,
+  prepaid: bt113_prepaid_amount, due: bt115_due_payable, pdf_sha256: result.pdf_sha256 }));

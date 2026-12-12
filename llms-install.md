@@ -66,3 +66,11 @@ Send an authenticated `GET https://compliance.bltech.tech/v1/auth/whoami` to che
 MCP discovery and the balance check cost no credits. A normal tool call, including an accepted validation batch, counts as one call even when the result identifies invalid input.
 
 [Try the sample CSV](examples/csv-to-facturx.md) or [compare the four plans](https://compliance.bltech.tech/pricing).
+
+## Check an invoice before returning a file
+
+For `convert_stripe_invoice_to_facturx`, retrieve the current invoice and include every line. For a Stripe payment, supply `total`, `amount_paid` and `amount_remaining` in minor units. Verify the seller and currency. Payment details must reconcile.
+
+For a new PDF, omit `pdf_base64`. Compare the balance in `summary.bt115_due_payable` to the latest provider record. Keep the document for review if settlement is unspecified, the result is invalid or an amount differs. A conversion receipt does not establish that funds moved.
+
+[Run the balance example](examples/stripe_webhook_to_facturx.mjs) or [read the integration guide](integrations/stripe-node-python-make-facturx-pdf.md).

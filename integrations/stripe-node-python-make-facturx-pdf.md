@@ -1,96 +1,82 @@
-# Convert Any Existing PDF (Stripe, Paddle, Puppeteer, WeasyPrint, Word) to Hybrid Factur-X PDF/A-3 in 1 HTTP Call
+# Convert a Stripe invoice and check the amount still due
 
-No Java (`verapdf`), no Python C-extensions, no headless Chrome — `POST https://compliance.bltech.tech/v1/embed/facturx-pdf` accepts:
-1. **Your existing branded PDF (`pdf_base64`) + `invoice` JSON (or raw `xml`)**: appends a pure ISO 32000-1 incremental update (classic `xref` tables AND PDF 1.5+ `/Type /XRef` streams!) preserving 100% of your visual layout while embedding zlib-compressed EN 16931 `factur-x.xml`, `/AFRelationship /Alternative`, `/Names /EmbeddedFiles`, and ISO 19005-3 XMP `pdfaid:part=3` metadata.
-2. **JSON-only (`invoice`, no PDF needed)**: renders a clean A4 visual B2B invoice PDF + embeds `factur-x.xml` + XMP PDF/A-3B metadata in one call (`< 15 ms`).
+Use a current Stripe invoice with every line, the gross total, the amount already paid and the outstanding balance. An invoice event can predate a payment, refund or credit note. Verify the event in your own integration and retrieve the latest invoice before generating a document.
 
-Pass `Accept: application/pdf` to stream the verified `.pdf` binary directly, or omit for JSON (`pdf_base64` + round-trip proof + signed SHA-256 receipt).
+## Run the Node.js example
 
----
+The [complete example](../examples/stripe_webhook_to_facturx.mjs) makes one anonymous request with fictional data, checks the PDF digest and compares three amounts from the embedded XML. It does not read a license key, save a document or contact Stripe.
 
-## Node.js (Zero Dependencies, `fetch` Native Node 18+)
-
-```js
-import fs from "node:fs";
-
-const existingPdfBase64 = fs.readFileSync("stripe-invoice.pdf").toString("base64");
-
-const resp = await fetch("https://compliance.bltech.tech/v1/embed/facturx-pdf", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/pdf",
-    // Optional Polar License Key (Indie 9 EUR/mo · 5k Pack 19 EUR · Starter 29 EUR/mo · Scale 99 EUR/mo)
-    ...(process.env.COMPLIANCE_API_KEY ? { Authorization: `Bearer ${process.env.COMPLIANCE_API_KEY}` } : {}),
-  },
-  body: JSON.stringify({
-    pdf_base64: existingPdfBase64, // omit to auto-generate a clean A4 visual PDF from JSON
-    invoice: {
-      invoice_number: "FAC-2026-0099",
-      issue_date: "2026-12-11",
-      due_date: "2027-01-10",
-      currency: "EUR",
-      payment_iban: "FR7630006000011234567890189",
-      seller: { name: "ACME SAS", siren: "732829320", country: "FR", city: "Paris", postal_code: "75001" },
-      buyer: { name: "OVH SAS", siren: "424761419", country: "FR", city: "Roubaix", postal_code: "59100" },
-      lines: [{ description: "SaaS Platform Subscription", quantity: 1, unit_price: 250, vat_rate: 20 }],
-    },
-  }),
-});
-
-if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${await resp.text()}`);
-fs.writeFileSync("FAC-2026-0099_facturx.pdf", Buffer.from(await resp.arrayBuffer()));
-console.log("Verified Factur-X PDF/A-3 Receipt SHA-256:", resp.headers.get("x-compliance-receipt-sha256"));
+```sh
+node examples/stripe_webhook_to_facturx.mjs
 ```
 
----
+| Amount | Stripe field in cents | Factur-X value |
+| --- | --- | --- |
+| Invoice total | `total = 12000` | BT-112 · 120.00 EUR |
+| Paid so far | `amount_paid = 4000` | BT-113 · 40.00 EUR |
+| Still due | `amount_remaining = 8000` | BT-115 · 80.00 EUR |
 
-## Python (Zero External Dependencies — `urllib.request`)
+The same invoice fully paid has a balance of 0.00 EUR. A successful conversion describes the input you supplied. Use your payment provider to confirm collection.
+
+## Python with the standard library
+
+The example uses a synthetic invoice and expects 80.00 EUR to remain due. The JSON response includes the PDF as base64. Only the amounts are printed.
 
 ```python
-import base64, json, os, urllib.request
+import base64
+import hashlib
+import json
+from urllib.request import Request, urlopen
 
-with open("stripe-invoice.pdf", "rb") as f:
-    pdf_b64 = base64.b64encode(f.read()).decode("ascii")
-
-payload = {
-    "pdf_base64": pdf_b64,  # omit to auto-generate visual A4 PDF + XML
-    "invoice": {
-        "invoice_number": "FAC-2026-0099",
-        "issue_date": "2026-12-11",
-        "currency": "EUR",
-        "seller": {"name": "ACME SAS", "siren": "732829320", "country": "FR"},
-        "buyer": {"name": "OVH SAS", "siren": "424761419", "country": "FR"},
-        "lines": [{"description": "Annual License", "quantity": 1, "unit_price": 990, "vat_rate": 20}],
-    },
+invoice = {
+    "object": "invoice",
+    "number": "DEMO-120-40",
+    "created": 1796990400,
+    "currency": "eur",
+    "customer_name": "Example buyer",
+    "status": "open",
+    "total": 12000,
+    "amount_paid": 4000,
+    "amount_remaining": 8000,
+    "lines": {"has_more": False, "data": [
+        {"quantity": 1, "amount": 10000, "tax_rates": [{"percentage": 20}]}
+    ]},
 }
-
-headers = {"Content-Type": "application/json", "Accept": "application/pdf"}
-if os.getenv("COMPLIANCE_API_KEY"):
-    headers["Authorization"] = f"Bearer {os.environ['COMPLIANCE_API_KEY']}"
-
-req = urllib.request.Request(
-    "https://compliance.bltech.tech/v1/embed/facturx-pdf",
-    data=json.dumps(payload).encode("utf-8"),
-    headers=headers,
-    method="POST",
-)
-with urllib.request.urlopen(req, timeout=15) as r:
-    open("FAC-2026-0099_facturx.pdf", "wb").write(r.read())
-    print("Receipt SHA-256:", r.headers.get("X-Compliance-Receipt-Sha256"))
+payload = {
+    "stripe_invoice": invoice,
+    "seller": {"name": "Example only", "siren": "732829320", "country": "FR"},
+    "target_format": "pdf_a3",
+}
+req = Request("https://compliance.bltech.tech/v1/convert/stripe-to-facturx",
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json", "Accept": "application/json"})
+with urlopen(req, timeout=20) as res:
+    result = json.load(res)
+if not result["valid"] or result["settlement"] != "partial":
+    raise ValueError("Check the provider invoice")
+pdf = base64.b64decode(result["pdf_base64"], validate=True)
+if not pdf.startswith(b"%PDF-") or hashlib.sha256(pdf).hexdigest() != result["pdf_sha256"]:
+    raise ValueError("Check the PDF")
+s = result["summary"]
+amounts = (s["bt5_currency"], s["bt112_grand_total"], s["bt113_prepaid_amount"], s["bt115_due_payable"])
+if amounts != ("EUR", 120, 40, 80):
+    raise ValueError("Check the amounts")
+print(amounts)
 ```
 
----
+## Make, Zapier and n8n
 
-## Make.com / Zapier / n8n Webhook Recipe (Stripe -> Hybrid Factur-X PDF/A-3 -> PA/PDP / Email)
+1. Receive the event through your provider integration. Check its signature and ignore duplicate event IDs. Retrieve the latest invoice and all pages of line items.
+2. Send JSON to `POST /v1/convert/stripe-to-facturx` with `stripe_invoice`, the verified `seller` and `target_format`. Use `Accept: application/json` to check the result before storing a file.
+3. Require HTTP 200 and `valid: true`. For a generated PDF, compare `summary.bt112_grand_total`, `summary.bt113_prepaid_amount`, `summary.bt115_due_payable` and `summary.bt5_currency` against the provider record. XML results expose `totals` instead.
+4. Hold the document for review on HTTP 422, `settlement: "unspecified"`, an unexpected issuer, or any mismatch. An accepted conversion call can count against a paid key even when document checks fail. Check the balance before retrying.
 
-1. **Trigger**: Stripe `invoice.finalized` (or Polar `order.paid` / Shopify Order / Airtable row).
-2. **Optional Step**: HTTP GET `invoice_pdf` -> encode to Base64 (or skip to auto-generate clean A4 PDF).
-3. **HTTP POST Module**:
-   - **URL**: `https://compliance.bltech.tech/v1/embed/facturx-pdf`
-   - **Headers**:
-     - `Content-Type: application/json`
-     - `Accept: application/pdf` (returns raw binary file ready for Gmail/Resend/S3/Pennylane upload!)
-     - `Authorization: Bearer {{YOUR_POLAR_LICENSE_KEY}}`
-   - **Body**: Map `invoice_number`, `issue_date`, `seller`, `buyer`, `lines` from step 1.
-4. **Action**: Attach the returned binary `.pdf` directly to your customer email, S3 archive, or French Plateforme Agréée (Pennylane / Tiime / Qonto / Chorus Pro), and store `X-Compliance-Receipt-Sha256` in your audit log (verifiable anytime via `POST /v1/receipts/verify`).
+## Existing pages and payment instructions
+
+To generate a fresh page, omit `pdf_base64`. This is required for partial payments, paid invoices and credit notes. For a fully open manual Stripe invoice, an existing PDF is accepted only with `existing_pdf_matches_invoice: true`. First compare the visible invoice number, currency, totals, beneficiary and any printed payment code yourself. The original page remains unchanged.
+
+To add a QR to a newly generated page, use `embed_epc_qr: true` only with a verified IBAN and a positive euro balance on a Stripe invoice using `collection_method: "send_invoice"`. Keep it off for automatic collection.
+
+For Polar or Paddle, verify the issuer shown on the provider document before conversion. These inputs also use the historical field name `stripe_invoice`. Include the order or transaction event, payment status, tax details and totals. Unsupported adjustments and inconsistent records require review.
+
+[Try the converter](https://compliance.bltech.tech/guides/stripe-to-facturx) · [Guide en français](https://compliance.bltech.tech/fr/stripe-vers-factur-x) · [Compare plans](https://compliance.bltech.tech/pricing)
