@@ -75,6 +75,12 @@ For a new PDF, omit `pdf_base64`. Compare the balance in `summary.bt115_due_paya
 
 [Run the balance example](examples/stripe_webhook_to_facturx.mjs) or [read the integration guide](integrations/stripe-node-python-make-facturx-pdf.md).
 
+## Check a statement before importing entries
+
+Call `parse_sepa_camt_to_json` with the [sample statement](examples/sample-camt053-v08.xml). Expect EUR 500 in credits and a matching closing balance of EUR 1,500. An HTTP success or `valid: true` alone is insufficient. Only `all_balances_reconciled: true` confirms arithmetic agreement. Route `false` and `null` to review. Never count an entry and its transaction details twice or mark an invoice paid on this result alone.
+
+For a KSeF VAT invoice, read `totals.payable_amount` and `totals.prepaid_amount` alongside `totals.grand_total`. Stop on an invalid document or an unknown balance. Review ambiguous SEPA dates, amounts and accounts at the source before submitting any file to a bank.
+
 ## Prepare payment data for review
 
 Use the payment schemas returned by `tools/list`. Read each field from a verified source. Ask for missing beneficiary, account, amount or mandate details before attempting generation. Keep test records separate. Use anonymous requests for examples.

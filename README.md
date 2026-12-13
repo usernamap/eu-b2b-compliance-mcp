@@ -5,12 +5,17 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.4`.
+Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.5`.
 
 | Start with | English | Français | Deutsch |
 |---|---|---|---|
 | CSV → invoice XML | [Convert a CSV](https://compliance.bltech.tech/tools/csv-to-facturx) | [Créer un fichier Factur-X](https://compliance.bltech.tech/fr/convertir-csv-en-factur-x) | [XRechnung oder ZUGFeRD erstellen](https://compliance.bltech.tech/de/csv-zu-xrechnung-zugferd) |
+| Factur-X | [Check a PDF or XML](https://compliance.bltech.tech/tools/factur-x-validator) | [Vérifier une facture](https://compliance.bltech.tech/fr/validateur-factur-x) | [PDF oder XML prüfen (EN)](https://compliance.bltech.tech/tools/factur-x-validator) |
 | Usage and plans | [Compare plans](https://compliance.bltech.tech/pricing) | [Voir les tarifs](https://compliance.bltech.tech/fr/tarifs) | [Preise vergleichen](https://compliance.bltech.tech/de/preise) |
+
+### Check a file before you integrate
+
+On the [Factur-X validator](https://compliance.bltech.tech/tools/factur-x-validator), choose the example or select a PDF or XML file. Selecting a file leaves it in the browser until you press **Validate EN 16931**. The example uses the free allowance, even with a key enabled. Changing the source clears the previous result. Use synthetic data for your first test.
 
 ### Try two sample invoices
 
@@ -181,7 +186,7 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 | `convert_stripe_invoice_to_facturx` | `POST /v1/convert/stripe-to-facturx` | Convert supported Stripe, Polar or Paddle JSON to XML or a hybrid PDF. Contradictions return HTTP 422 without a file. See the [balance checks](integrations/stripe-node-python-make-facturx-pdf.md). |
 | `generate_sepa_pain008` | `POST /v1/generate/sepa-pain008` | Prepare direct debit XML in EUR with the creditor ID, each mandate reference and its signature date. Check each mandate separately before submitting the file. |
 | `validate_sepa_pain008` | `POST /v1/validate/sepa-pain008` | Check direct debit XML before sending it to a bank. |
-| `parse_sepa_camt_to_json` | `POST /v1/parse/sepa-camt` | Read entries from CAMT.053 statements and CAMT.054 notifications as JSON. |
+| `parse_sepa_camt_to_json` | `POST /v1/parse/sepa-camt` | Read CAMT.053 statements and CAMT.054 notifications. Check `all_balances_reconciled` separately from `valid`. |
 | `validate_batch` | `POST /v1/validate/batch` | Atomic multi-item compliance & live OpenPeppol readiness (`type: "peppol"`) batch (`5` items Free Tier-0 / `50` Indie / `100` Paid, up to `20` live Peppol/batch) with single SHA-256 receipt |
 
 ### 3 MCP Resources & 2 MCP Prompts
@@ -217,12 +222,24 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 ### ISO 20022 Bank Statement Reconciliation (`camt.053` & `camt.054`) + Live Status & Trust Center
 
 - **`POST /v1/parse/sepa-camt`** (`parse_sepa_camt_to_json`): Stateless parser for ISO 20022 `camt.053` bank statements and `camt.054` notifications (`.02`/`.04`/`.08`/`.10`) into ERP JSON with cent-exact `OPBD`/`CLBD` balance parity and automatic Belgian OGM, Swiss QRR & ISO 11649 RF reference validation.
+Try the [sample statement](examples/sample-camt053-v08.xml) in a viewer below. Its EUR 1,000 opening balance and EUR 500 booked credit give a EUR 1,500 closing balance. Read `all_balances_reconciled` before using the CSV.
+
+| Value | Meaning | Next step |
+|---|---|---|
+| `true` | All statement balances match the booked entries. | Compare the entries with your own ledger. |
+| `false` | At least one balance differs. | Review the entries and totals before import. |
+| `null` | Evidence is incomplete, for example a missing booking status. | Obtain the booked statement. |
+
+A batch credit of EUR 12 split into EUR 8 and EUR 4 contributes EUR 12 once. An inconsistent split returns HTTP 422 with no exportable totals. Matching balances alone cannot establish that a specific invoice was paid.
+
 - **Interactive CAMT.053/054 Viewers & CSV Exporters (EN / FR / DE / NL)**: [EN Viewer](https://compliance.bltech.tech/tools/camt053-viewer) · [FR Lecteur](https://compliance.bltech.tech/fr/lecteur-camt053-xml) · [DE Viewer](https://compliance.bltech.tech/de/camt053-viewer-online) · [NL Lezer](https://compliance.bltech.tech/nl/camt053-lezer-belgie-nederland).
 - **Enterprise Status & Trust Center**: [https://compliance.bltech.tech/status](https://compliance.bltech.tech/status) — live 5-probe browser diagnostic, GDPR zero-retention & EU CRA pure-web posture.
 
 ### E-invoice parsing and conversion (Italy FatturaPA v1.2 + Poland KSeF FA(2)/FA(3))
 
 - **`POST /v1/parse/einvoice` & `POST /v1/convert/einvoice`** parse and convert the following XML formats into 1 canonical ERP JSON schema, Peppol BIS 3.0 UBL, Factur-X CII, or Printable Hybrid PDF/A-3 (+ vector EPC SEPA QR): Factur-X/ZUGFeRD CII, Peppol UBL 2.1, German XRechnung 3.0, **Italian FatturaPA v1.2 (FPR12/FPA12 SdI)**, and **Polish KSeF FA(2)/FA(3)**.
+For supported Polish VAT invoices, the converter distinguishes the invoice total (`P_15`) from the remaining amount due. A declared payment of EUR 430 against EUR 1,230 leaves EUR 800 due. Full settlement leaves zero due and no payment QR. Inconsistent payment declarations stop conversion. [See the original KSeF sample](examples/sample-ksef-fa3.xml).
+
 - **Interactive Localized Viewers & Converters**: [Italy FatturaPA v1.2 Viewer](https://compliance.bltech.tech/it/lettore-fattura-elettronica-xml) · [Poland KSeF FA(3) Viewer](https://compliance.bltech.tech/pl/podglad-faktury-ksef-xml).
 
 - **Spain Facturae 3.2 / 3.2.2 (`<fe:Facturae>` FACe / Veri*Factu)**: `POST /v1/parse/einvoice` & `POST /v1/convert/einvoice` also support Spanish Facturae documents. Try the [Spanish Facturae Viewer & Converter](https://compliance.bltech.tech/es/visor-facturae-xml-online).
