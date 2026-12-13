@@ -16,6 +16,8 @@ curl -sS https://compliance.bltech.tech/v1/validate/vat \
 
 ## 3. Check VAT status with VIES
 
+This request sends the VAT number to VIES. For checksum testing without a registry call, run example 2. A failed live lookup leaves the VAT status unknown.
+
 For a consultation reference, include your own authorized `requester_vat` and check for both `request_date` and `consultation_number`. This basic example omits the requester.
 
 ```bash
@@ -25,6 +27,8 @@ curl -sS https://compliance.bltech.tech/v1/verify/eu-vies \
 ```
 
 ## 4. Live French Government INSEE SIRENE Lookup
+
+The company search receives a SIREN. The service does not reuse cached results across requests. Technical traces may contain lookup URLs.
 ```bash
 curl -sS https://compliance.bltech.tech/v1/enrich/fr-company \
   -H "Content-Type: application/json" \

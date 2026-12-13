@@ -8,9 +8,9 @@
     "skills"
   ],
   "rules": [
-    "Send only authorized data to https://compliance.bltech.tech. Use https://compliance.bltech.tech/mcp for Streamable HTTP.",
+    "Send only authorized data to https://compliance.bltech.tech. Use https://compliance.bltech.tech/mcp for Streamable HTTP. Live checks can send identifiers to VIES or the French company search, and identifiers or a name and optional country to OpenPeppol.",
     "For MCP 2026-07-28 use server/discover and tools/list. Clients using 2025-06-18 or 2025-03-26 can start with initialize.",
-    "Use the free quota without a key. For paid calls, let the client inject the license from a secret store. Keep keys out of messages, URLs and logs.",
+    "Use the free quota without a key. For paid calls, let the client inject the license from a secret store. Keep keys out of messages, URLs and logs. On HTTP 503, read the balance via GET /v1/auth/whoami before retrying a paid call.",
     "Verify payment against the provider or bank. An authenticated API response only establishes the origin of the check."
   ]
 }

@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2026--07--28%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.7`.
+Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.8`.
 
 | Start with | English | Français | Deutsch |
 |---|---|---|---|
@@ -19,6 +19,18 @@ Check an invoice, convert a CSV export to XML, or validate supplier identifiers.
 [Run a connection test](https://compliance.bltech.tech/docs/mcp) or [use curl](examples/curl-examples.md#8-discover-the-mcp-server) to check the server identity and list all 27 tools. Both requests work without a key and consume zero paid credits. The [Python and JavaScript examples](integrations/ai-agents-mcp-recipes.md) print the catalog without invoking a model.
 
 For MCP `2026-07-28`, use `server/discover` to check capabilities or request `tools/list` directly. Older clients can still use `initialize` with `2025-06-18` or `2025-03-26`.
+
+### Decide which data to send
+
+For a checksum, use `validate_siren` or `validate_eu_vat`. These tools run on the API server without querying a registry. To check a company's current status, use a live lookup. A combined supplier, readiness or invoice audit can also call registries.
+
+| Live check | Data sent to the registry |
+|---|---|
+| VIES | The target VAT number and your requester VAT number if you supply one |
+| French company search (INSEE/SIRENE) | The nine-digit SIREN, including when derived from a SIRET |
+| OpenPeppol Directory | A participant identifier, or a name and optional country |
+
+The service queries the registry for each live check. It does not store those results in a shared application cache. Technical traces can contain lookup URLs, and the registries have their own retention policies. Use sample data to evaluate the service and send only authorized business data. [See how the checks work](https://compliance.bltech.tech/status).
 
 ### Verify a response in two calls
 
@@ -129,6 +141,10 @@ The free sandbox accepts up to 12 requests per minute per IP, with a separate li
 | [Prepaid pack](https://buy.polar.sh/polar_cl_3P19e7hGRDNtCfRdCD0gyBUos6TlhoNimgWyz0g0B7z) | €19 once | 5,000 | 100 |
 | [Starter](https://buy.polar.sh/polar_cl_VUulhznEgTHoizRs8hsVz7QxNB8Mj6J1MOesE0C6XFK) | €29 per month | 100,000 | 100 |
 | [Scale](https://buy.polar.sh/polar_cl_ka0kM1WKUXIdRJxsQmnPtJ6Hgy3m9gO8kSs0e137kmS) | €99 per month | 1,000,000 | 100 |
+
+For 100 SIREN checks, a full batch of 100 takes one request on the prepaid pack, Starter or Scale. Indie takes two batches of 50. The free sandbox takes 20 batches of five, spread across more than a minute. [Try a batch](https://compliance.bltech.tech/tools/batch-validator).
+
+If a paid call times out or returns HTTP 503, check the balance with `GET /v1/auth/whoami` before retrying. This balance check costs zero credits. A 503 alone does not establish that the key was rejected or whether a request was counted.
 
 The first month is included with your subscription license. Each subsequent full paid month adds the plan allowance once after payment verification. Unused calls carry forward while the same subscription is active. The prepaid pack is a separate, one-time balance.
 
@@ -252,7 +268,7 @@ Try the [sample statement](examples/sample-camt053-v08.xml) in a viewer below. I
 A batch credit of EUR 12 split into EUR 8 and EUR 4 contributes EUR 12 once. An inconsistent split returns HTTP 422 with no exportable totals. Matching balances alone cannot establish that a specific invoice was paid.
 
 - **Interactive CAMT.053/054 Viewers & CSV Exporters (EN / FR / DE / NL)**: [EN Viewer](https://compliance.bltech.tech/tools/camt053-viewer) · [FR Lecteur](https://compliance.bltech.tech/fr/lecteur-camt053-xml) · [DE Viewer](https://compliance.bltech.tech/de/camt053-viewer-online) · [NL Lezer](https://compliance.bltech.tech/nl/camt053-lezer-belgie-nederland).
-- **Enterprise Status & Trust Center**: [https://compliance.bltech.tech/status](https://compliance.bltech.tech/status) — live 5-probe browser diagnostic, GDPR zero-retention & EU CRA pure-web posture.
+- **Enterprise Status & Trust Center**: [https://compliance.bltech.tech/status](https://compliance.bltech.tech/status) — five checks on demand for the API version, three sample calculations and the MCP catalog. Payment and registry availability are outside this test.
 
 ### E-invoice parsing and conversion (Italy FatturaPA v1.2 + Poland KSeF FA(2)/FA(3))
 
