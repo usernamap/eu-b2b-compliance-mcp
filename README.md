@@ -2,10 +2,10 @@
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-tech.bltech%2Feu--b2b--compliance--api-0969da)](https://registry.modelcontextprotocol.io/v0.1/servers/tech.bltech%2Feu-b2b-compliance-api/versions/latest)
 [![Glama Connector](https://img.shields.io/badge/Glama-Connector-1a7f37)](https://glama.ai/mcp/connectors/tech.bltech/eu-b2b-compliance-api)
-[![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
+[![MCP Protocol](https://img.shields.io/badge/MCP-2026--07--28%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.6`.
+Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.7`.
 
 | Start with | English | Français | Deutsch |
 |---|---|---|---|
@@ -13,6 +13,12 @@ Check an invoice, convert a CSV export to XML, or validate supplier identifiers.
 | Factur-X | [Check a PDF or XML](https://compliance.bltech.tech/tools/factur-x-validator) | [Vérifier une facture](https://compliance.bltech.tech/fr/validateur-factur-x) | [PDF oder XML prüfen (EN)](https://compliance.bltech.tech/tools/factur-x-validator) |
 | VIES | [Check a VAT list](https://compliance.bltech.tech/tools/bulk-vies-art138) | [Vérifier une liste de TVA](https://compliance.bltech.tech/fr/verification-tva-vies-en-lot-des) | [USt-IdNr. prüfen](https://compliance.bltech.tech/de/ust-idnr-massenpruefung-vies-zm) |
 | Usage and plans | [Compare plans](https://compliance.bltech.tech/pricing) | [Voir les tarifs](https://compliance.bltech.tech/fr/tarifs) | [Preise vergleichen](https://compliance.bltech.tech/de/preise) |
+
+### Test discovery before sending an invoice
+
+[Run a connection test](https://compliance.bltech.tech/docs/mcp) or [use curl](examples/curl-examples.md#8-discover-the-mcp-server) to check the server identity and list all 27 tools. Both requests work without a key and consume zero paid credits. The [Python and JavaScript examples](integrations/ai-agents-mcp-recipes.md) print the catalog without invoking a model.
+
+For MCP `2026-07-28`, use `server/discover` to check capabilities or request `tools/list` directly. Older clients can still use `initialize` with `2025-06-18` or `2025-03-26`.
 
 ### Verify a response in two calls
 
@@ -73,7 +79,7 @@ The example returns `"valid":true` and `"normalized":"732829320"`. It checks the
 ### Service endpoints
 
 - **Production Portal & Live Sandbox**: https://compliance.bltech.tech/
-- **Remote MCP Endpoint (`2025-03-26` / `2025-06-18`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
+- **Remote MCP Endpoint (`2026-07-28`, `2025-06-18` and `2025-03-26`, Streamable HTTP)**: `https://compliance.bltech.tech/mcp`
 - **A2A v0.3 Endpoint & Agent Card**: `https://compliance.bltech.tech/a2a` · https://compliance.bltech.tech/.well-known/agent.json
 - **MCP Server Card**: https://compliance.bltech.tech/.well-known/mcp.json
 - **Glama Ownership Manifest**: https://compliance.bltech.tech/.well-known/glama.json
@@ -89,7 +95,7 @@ The example returns `"valid":true` and `"normalized":"732829320"`. It checks the
 
 ## Connect to the free sandbox
 
-- **[Install in Cursor (1 Click)](cursor://anysphere.cursor-deeplink/mcp/install?name=eu-b2b-compliance&config=eyJ0eXBlIjogImh0dHAiLCAidXJsIjogImh0dHBzOi8vY29tcGxpYW5jZS5ibHRlY2gudGVjaC9tY3AifQ%3D%3D)** · **[Install in VS Code (1 Click)](vscode:mcp/install?%7B%22name%22%3A%20%22eu-b2b-compliance%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A//compliance.bltech.tech/mcp%22%7D)** · **[Live Browser MCP Handshake Tester](https://compliance.bltech.tech/docs/mcp)** · **[LobeChat Plugin Manifest](https://compliance.bltech.tech/.well-known/lobe-plugin.json)**
+- **[Install in Cursor (1 Click)](cursor://anysphere.cursor-deeplink/mcp/install?name=eu-b2b-compliance&config=eyJ0eXBlIjogImh0dHAiLCAidXJsIjogImh0dHBzOi8vY29tcGxpYW5jZS5ibHRlY2gudGVjaC9tY3AifQ%3D%3D)** · **[Install in VS Code (1 Click)](vscode:mcp/install?%7B%22name%22%3A%20%22eu-b2b-compliance%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A//compliance.bltech.tech/mcp%22%7D)** · **[Test the connection](https://compliance.bltech.tech/docs/mcp)** · **[LobeChat Plugin Manifest](https://compliance.bltech.tech/.well-known/lobe-plugin.json)**
 
 For clients using an `mcpServers` configuration, add this entry. Other clients can use the same URL with Streamable HTTP.
 
@@ -168,7 +174,7 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 
 ---
 
-## Exposed MCP Capabilities (`2025-03-26`)
+## MCP tools, resources and prompts
 
 ### 27 read-only tools (`readOnlyHint: true`, `destructiveHint: false`) + `GET /v1/auth/whoami`
 
@@ -185,7 +191,7 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 | `verify_compliance_receipt` | `POST /v1/receipts/verify` | Check `verification_status` and require `server_authenticated` for verified origin. A matching digest alone cannot authenticate a response. |
 | `generate_facturx_xml` | `POST /v1/generate/facturx-xml` | **JSON -> EN 16931 XML Generator**: Generates self-validated **Factur-X CII (`factur-x.xml`)**, **Peppol BIS 3.0 UBL 2.1**, or **German KoSIT XRechnung 3.0 (`BR-DE-1..21`)** XML with cent-accurate `BR-CO-10/13/15/16` totals, auto FR VAT from SIREN & SHA-256 receipt |
 | `audit_eu_supplier_kyb` | `POST /v1/kyb/eu-supplier` | Check supplier identifiers and, optionally, the IBAN format and country. Confirm account ownership separately. |
-| `audit_facturx_2026` | `POST /v1/audit/facturx-2026` | **1-Call Factur-X 2026 Audit**: PDF/A-3 or XML + EN 16931 math + France Sept 2026 rules + live seller/buyer INSEE & VIES cross-verification |
+| `audit_facturx_2026` | `POST /v1/audit/facturx-2026` | Inspect invoice amounts, document fields and available supplier and customer registry results. Confirm legal requirements independently. |
 | `validate_siren` | `POST /v1/validate/siren` | French 9-digit SIREN (Luhn) + exact FR Intra-EU VAT derivation |
 | `validate_siret` | `POST /v1/validate/siret` | French 14-digit SIRET (Luhn + official INSEE La Poste HQ & post-2012 mod-5 rule) |
 | `validate_eu_vat` | `POST /v1/validate/vat` | Offline check-digit validation across **31/31** European jurisdictions (EU-27 + XI + GB + CH + NO) |
@@ -194,7 +200,7 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 | `validate_iban` | `POST /v1/validate/iban` | ISO 13616 IBAN (75+ countries, Mod-97-10, rejects impossible 00/01/99) & ISO 9362 BIC |
 | `validate_facturx_xml` | `POST /v1/validate/facturx-xml` | Linear-time `O(N)` zero-ReDoS validator for **Factur-X CII & Peppol UBL 2.1** (EN 16931 `BR-16`, `BR-CO-10/13/15/16`, XXE fail-closed) |
 | `validate_facturx_pdf` | `POST /v1/validate/facturx-pdf` | Native zero-dependency **Factur-X / ZUGFeRD PDF/A-3** extractor (`application/pdf` or `pdf_base64`, `FlateDecode` zlib, `512 KiB` zip-bomb hard cap) + EN 16931 audit |
-| `calculate_fr_2026_fiscal` | `POST /v1/fiscal/fr-2026` | France 2026 Micro-BNC (25.8% SSI+CFP, Art. 293 E) vs SASU (PFU 31.4% / PUMa) |
+| `calculate_fr_2026_fiscal` | `POST /v1/fiscal/fr-2026` | Compare the calculator’s French fiscal scenarios. Check assumptions and rates independently before using an estimate. |
 | `parse_einvoice_to_json` | `POST /v1/parse/einvoice` | Extract invoice data as JSON from a supported XML or hybrid PDF. |
 | `convert_stripe_invoice_to_facturx` | `POST /v1/convert/stripe-to-facturx` | Convert supported Stripe, Polar or Paddle JSON to XML or a hybrid PDF. Contradictions return HTTP 422 without a file. See the [balance checks](integrations/stripe-node-python-make-facturx-pdf.md). |
 | `generate_sepa_pain008` | `POST /v1/generate/sepa-pain008` | Prepare direct debit XML in EUR with the creditor ID, each mandate reference and its signature date. Check each mandate separately before submitting the file. |

@@ -32,6 +32,10 @@ Clients using `"type": "http"` can use this configuration instead.
 
 ## 2. Verify the connection
 
+MCP `2026-07-28` clients can send `server/discover` or request `tools/list` directly. Check that the server reports `eu-b2b-compliance-api`. Match `Mcp-Method` and `Mcp-Protocol-Version` to the JSON request. For `tools/call`, also send `Mcp-Name` matching `params.name`. Clients using `2025-06-18` or `2025-03-26` can still start with `initialize`.
+
+[Try discovery with curl](examples/curl-examples.md#8-discover-the-mcp-server) or [list the tools from Python or JavaScript](integrations/ai-agents-mcp-recipes.md). These discovery requests use zero paid credits.
+
 Call `tools/list` and check that `validate_siren` is available. Run it with `{"siren":"732829320"}`. The response includes `"valid":true` and `"normalized":"732829320"`. This example checks the number locally in the service, without a live company lookup.
 
 If the client gets HTTP 405 with a browser GET, select Streamable HTTP and send a JSON-RPC POST to `/mcp`. For HTTP 429, wait for the retry interval before sending another call.

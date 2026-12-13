@@ -60,3 +60,18 @@ printf '%s' "$response" | curl -q -fsS https://compliance.bltech.tech/v1/receipt
 ```
 
 Require `verification_status` equal to `authenticated` and `server_authenticated` equal to `true` for verified origin. Check that `operation` is `validate_siren` and `computed_receipt_sha256` matches the original `receipt.receipt_sha256`. With `integrity_only` the digest matches but the origin is unverified. Stop on `invalid`. The verifier accepts a complete result up to 512 KiB. A verified API receipt cannot establish payment.
+
+## 8. Discover the MCP server
+
+This request lists the supported versions and capabilities without using an API key or a paid credit. With [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/discover), the protocol version and method in the [HTTP headers](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) must match the JSON body.
+
+```bash
+curl -q -fsS https://compliance.bltech.tech/mcp \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'Content-Type: application/json' \
+  -H 'Mcp-Protocol-Version: 2026-07-28' \
+  -H 'Mcp-Method: server/discover' \
+  -d '{"jsonrpc":"2.0","id":"catalog","method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}'
+```
+
+Check `result.supportedVersions` and `result._meta["io.modelcontextprotocol/serverInfo"]`. To list all 27 tools, change both instances of `server/discover` in the command to `tools/list`. For `tools/call`, also send `Mcp-Name` matching `params.name`. Clients using `2025-06-18` or `2025-03-26` can still negotiate with `initialize`.

@@ -1,119 +1,81 @@
-# AI Agents & Coding IDE Integration Recipes (`https://compliance.bltech.tech/mcp`)
+# Connect an app or coding assistant to the EU B2B compliance service
 
-Zero-install, zero-binary, 100% deterministic + live-registry **European 2026 B2B Compliance & E-Invoicing** Remote MCP Server (`v2.4.0`, `21` read-only tools, Streamable HTTP `2025-03-26` / `2025-06-18`) and A2A v0.3 Agent (`https://compliance.bltech.tech/a2a`).
+Start with the hosted Streamable HTTP endpoint `https://compliance.bltech.tech/mcp`. The free sandbox works without a key. [Test the connection in your browser](https://compliance.bltech.tech/docs/mcp) or use the [curl discovery example](../examples/curl-examples.md#8-discover-the-mcp-server).
 
-> **Zero Signup Free Sandbox**: Omit the `Authorization` header to start immediately (`12 req/min`, `25` live/generator calls per 24h, up to `5` batch/SEPA items).
-> **Production Polar License Keys**: `Indie (9 EUR/mo · 10k req)` · `Prepaid 5k Pack (19 EUR one-time, zero subscription)` · `Starter (29 EUR/mo · 100k req)` · `Scale (99 EUR/mo · 1M req)`.
-> Verify your key & live remaining calls anytime with **zero credits burned**: `GET https://compliance.bltech.tech/v1/auth/whoami`.
+The catalog lists 27 read-only tools. With MCP `2026-07-28`, use `server/discover` to inspect the server and `tools/list` to get the input schemas. Clients using `2025-06-18` or `2025-03-26` can still start with `initialize`. The two SDK examples below list tools without sending an invoice, invoking a model or consuming paid credits.
 
----
+## Configure an HTTP client
 
-## 1. Claude Desktop / Cursor / Windsurf / VS Code / Antigravity (`mcpServers`)
+Clients that use `mcpServers` and support `type: http` can load this entry. For other configuration formats, [see the installation guide](../llms-install.md).
 
 ```json
 {
   "mcpServers": {
     "eu-b2b-compliance": {
       "type": "http",
-      "url": "https://compliance.bltech.tech/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_POLAR_LICENSE_KEY_OPTIONAL"
-      }
+      "url": "https://compliance.bltech.tech/mcp"
     }
   }
 }
 ```
 
----
+## Claude Code
 
-## 2. Claude Code CLI (`claude mcp add`)
+[Register the remote server](https://code.claude.com/docs/en/mcp) from a terminal.
 
 ```bash
-# Free Tier-0 public sandbox
 claude mcp add --transport http eu-b2b-compliance https://compliance.bltech.tech/mcp
-
-# Or with a Polar production key (Indie 9 EUR/mo or Prepaid 5k Pack 19 EUR)
-claude mcp add --transport http eu-b2b-compliance https://compliance.bltech.tech/mcp \
-  --header "Authorization: Bearer $POLAR_API_KEY"
 ```
 
----
+## OpenAI Agents SDK for Python
 
-## 3. OpenAI Agents SDK (Python — `MCPServerStreamableHttp`)
+Use the [MCP client](https://openai.github.io/openai-agents-python/mcp/) from `openai-agents` in a Python script.
 
 ```python
-from agents import Agent, Runner
+import asyncio
 from agents.mcp import MCPServerStreamableHttp
-import os
 
-async def audit_supplier():
-    headers = {}
-    if os.getenv("EU_COMPLIANCE_KEY"):
-        headers["Authorization"] = f"Bearer {os.environ['EU_COMPLIANCE_KEY']}"
-
+async def list_compliance_tools():
     async with MCPServerStreamableHttp(
         name="eu-b2b-compliance",
-        params={"url": "https://compliance.bltech.tech/mcp", "headers": headers},
-    ) as mcp_server:
-        agent = Agent(
-            name="EU Finance & KYB Auditor",
-            instructions="Verify EU suppliers, Peppol reachability, Factur-X invoices, and SEPA pain.001 batches deterministically.",
-            mcp_servers=[mcp_server],
-        )
-        result = await Runner.run(
-            agent,
-            "Run a 1-call KYB + live OpenPeppol check on Belgian supplier BE0403199702 with IBAN BE68539007547034.",
-        )
-        print(result.final_output)
+        params={"url": "https://compliance.bltech.tech/mcp"},
+    ) as server:
+        tools = await server.list_tools()
+        print(sorted(tool.name for tool in tools))
+
+asyncio.run(list_compliance_tools())
 ```
 
----
+## Vercel AI SDK
 
-## 4. Vercel AI SDK (TypeScript — `@ai-sdk/mcp`)
+Use the [MCP client](https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools) from `@ai-sdk/mcp` in an ES module.
 
 ```ts
-import { experimental_createMCPClient as createMCPClient } from "@ai-sdk/mcp";
+import { createMCPClient } from "@ai-sdk/mcp";
 
-const mcpClient = await createMCPClient({
-  transport: {
-    type: "http",
-    url: "https://compliance.bltech.tech/mcp",
-    headers: process.env.EU_COMPLIANCE_KEY
-      ? { Authorization: `Bearer ${process.env.EU_COMPLIANCE_KEY}` }
-      : undefined,
-  },
+const client = await createMCPClient({
+  transport: { type: "http", url: "https://compliance.bltech.tech/mcp" },
 });
-
-const tools = await mcpClient.tools();
-// All 21 read-only compliance tools ready:
-// convert_einvoice_format, embed_facturx_pdf, validate_sepa_pain001,
-// generate_sepa_pain001, verify_peppol_participant, audit_eu_supplier_kyb, ...
+try {
+  const tools = await client.tools();
+  console.log(Object.keys(tools).sort());
+} finally {
+  await client.close();
+}
 ```
 
----
+## Try a sample via A2A
 
-## 5. A2A v0.3 Direct Agent-to-Agent Call (`POST /a2a`)
+This separate endpoint accepts A2A `message/send` requests. The example uses a sample SIREN to check the number and consumes one free request. A successful response includes `result.status.state` equal to `completed`. Inspect the returned artifact for the validation result.
 
 ```bash
-curl -sS -X POST https://compliance.bltech.tech/a2a \
-  -H "Content-Type: application/json" \
-  -d '{
-    "jsonrpc": "2.0",
-    "id": "agent-1",
-    "method": "message/send",
-    "params": {
-      "message": {
-        "role": "user",
-        "parts": [
-          {
-            "kind": "data",
-            "data": {
-              "tool": "verify_peppol_participant",
-              "arguments": { "vat": "BE0403199702" }
-            }
-          }
-        ]
-      }
-    }
-  }'
+curl -q -fsS https://compliance.bltech.tech/a2a \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":"example","method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"data","data":{"tool":"validate_siren","arguments":{"siren":"732829320"}}}]}}}'
 ```
+
+## Move from samples to real documents
+
+Use only data you are authorized to send. Choose `convert_stripe_invoice_to_facturx` to convert a supported Stripe, Polar or Paddle payload. [Check the invoice total, amount paid and balance due](stripe-node-python-make-facturx-pdf.md) before returning a file.
+
+The free quota is 12 requests per minute and 25 premium calls per 24 hours per IP. [Compare prepaid and monthly plans](https://compliance.bltech.tech/pricing) when your workload needs higher limits. Configure paid clients to inject a license key from a secret store into the authorization header. Keep the key out of prompts, command arguments, URLs and shared configuration. Check your balance for free with `GET /v1/auth/whoami`. An admitted paid `tools/call` uses one credit.

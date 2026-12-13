@@ -1,15 +1,16 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "EU/FR 2026 B2B Compliance, Factur-X, Peppol & ISO 20022 SEPA API & Remote MCP",
-  "description": "Stateless zero-LLM REST OpenAPI 3.1 & Remote MCP API (26 read-only tools, 27 endpoints) for 6 European e-invoice formats (Factur-X PDF/A-3, Peppol UBL, XRechnung 3.0, FatturaPA v1.2, KSeF FA(3), Facturae 3.2.2), live INSEE/VIES/OpenPeppol lookups, and ISO 20022 SEPA pain.001/pain.008/camt.053.",
+  "description": "Use 27 read-only tools via Remote MCP or REST to validate invoice data, convert supported Stripe, Polar and Paddle invoices, check INSEE, VIES and Peppol records, and prepare or review SEPA files.",
   "folders": [
     "examples",
     "integrations",
     "skills"
   ],
   "rules": [
-    "Always point REST requests to https://compliance.bltech.tech and Remote MCP clients to https://compliance.bltech.tech/mcp.",
-    "Zero runtime dependencies are required; standard fetch, urllib.request, curl, or net/http works directly without SDK packages.",
-    "Free Tier-0 sandbox requires no signup or API key (12 req/min, 25 live/generator calls per 24h); production keys use Authorization: Bearer YOUR_POLAR_KEY."
+    "Send only authorized data to https://compliance.bltech.tech. Use https://compliance.bltech.tech/mcp for Streamable HTTP.",
+    "For MCP 2026-07-28 use server/discover and tools/list. Clients using 2025-06-18 or 2025-03-26 can start with initialize.",
+    "Use the free quota without a key. For paid calls, let the client inject the license from a secret store. Keep keys out of messages, URLs and logs.",
+    "Verify payment against the provider or bank. An authenticated API response only establishes the origin of the check."
   ]
 }
