@@ -1,22 +1,18 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v2.26.0 — 28 Endpoints)",
-    "description": "Zero-signup Tier-0 sandbox (12 req/min & 26 live/KYB calls/24h) + instant Polar License Keys (Indie 9 EUR/mo, Prepaid 5k Pack 19 EUR one-time, Starter 29 EUR/mo, Scale 99 EUR/mo). Live OpenAPI 3.1: https://compliance.bltech.tech/openapi.json",
+    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v2.28.4 — 28 requests)",
+    "description": "Send one request at a time. Every example uses No Auth and the public sandbox quota. Live checks query external directories. Verify the resolved baseUrl and use only data you are authorized to send.\n\nThe PDF and XML demos have no payment details. Requests marked Fill in are intentionally incomplete. Duplicate them in a private workspace and replace the empty strings, nulls and CHOOSE_ values with your own verified data. Keep all fields in these templates. Omitting a field can trigger a default. Do not share account data or credentials. Check the response body even on HTTP 200. Only use files after checking the parties, amounts and any payment instructions. These requests do not submit payments to a bank.\n\nAPI reference: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
       "value": "https://compliance.bltech.tech"
-    },
-    {
-      "key": "polarLicenseKey",
-      "value": ""
     }
   ],
   "item": [
     {
-      "name": "Stripe Billing -> Factur-X PDF/A-3 / UBL / XRechnung",
+      "name": "Stripe Billing to Factur-X PDF/A-3 (no payment QR)",
       "request": {
         "method": "POST",
         "header": [
@@ -27,18 +23,17 @@
           {
             "key": "Accept",
             "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{POLAR_LICENSE_KEY}}",
-            "disabled": true
           }
         ],
-        "url": "{{BASE_URL}}/v1/convert/stripe-to-facturx",
+        "url": "{{baseUrl}}/v1/convert/stripe-to-facturx",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"stripe_invoice\": {\n    \"id\": \"in_demo_2026\",\n    \"object\": \"invoice\",\n    \"number\": \"STR-2026-0042\",\n    \"created\": 1796990400,\n    \"currency\": \"eur\",\n    \"customer_name\": \"ACME France SAS\",\n    \"customer_tax_ids\": [\n      {\n        \"type\": \"eu_vat\",\n        \"value\": \"FR22424761419\"\n      }\n    ],\n    \"lines\": {\n      \"data\": [\n        {\n          \"description\": \"SaaS Plan\",\n          \"quantity\": 1,\n          \"amount\": 29000,\n          \"tax_rates\": [\n            {\n              \"percentage\": 20,\n              \"inclusive\": false\n            }\n          ]\n        }\n      ]\n    }\n  },\n  \"target_format\": \"pdf_a3\",\n  \"seller\": {\n    \"name\": \"BLTECH SAS\",\n    \"siren\": \"732829320\",\n    \"country\": \"FR\",\n    \"iban\": \"FR7630006000011234567890189\"\n  }\n}"
-        }
+          "raw": "{\n  \"stripe_invoice\": {\n    \"id\": \"in_demo_2026\",\n    \"object\": \"invoice\",\n    \"number\": \"STR-2026-0042\",\n    \"created\": 1796990400,\n    \"currency\": \"eur\",\n    \"customer_name\": \"ACME France SAS\",\n    \"customer_tax_ids\": [\n      {\n        \"type\": \"eu_vat\",\n        \"value\": \"FR22424761419\"\n      }\n    ],\n    \"lines\": {\n      \"data\": [\n        {\n          \"description\": \"SaaS Plan\",\n          \"quantity\": 1,\n          \"amount\": 29000,\n          \"tax_rates\": [\n            {\n              \"percentage\": 20,\n              \"inclusive\": false\n            }\n          ]\n        }\n      ]\n    }\n  },\n  \"target_format\": \"pdf_a3\",\n  \"seller\": {\n    \"name\": \"BLTECH SAS\",\n    \"siren\": \"732829320\",\n    \"country\": \"FR\"\n  },\n  \"embed_epc_qr\": false\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Convert a sample invoice without bank details. Supply your own invoice and seller data for a private conversion."
       }
     },
     {
@@ -49,17 +44,15 @@
           {
             "key": "Content-Type",
             "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{POLAR_LICENSE_KEY}}",
-            "disabled": true
           }
         ],
-        "url": "{{BASE_URL}}/v1/validate/batch",
+        "url": "{{baseUrl}}/v1/validate/batch",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"requester_vat\": \"FR22424761419\",\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"type\": \"vies\",\n      \"value\": \"DE136695976\"\n    },\n    {\n      \"id\": \"2\",\n      \"type\": \"vies\",\n      \"value\": \"BE0403199702\"\n    }\n  ]\n}"
+        },
+        "auth": {
+          "type": "noauth"
         }
       }
     },
@@ -74,9 +67,9 @@
           }
         ],
         "url": {
-          "raw": "{{base_url}}/v1/parse/einvoice",
+          "raw": "{{baseUrl}}/v1/parse/einvoice",
           "host": [
-            "{{base_url}}"
+            "{{baseUrl}}"
           ],
           "path": [
             "v1",
@@ -87,6 +80,9 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"xml\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><Invoice xmlns=\\\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\\\" xmlns:cac=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\\\" xmlns:cbc=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\\\"><cbc:ID>BE-2026-0881</cbc:ID><cbc:IssueDate>2026-12-11</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyTaxScheme><cbc:CompanyID>BE0403199702</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Vlaanderen SaaS NV</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyTaxScheme><cbc:CompanyID>BE0403227515</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Gent Logistics BV</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID=\\\"EUR\\\">105.00</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">500.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\\\"EUR\\\">500.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\\\"EUR\\\">605.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\\\"EUR\\\">605.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\\\"C62\\\">5</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">500.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Peppol Pack</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\\\"EUR\\\">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
         }
       }
     },
@@ -104,33 +100,35 @@
           "mode": "raw",
           "raw": "{\n  \"reference\": \"+++090/9337/55493+++\"\n}"
         },
-        "url": "{{base_url}}/v1/validate/payment-ref"
+        "url": "{{baseUrl}}/v1/validate/payment-ref",
+        "auth": {
+          "type": "noauth"
+        }
       }
     },
     {
-      "name": "Generate German KoSIT XRechnung 3.0 UBL (BR-DE-1..21)",
+      "name": "Fill in • Generate German XRechnung 3.0 UBL",
       "request": {
         "method": "POST",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{polar_license_key}}",
-            "disabled": true
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"format\": \"xrechnung\",\n  \"invoice_number\": \"XR-2026-0042\",\n  \"issue_date\": \"2026-12-11\",\n  \"currency\": \"EUR\",\n  \"buyer_reference\": \"04011000-1234512345-06\",\n  \"payment_iban\": \"DE89370400440532013000\",\n  \"seller\": {\n    \"name\": \"Muster SaaS GmbH\",\n    \"vat\": \"DE136695976\",\n    \"country\": \"DE\",\n    \"contact\": {\n      \"name\": \"Max Mustermann\",\n      \"phone\": \"+4930123456\",\n      \"email\": \"billing@example.de\"\n    }\n  },\n  \"buyer\": {\n    \"name\": \"Freie Hansestadt Bremen\",\n    \"country\": \"DE\"\n  },\n  \"lines\": [\n    {\n      \"description\": \"Cloud API Enterprise\",\n      \"quantity\": 1,\n      \"unit_price\": 1000,\n      \"vat_rate\": 19\n    }\n  ]\n}"
+          "raw": "{\n  \"format\": \"xrechnung\",\n  \"invoice_number\": \"\",\n  \"issue_date\": \"\",\n  \"currency\": \"EUR\",\n  \"buyer_reference\": \"\",\n  \"payment_iban\": \"\",\n  \"seller\": {\n    \"name\": \"\",\n    \"vat\": \"\",\n    \"country\": \"DE\",\n    \"contact\": {\n      \"name\": \"\",\n      \"phone\": \"\",\n      \"email\": \"\"\n    }\n  },\n  \"buyer\": {\n    \"name\": \"\",\n    \"country\": \"DE\"\n  },\n  \"lines\": [\n    {\n      \"description\": \"\",\n      \"quantity\": null,\n      \"unit_price\": null,\n      \"vat_rate\": null\n    }\n  ]\n}"
         },
-        "url": "{{base_url}}/v1/generate/facturx-xml"
+        "url": "{{baseUrl}}/v1/generate/facturx-xml",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Replace the empty strings with your invoice number, issue date (YYYY-MM-DD), buyer reference, verified payment IBAN, seller details including VAT number and contact, buyer name and line description. Check the countries and currency. Replace each null with a number for quantity, unit price or VAT rate. The blank template returns HTTP 200 with valid=false and no XML. Use the CII request for a working example without bank details."
       }
     },
     {
-      "name": "Generate ISO 20022 SEPA Credit Transfer pain.001 XML",
+      "name": "Fill in • SEPA credit transfer pain.001 (XML response)",
       "request": {
         "method": "POST",
         "header": [
@@ -141,22 +139,21 @@
           {
             "key": "Accept",
             "value": "application/xml"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{polar_license_key}}",
-            "disabled": true
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"schema\": \"pain.001.001.03\",\n  \"execution_date\": \"2026-12-15\",\n  \"debtor\": {\n    \"name\": \"BLTECH EI\",\n    \"iban\": \"FR7630006000011234567890189\",\n    \"bic\": \"AGRIFRPP\"\n  },\n  \"transfers\": [\n    {\n      \"creditor_name\": \"OVH SAS\",\n      \"creditor_iban\": \"FR7630001007941234567890185\",\n      \"amount\": 118.8,\n      \"remittance_info\": \"FAC-2026-210\"\n    }\n  ]\n}"
+          "raw": "{\n  \"schema\": \"pain.001.001.03\",\n  \"execution_date\": \"\",\n  \"currency\": \"EUR\",\n  \"debtor\": {\n    \"name\": \"\",\n    \"iban\": \"\"\n  },\n  \"transfers\": [\n    {\n      \"creditor_name\": \"\",\n      \"creditor_iban\": \"\",\n      \"amount\": null\n    }\n  ]\n}"
         },
-        "url": "{{base_url}}/v1/generate/sepa-pain001"
+        "url": "{{baseUrl}}/v1/generate/sepa-pain001",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Enter the execution date (YYYY-MM-DD), the debtor’s name and verified IBAN, and each creditor’s name, verified IBAN and EUR amount from 0.01 to 999999999.99 with up to two decimal places. Add remittance_info to each transfer if needed. The blank request returns HTTP 422 without a transfer file."
       }
     },
     {
-      "name": "Generate Hybrid Factur-X PDF/A-3 + Embedded Vector EPC SEPA QR",
+      "name": "Generate a hybrid Factur-X PDF/A-3 (PDF response, no QR)",
       "request": {
         "method": "POST",
         "header": [
@@ -167,18 +164,17 @@
           {
             "key": "Accept",
             "value": "application/pdf"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{polar_license_key}}",
-            "disabled": true
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"include_epc_qr\": true,\n  \"invoice\": {\n    \"invoice_number\": \"INV-2026-210\",\n    \"issue_date\": \"2026-12-11\",\n    \"currency\": \"EUR\",\n    \"payment_iban\": \"FR7630006000011234567890189\",\n    \"payment_bic\": \"AGRIFRPP\",\n    \"seller\": {\n      \"name\": \"BLTECH EI\",\n      \"siren\": \"732829320\",\n      \"country\": \"FR\"\n    },\n    \"buyer\": {\n      \"name\": \"ACME BELGIUM NV\",\n      \"vat\": \"BE0403199702\",\n      \"country\": \"BE\"\n    },\n    \"lines\": [\n      {\n        \"description\": \"B2B SaaS Scale\",\n        \"quantity\": 1,\n        \"unit_price\": 990,\n        \"vat_rate\": 20\n      }\n    ]\n  }\n}"
+          "raw": "{\n  \"include_epc_qr\": false,\n  \"invoice\": {\n    \"invoice_number\": \"INV-2026-210\",\n    \"issue_date\": \"2026-12-11\",\n    \"currency\": \"EUR\",\n    \"seller\": {\n      \"name\": \"BLTECH EI\",\n      \"siren\": \"732829320\",\n      \"country\": \"FR\"\n    },\n    \"buyer\": {\n      \"name\": \"ACME BELGIUM NV\",\n      \"vat\": \"BE0403199702\",\n      \"country\": \"BE\"\n    },\n    \"lines\": [\n      {\n        \"description\": \"B2B SaaS Scale\",\n        \"quantity\": 1,\n        \"unit_price\": 990,\n        \"vat_rate\": 20\n      }\n    ]\n  }\n}"
         },
-        "url": "{{base_url}}/v1/embed/facturx-pdf"
+        "url": "{{baseUrl}}/v1/embed/facturx-pdf",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "The sample creates a PDF without bank details or a payment QR. For your own document, replace the entire invoice object and review the embedded XML."
       }
     },
     {
@@ -189,22 +185,20 @@
           {
             "key": "Content-Type",
             "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{polar_license_key}}",
-            "disabled": true
           }
         ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"vat\": \"BE0403199702\"\n}"
         },
-        "url": "{{base_url}}/v1/verify/peppol"
+        "url": "{{baseUrl}}/v1/verify/peppol",
+        "auth": {
+          "type": "noauth"
+        }
       }
     },
     {
-      "name": "Generate EPC069-12 / GiroCode SEPA Payment QR (Vector SVG)",
+      "name": "Fill in • EPC SEPA payment QR / GiroCode (SVG)",
       "request": {
         "method": "POST",
         "header": [
@@ -215,18 +209,17 @@
           {
             "key": "Accept",
             "value": "image/svg+xml"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{polar_license_key}}",
-            "disabled": true
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"beneficiary_name\": \"BLTECH EI\",\n  \"iban\": \"FR7630006000011234567890189\",\n  \"bic\": \"AGRIFRPP\",\n  \"amount_eur\": 1200.0,\n  \"remittance_text\": \"Facture INV-2026-210\"\n}"
+          "raw": "{\n  \"beneficiary_name\": \"\",\n  \"iban\": \"\",\n  \"amount_eur\": null\n}"
         },
-        "url": "{{base_url}}/v1/generate/epc-qr"
+        "url": "{{baseUrl}}/v1/generate/epc-qr",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Enter the verified beneficiary name, IBAN and an amount_eur from 0.01 to 999999999.99 with up to two decimal places. Add remittance_text if needed. Keep the amount field in the request. The blank template returns HTTP 422 without a QR code."
       }
     },
     {
@@ -243,11 +236,14 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"vat\": \"BE0403199702\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
         }
       }
     },
     {
-      "name": "Generate ISO 20022 SEPA Credit Transfer XML (pain.001)",
+      "name": "Fill in • SEPA credit transfer pain.001 (JSON response)",
       "request": {
         "method": "POST",
         "header": [
@@ -259,12 +255,16 @@
         "url": "{{baseUrl}}/v1/generate/sepa-pain001",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"schema\": \"pain.001.001.03\",\n  \"execution_date\": \"2026-12-15\",\n  \"debtor\": { \"name\": \"BLTECH EI\", \"iban\": \"FR7630006000011234567890189\", \"bic\": \"AGRIFRPP\" },\n  \"transfers\": [\n    { \"creditor_name\": \"OVH SAS\", \"creditor_iban\": \"FR7630001007941234567890185\", \"amount\": 118.80, \"remittance_info\": \"Facture FAC-2026-0099\" }\n  ]\n}"
-        }
+          "raw": "{\n  \"schema\": \"pain.001.001.03\",\n  \"execution_date\": \"\",\n  \"currency\": \"EUR\",\n  \"debtor\": {\n    \"name\": \"\",\n    \"iban\": \"\"\n  },\n  \"transfers\": [\n    {\n      \"creditor_name\": \"\",\n      \"creditor_iban\": \"\",\n      \"amount\": null\n    }\n  ]\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Enter the execution date (YYYY-MM-DD), the debtor’s name and verified IBAN, and each creditor’s name, verified IBAN and EUR amount from 0.01 to 999999999.99 with up to two decimal places. Add remittance_info to each transfer if needed. The blank request returns HTTP 422 without a transfer file."
       }
     },
     {
-      "name": "Convert JSON or PDF -> Hybrid Factur-X PDF/A-3 (EN 16931)",
+      "name": "Generate a hybrid Factur-X PDF/A-3 (JSON response, no QR)",
       "request": {
         "method": "POST",
         "header": [
@@ -276,8 +276,12 @@
         "url": "{{baseUrl}}/v1/embed/facturx-pdf",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"invoice\": {\n    \"invoice_number\": \"FAC-2026-0099\",\n    \"issue_date\": \"2026-12-11\",\n    \"currency\": \"EUR\",\n    \"payment_iban\": \"FR7630006000011234567890189\",\n    \"seller\": { \"name\": \"BLTECH EI\", \"siren\": \"941680472\", \"country\": \"FR\", \"city\": \"Paris\", \"postal_code\": \"75001\" },\n    \"buyer\": { \"name\": \"OVH SAS\", \"siren\": \"424761419\", \"country\": \"FR\", \"city\": \"Roubaix\", \"postal_code\": \"59100\" },\n    \"lines\": [{ \"description\": \"EU B2B Compliance Scale Plan\", \"quantity\": 1, \"unit_price\": 99, \"vat_rate\": 20 }]\n  }\n}"
-        }
+          "raw": "{\n  \"invoice\": {\n    \"invoice_number\": \"FAC-2026-0099\",\n    \"issue_date\": \"2026-12-11\",\n    \"currency\": \"EUR\",\n    \"seller\": {\n      \"name\": \"BLTECH EI\",\n      \"siren\": \"941680472\",\n      \"country\": \"FR\",\n      \"city\": \"Paris\",\n      \"postal_code\": \"75001\"\n    },\n    \"buyer\": {\n      \"name\": \"OVH SAS\",\n      \"siren\": \"424761419\",\n      \"country\": \"FR\",\n      \"city\": \"Roubaix\",\n      \"postal_code\": \"59100\"\n    },\n    \"lines\": [\n      {\n        \"description\": \"EU B2B Compliance Scale Plan\",\n        \"quantity\": 1,\n        \"unit_price\": 99,\n        \"vat_rate\": 20\n      }\n    ]\n  },\n  \"include_epc_qr\": false\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "The sample creates a PDF without bank details or a payment QR. For your own document, replace the entire invoice object and review the embedded XML."
       }
     },
     {
@@ -294,11 +298,15 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"format\": \"cii\",\n  \"invoice_number\": \"FAC-2026-0042\",\n  \"issue_date\": \"2026-09-15\",\n  \"currency\": \"EUR\",\n  \"seller\": { \"name\": \"BLTECH EI\", \"siren\": \"941680472\", \"country\": \"FR\", \"city\": \"Paris\", \"postal_code\": \"75001\" },\n  \"buyer\": { \"name\": \"OVH SAS\", \"siren\": \"424761419\", \"country\": \"FR\", \"city\": \"Roubaix\", \"postal_code\": \"59100\" },\n  \"lines\": [{ \"name\": \"API Compliance Subscription\", \"quantity\": 1, \"unit_price\": 250, \"vat_rate\": 20 }]\n}"
-        }
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "The sample generates CII XML without payment instructions. For your own invoice, replace the parties, invoice number, date, currency and lines. Set format to ubl for UBL XML."
       }
     },
     {
-      "name": "1-Call EU/FR Supplier KYB (INSEE + VIES Art. 138 + IBAN)",
+      "name": "EU/FR supplier KYB (INSEE and VIES)",
       "request": {
         "method": "POST",
         "header": [
@@ -310,8 +318,12 @@
         "url": "{{baseUrl}}/v1/kyb/eu-supplier",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"identifier\": \"424761419\",\n  \"iban\": \"FR7630006000011234567890189\",\n  \"requester_vat\": \"FR22424761419\"\n}"
-        }
+          "raw": "{\n  \"identifier\": \"424761419\",\n  \"requester_vat\": \"FR22424761419\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "This live example omits the optional IBAN. Add the supplier’s verified IBAN only in a private request."
       }
     },
     {
@@ -328,6 +340,9 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"vat\": \"FR22424761419\",\n  \"requester_vat\": \"FR22424761419\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
         }
       }
     },
@@ -345,6 +360,9 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"identifier\": \"424761419\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
         }
       }
     },
@@ -362,11 +380,14 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"vat\": \"DE136695976\",\n  \"supplier_country\": \"FR\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
         }
       }
     },
     {
-      "name": "ISO 13616 SEPA IBAN & BIC",
+      "name": "Check IBAN format (invalid example)",
       "request": {
         "method": "POST",
         "header": [
@@ -378,12 +399,16 @@
         "url": "{{baseUrl}}/v1/validate/iban",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"iban\": \"FR7630006000011234567890189\",\n  \"bic\": \"AGRIFRPP\"\n}"
-        }
+          "raw": "{\n  \"iban\": \"DE00\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "This deliberately incomplete input returns valid=false. Replace it with your own IBAN and add an optional bic to check the pair."
       }
     },
     {
-      "name": "Atomic Batch Validator (5 Free / 50-100 Paid)",
+      "name": "Atomic batch validation (includes a malformed IBAN)",
       "request": {
         "method": "POST",
         "header": [
@@ -395,12 +420,16 @@
         "url": "{{baseUrl}}/v1/validate/batch",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"items\": [\n    { \"id\": \"1\", \"type\": \"siren\", \"value\": \"732829320\" },\n    { \"id\": \"2\", \"type\": \"vat\", \"value\": \"DE136695976\" },\n    { \"id\": \"3\", \"type\": \"iban\", \"value\": \"FR7630006000011234567890189\" }\n  ]\n}"
-        }
+          "raw": "{\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"type\": \"siren\",\n      \"value\": \"732829320\"\n    },\n    {\n      \"id\": \"2\",\n      \"type\": \"vat\",\n      \"value\": \"DE136695976\"\n    },\n    {\n      \"id\": \"3\",\n      \"type\": \"iban\",\n      \"value\": \"DE00\"\n    }\n  ]\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Compare a SIREN and a VAT number with an intentionally incomplete IBAN. Check the result for each item."
       }
     },
     {
-      "name": "Remote MCP tools/list (17 Read-Only Tools)",
+      "name": "Remote MCP tools/list",
       "request": {
         "method": "POST",
         "header": [
@@ -413,11 +442,14 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+        },
+        "auth": {
+          "type": "noauth"
         }
       }
     },
     {
-      "name": "A2A v0.3 message/send (1-Call KYB Agent)",
+      "name": "A2A v0.3 message/send (SIREN validation)",
       "request": {
         "method": "POST",
         "header": [
@@ -430,11 +462,14 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"a2a-1\",\n  \"method\": \"message/send\",\n  \"params\": {\n    \"message\": {\n      \"role\": \"user\",\n      \"parts\": [{ \"kind\": \"data\", \"data\": { \"tool\": \"validate_siren\", \"arguments\": { \"siren\": \"732829320\" } } }]\n    }\n  }\n}"
+        },
+        "auth": {
+          "type": "noauth"
         }
       }
     },
     {
-      "name": "Convert E-Invoice Format (XRechnung / Peppol UBL <-> Factur-X CII <-> PDF/A-3 + EPC QR)",
+      "name": "Convert XRechnung XML to Factur-X PDF/A-3 (no QR)",
       "request": {
         "method": "POST",
         "header": [
@@ -445,54 +480,50 @@
           {
             "key": "Accept",
             "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{polarApiKey}}",
-            "disabled": true
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"xml\": \"<Invoice xmlns=\\\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\\\" xmlns:cac=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\\\" xmlns:cbc=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\\\"><cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID><cbc:ID>XR-2026-001</cbc:ID><cbc:IssueDate>2026-12-11</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cbc:BuyerReference>991-1234512345-98</cbc:BuyerReference><cac:AccountingSupplierParty><cac:Party><cac:PostalAddress><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyTaxScheme><cbc:CompanyID>DE123456789</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Muster GmbH</cbc:RegistrationName></cac:PartyLegalEntity><cac:Contact><cbc:Name>Finance</cbc:Name><cbc:Telephone>+4930123456</cbc:Telephone><cbc:ElectronicMail>billing@example.de</cbc:ElectronicMail></cac:Contact></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PostalAddress><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyLegalEntity><cbc:RegistrationName>Kunde AG</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty><cac:PaymentMeans><cbc:PaymentMeansCode>58</cbc:PaymentMeansCode><cbc:PaymentID>RF18539007547034</cbc:PaymentID><cac:PayeeFinancialAccount><cbc:ID>DE89370400440532013000</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans><cac:TaxTotal><cbc:TaxAmount currencyID=\\\"EUR\\\">190.00</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID=\\\"EUR\\\">1000.00</cbc:TaxableAmount><cbc:TaxAmount currencyID=\\\"EUR\\\">190.00</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">1000.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\\\"EUR\\\">1000.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\\\"EUR\\\">1190.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\\\"EUR\\\">1190.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\\\"C62\\\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">1000.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>API Plan</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID=\\\"EUR\\\">1000.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>\",\n  \"target_format\": \"pdfa3\",\n  \"include_epc_qr\": true\n}"
+          "raw": "{\n  \"xml\": \"<Invoice xmlns=\\\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\\\" xmlns:cac=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\\\" xmlns:cbc=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\\\"><cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID><cbc:ID>XR-2026-001</cbc:ID><cbc:IssueDate>2026-12-11</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cbc:BuyerReference>04011000-1234512345-06</cbc:BuyerReference><cac:AccountingSupplierParty><cac:Party><cac:PostalAddress><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyTaxScheme><cbc:CompanyID>DE123456788</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Muster GmbH</cbc:RegistrationName></cac:PartyLegalEntity><cac:Contact><cbc:Name>Finance</cbc:Name><cbc:Telephone>+4930123456</cbc:Telephone><cbc:ElectronicMail>billing@example.invalid</cbc:ElectronicMail></cac:Contact></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PostalAddress><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyLegalEntity><cbc:RegistrationName>Kunde AG</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty><cac:PaymentMeans><cbc:PaymentMeansCode>1</cbc:PaymentMeansCode></cac:PaymentMeans><cac:TaxTotal><cbc:TaxAmount currencyID=\\\"EUR\\\">190.00</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID=\\\"EUR\\\">1000.00</cbc:TaxableAmount><cbc:TaxAmount currencyID=\\\"EUR\\\">190.00</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">1000.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\\\"EUR\\\">1000.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\\\"EUR\\\">1190.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\\\"EUR\\\">1190.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\\\"C62\\\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">1000.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>API Plan</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID=\\\"EUR\\\">1000.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>\",\n  \"target_format\": \"pdfa3\",\n  \"include_epc_qr\": false\n}"
         },
-        "url": "{{baseUrl}}/v1/convert/einvoice"
+        "url": "{{baseUrl}}/v1/convert/einvoice",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "The source uses an unspecified payment method and contains no account or payment reference. Replace the whole XML for a private conversion. Bank details in your own XML may appear in the PDF even when the QR code is disabled."
       }
     },
     {
-      "name": "Verify API Key & Live Quota (0 Credits Consumed)",
+      "name": "Check anonymous sandbox quota (0 credits consumed)",
       "request": {
         "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{polarApiKey}}",
-            "disabled": true
-          }
-        ],
-        "url": "{{baseUrl}}/v1/auth/whoami"
+        "header": [],
+        "url": "{{baseUrl}}/v1/auth/whoami",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "No Auth returns the public sandbox limits. To check a subscription, duplicate this request privately, verify the destination and explicitly choose Bearer Token for that copy only. Keep credentials out of shared collections."
       }
     },
     {
-      "name": "Validate SEPA pain.001 XML Pre-Flight (Bank Rejection Catcher)",
+      "name": "Fill in • Validate pain.001 XML",
       "request": {
         "method": "POST",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/xml"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{polarApiKey}}",
-            "disabled": true
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.001.001.09\"><CstmrCdtTrfInitn><GrpHdr><MsgId>MSG-01</MsgId><CreDtTm>2026-12-11T10:00:00Z</CreDtTm><NbOfTxs>1</NbOfTxs><CtrlSum>50.00</CtrlSum></GrpHdr><PmtInf><PmtInfId>PMT-01</PmtInfId><PmtMtd>TRF</PmtMtd><ReqdExctnDt><Dt>2026-12-15</Dt></ReqdExctnDt><Dbtr><Nm>BLTECH EI</Nm></Dbtr><DbtrAcct><Id><IBAN>FR7630006000011234567890189</IBAN></Id></DbtrAcct><DbtrAgt><FinInstnId><BICFI>AGRIFRPP</BICFI></FinInstnId></DbtrAgt><CdtTrfTxInf><PmtId><EndToEndId>E2E-01</EndToEndId></PmtId><Amt><InstdAmt Ccy=\"EUR\">50.00</InstdAmt></Amt><Cdtr><Nm>OVH SAS</Nm></Cdtr><CdtrAcct><Id><IBAN>FR7630001007941234567890185</IBAN></Id></CdtrAcct></CdtTrfTxInf></PmtInf></CstmrCdtTrfInitn></Document>"
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.001.001.09\"><!-- Replace this entire document with your own pain.001 XML. --></Document>"
         },
-        "url": "{{baseUrl}}/v1/validate/sepa-pain001"
+        "url": "{{baseUrl}}/v1/validate/sepa-pain001",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Replace the entire body with your own pain.001 XML document, including its namespace. The empty envelope returns HTTP 200 with valid=false. Check the errors array."
       }
     },
     {
@@ -503,22 +534,20 @@
           {
             "key": "Content-Type",
             "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{polarApiKey}}",
-            "disabled": true
           }
         ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"identifier\": \"BE0403199702\",\n  \"requester_vat\": \"FR22424761419\"\n}"
         },
-        "url": "{{baseUrl}}/v1/readiness/einvoice-2026"
+        "url": "{{baseUrl}}/v1/readiness/einvoice-2026",
+        "auth": {
+          "type": "noauth"
+        }
       }
     },
     {
-      "name": "POST /v1/generate/sepa-pain008 — ISO 20022 SEPA Direct Debit XML (.02/.08 CORE/B2B)",
+      "name": "Fill in • SEPA direct debit pain.008 (CORE or B2B)",
       "request": {
         "method": "POST",
         "header": [
@@ -529,23 +558,27 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"schema\": \"pain.008.001.02\",\n  \"scheme\": \"CORE\",\n  \"sequence_type\": \"RCUR\",\n  \"collection_date\": \"2026-12-20\",\n  \"creditor\": {\n    \"name\": \"BLTECH EI\",\n    \"iban\": \"FR7630006000011234567890189\",\n    \"creditor_id\": \"FR72ZZZ123456\"\n  },\n  \"debits\": [\n    {\n      \"debtor_name\": \"OVH SAS\",\n      \"debtor_iban\": \"FR7630001007941234567890185\",\n      \"mandate_id\": \"RUM-2026-001\",\n      \"mandate_date\": \"2026-01-15\",\n      \"amount\": 120.5,\n      \"remittance_info\": \"Abonnement SaaS Dec 2026\"\n    }\n  ]\n}"
+          "raw": "{\n  \"schema\": \"pain.008.001.02\",\n  \"scheme\": \"CHOOSE_CORE_OR_B2B\",\n  \"sequence_type\": \"CHOOSE_FRST_RCUR_OOFF_OR_FNAL\",\n  \"collection_date\": \"\",\n  \"currency\": \"EUR\",\n  \"creditor\": {\n    \"name\": \"\",\n    \"iban\": \"\",\n    \"creditor_id\": \"\"\n  },\n  \"debits\": [\n    {\n      \"debtor_name\": \"\",\n      \"debtor_iban\": \"\",\n      \"mandate_id\": \"\",\n      \"mandate_date\": \"\",\n      \"amount\": null\n    }\n  ]\n}"
         },
         "url": {
-          "raw": "{{base_url}}/v1/generate/sepa-pain008",
+          "raw": "{{baseUrl}}/v1/generate/sepa-pain008",
           "host": [
-            "{{base_url}}"
+            "{{baseUrl}}"
           ],
           "path": [
             "v1",
             "generate",
             "sepa-pain008"
           ]
-        }
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Choose CORE or B2B and the correct sequence_type (FRST, RCUR, OOFF or FNAL). Enter the creditor’s name, verified IBAN and creditor ID, and the collection date. For each authorized debit, supply the debtor’s name, verified IBAN, signed mandate ID and signature date, and a EUR amount from 0.01 to 999999999.99 with up to two decimal places. Use YYYY-MM-DD dates. The mandate date must not be later than the collection date. The blank request returns HTTP 422 without a debit file."
       }
     },
     {
-      "name": "POST /v1/validate/sepa-pain008 — Pre-Flight SEPA Direct Debit & Creditor ID (ICS / Gläubiger-ID) Validator",
+      "name": "Fill in • Validate pain.008 XML",
       "request": {
         "method": "POST",
         "header": [
@@ -556,23 +589,27 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.008.001.02\"><!-- paste pain.008 XML --></Document>"
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.008.001.02\"><!-- Replace this entire document with your own pain.008 XML. --></Document>"
         },
         "url": {
-          "raw": "{{base_url}}/v1/validate/sepa-pain008",
+          "raw": "{{baseUrl}}/v1/validate/sepa-pain008",
           "host": [
-            "{{base_url}}"
+            "{{baseUrl}}"
           ],
           "path": [
             "v1",
             "validate",
             "sepa-pain008"
           ]
-        }
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Replace the entire body with your own pain.008 XML document, including its namespace. The empty envelope returns HTTP 422 with valid=false."
       }
     },
     {
-      "name": "POST /v1/parse/sepa-camt — ISO 20022 CAMT.053 & CAMT.054 Bank Statement Reconciliation Parser",
+      "name": "Fill in • Parse CAMT.053 or CAMT.054 XML",
       "request": {
         "method": "POST",
         "header": [
@@ -583,20 +620,27 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:camt.053.001.08\"><!-- paste CAMT.053 or CAMT.054 XML --></Document>"
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:camt.053.001.08\"><!-- Replace this entire document with your own CAMT.053 or CAMT.054 XML. --></Document>"
         },
         "url": {
-          "raw": "{{base_url}}/v1/parse/sepa-camt",
+          "raw": "{{baseUrl}}/v1/parse/sepa-camt",
           "host": [
-            "{{base_url}}"
+            "{{baseUrl}}"
           ],
           "path": [
             "v1",
             "parse",
             "sepa-camt"
           ]
-        }
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Replace the entire body with your own CAMT.053 or CAMT.054 XML document, including its namespace. The empty envelope returns HTTP 422 with valid=false."
       }
     }
-  ]
+  ],
+  "auth": {
+    "type": "noauth"
+  }
 }

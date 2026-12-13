@@ -74,3 +74,13 @@ For `convert_stripe_invoice_to_facturx`, retrieve the current invoice and includ
 For a new PDF, omit `pdf_base64`. Compare the balance in `summary.bt115_due_payable` to the latest provider record. Keep the document for review if settlement is unspecified, the result is invalid or an amount differs. A conversion receipt does not establish that funds moved.
 
 [Run the balance example](examples/stripe_webhook_to_facturx.mjs) or [read the integration guide](integrations/stripe-node-python-make-facturx-pdf.md).
+
+## Prepare payment data for review
+
+Use the payment schemas returned by `tools/list`. Read each field from a verified source. Ask for missing beneficiary, account, amount or mandate details before attempting generation. Keep test records separate. Use anonymous requests for examples.
+
+- For `generate_sepa_pain001` and `generate_sepa_pain008`, set `amount` on each row. Use positive EUR values up to 999999999.99 with at most two decimal places. For a debit, verify the mandate ID, signature date, scheme, sequence and collection date.
+- For `generate_epc_qr`, use `amount_eur`. Omission lets the payer choose the amount. Neither zero nor a null value means an open amount.
+- For `convert_einvoice_format` and `embed_facturx_pdf`, set `include_epc_qr` to `false`. For `convert_stripe_invoice_to_facturx`, set `embed_epc_qr` to `false`. Enable a new QR only when requested and after checking the beneficiary and payment details. Verify the embedded XML and visible PDF independently.
+
+A successful tool result or receipt hash alone cannot establish settlement. Use the payment provider or bank record for that.

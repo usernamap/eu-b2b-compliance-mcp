@@ -4,7 +4,11 @@
 
 Use these fictional invoices to check how the converter reads your spreadsheet. Keep the sample out of your accounting records. Never send or pay sample invoices.
 
-## Check the preview
+## Generate two PDFs without uploading a file
+
+[Open the two-invoice preview](https://compliance.bltech.tech/tools/csv-to-facturx#two-invoices). Leave the example unchanged. Check that the net amounts are €125.50 and €74.50. Select **Go to generation**, then **Generate Batch (.zip)**. Generation uses two free calls. When both rows show `OK`, download the ZIP. Expect two PDFs with embedded XML and one `audit-manifest.csv`. Verify both SHA-256 checksums before inspecting the documents.
+
+## Check a local CSV
 
 1. Choose `invoice-register.csv` in the file picker, or paste its contents including the header into the text box.
 2. Check for **2 invoices** and a **net total of 200.00 EUR**. The first row should show `DEMO-001` at 125.50 EUR and the second `DEMO-002` at 74.50 EUR. Both show 20% VAT.
@@ -29,8 +33,12 @@ A partial batch can also produce a ZIP. In the manifest, check each invoice numb
 
 ## Français
 
+[Essayez les deux factures préremplies](https://compliance.bltech.tech/fr/convertir-csv-en-factur-x#two-invoices). Sélectionnez **Accéder à la génération** puis **Générer le lot (.zip)**. Les deux appels sont gratuits pour cet exemple. Vérifiez les deux PDF et leurs empreintes dans `audit-manifest.csv`.
+
 Dans le [convertisseur](https://compliance.bltech.tech/fr/convertir-csv-en-factur-x), importez le CSV. L’aperçu local affiche **2 factures · Total HT 200.00 EUR**. Les champs de l’émetteur restent vides. **Exemple 3 factures (Gratuit)** remplace le CSV par trois factures fictives. La génération XML transmet leurs données au service. Ne les adressez à aucun client et ne les réglez pas.
 
 ## Deutsch
+
+[Zwei Musterrechnungen öffnen](https://compliance.bltech.tech/de/csv-zu-xrechnung-zugferd#two-invoices). Wählen Sie **Zur Erstellung** und dann **Stapel erzeugen (.zip)**. Das Beispiel nutzt zwei kostenlose Aufrufe. Prüfen Sie die beiden PDFs und ihre Prüfsummen in `audit-manifest.csv`.
 
 Öffnen Sie die CSV-Datei im [Konverter](https://compliance.bltech.tech/de/csv-zu-xrechnung-zugferd). Die lokale Vorschau zeigt **2 Rechnungen · Nettosumme 200.00 EUR**. Die Felder für den Aussteller bleiben leer. **3-Rechnungen Beispiel (Gratis)** ersetzt die CSV-Daten durch drei Musterrechnungen. Beim Erstellen der XML-Dateien werden die Daten an den Dienst übertragen. Bitte die Musterrechnungen weder versenden noch bezahlen.
