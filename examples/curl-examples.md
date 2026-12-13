@@ -52,6 +52,8 @@ curl -q -fsS https://compliance.bltech.tech/mcp \
 
 ## 7. Verify the origin of a response
 
+For OpenPeppol, submit one identifier or a name with an optional country. Preserve the full Finnish address (e.g. `0216:003701120389`). Check `valid` and `upstream_available` before `registered_on_peppol`, or `lookup_ok` in a batch. Treat name matches as candidates. An empty Directory search cannot rule out participation. Verify routing with the recipient. A receipt authenticates the API response. It cannot verify delivery to an access point.
+
 This sample uses two free calls. It keeps the original response in memory and passes the JSON directly to the verifier. Neither request uses an API key.
 
 ```bash

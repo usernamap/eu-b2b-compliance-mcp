@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2026--07--28%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.8`.
+Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.9`.
 
 | Start with | English | Français | Deutsch |
 |---|---|---|---|
@@ -31,6 +31,20 @@ For a checksum, use `validate_siren` or `validate_eu_vat`. These tools run on th
 | OpenPeppol Directory | A participant identifier, or a name and optional country |
 
 The service queries the registry for each live check. It does not store those results in a shared application cache. Technical traces can contain lookup URLs, and the registries have their own retention policies. Use sample data to evaluate the service and send only authorized business data. [See how the checks work](https://compliance.bltech.tech/status).
+
+### Check a Peppol address
+
+Start with the [Directory search](https://compliance.bltech.tech/tools/peppol-lookup) or [use the French form](https://compliance.bltech.tech/fr/verification-peppol). Enter one identifier or a company name. A country filters a name search only. The free button works even with an active key. The paid button uses one credit for a lookup. Clear the identifier field before you search by name.
+
+| What you have | JSON body for `POST /v1/verify/peppol` | What to check |
+|---|---|---|
+| A Belgian VAT number | `{"vat":"BE0403199702"}` | The Directory is queried for both the enterprise and VAT identifiers |
+| A Finnish OVT address | `{"participant_id":"0216:003701120389"}` | Keep the `0037` prefix and the exact routing suffix, if supplied |
+| A name and country | `{"name":"Sample company","country":"FI"}` | Review possible matches with the recipient |
+
+Require `valid` and `upstream_available` before using `registered_on_peppol`. In a batch, check `lookup_ok` on each row. A failed request leaves the answer unknown. A successful empty search only means the public Directory returned no listing. Publication is [voluntary](https://peppol.org/tools-support/peppol-directory/). Confirm the address, profile and routing with the recipient or access point.
+
+The [document identifiers](https://docs.peppol.eu/edelivery/codelists/) distinguish French CII XML (`supports_facturx_france_cii`) from a hybrid PDF (`supports_facturx_france_pdf`). A listed format cannot certify a particular file. The [Finnish generator](https://compliance.bltech.tech/fi/finvoice-peppol-ovt-api) creates a UBL draft. Verify VAT, routing and totals before sending.
 
 ### Verify a response in two calls
 
@@ -199,7 +213,7 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 | `audit_einvoice_readiness_2026` | `POST /v1/readiness/einvoice-2026` | Combine INSEE, VIES and Peppol results. Pause automation on `PARTIAL_UPSTREAM_UNAVAILABLE` and retry later. |
 | `validate_sepa_pain001` | `POST /v1/validate/sepa-pain001` | **ISO 20022 SEPA `pain.001.001.03`/`.09` Bank Pre-Flight Validator**: Catches `NbOfTxs`, cent-exact `CtrlSum`, Mod-97-10 IBAN/BIC, non-EPC Latin characters (with sanitized fix suggestions), duplicate `EndToEndId` & structured `RF`/OGM references before bank upload (`5` Free / `50` Indie / `250` Paid) |
 | `convert_einvoice_format` | `POST /v1/convert/einvoice` | Convert supported invoice fields between UBL, XRechnung, CII and Factur-X PDF. Check currency, document type, VAT, total, prepayments, rounding and balance. Review references and unmapped fields before sending. |
-| `verify_peppol_participant` | `POST /v1/verify/peppol` | Look up a participant or search names. Match the exact participant ID. With `upstream_available: false` the lookup is inconclusive. |
+| `verify_peppol_participant` | `POST /v1/verify/peppol` | Find advertised document types. [Interpret exact and partial results](#check-a-peppol-address). |
 | `embed_facturx_pdf` | `POST /v1/embed/facturx-pdf` | Embed invoice XML in an existing PDF or generate a new page. Check visible text, currency, totals, beneficiary and QR separately on any supplied page. |
 | `generate_epc_qr` | `POST /v1/generate/epc-qr` | Generate a payment QR in SVG. Use `amount_eur` for a fixed amount. Omit that field for a payer-chosen amount. Check the decoded account and amount. |
 | `validate_payment_reference` | `POST /v1/validate/payment-ref` | **EU Payment & E-Invoice Routing Reference Engine**: Validate & generate Belgian OGM/VCS (`+++XXX/XXXX/XXXXX+++` Mod-97), German XRechnung 3.0 Leitweg-ID (`BT-10` ISO 7064 Mod-97-10), ISO 11649 `RF`, and Swiss 27-digit `QRR` |
@@ -222,7 +236,7 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 | `generate_sepa_pain008` | `POST /v1/generate/sepa-pain008` | Prepare direct debit XML in EUR with the creditor ID, each mandate reference and its signature date. Check each mandate separately before submitting the file. |
 | `validate_sepa_pain008` | `POST /v1/validate/sepa-pain008` | Check direct debit XML before sending it to a bank. |
 | `parse_sepa_camt_to_json` | `POST /v1/parse/sepa-camt` | Read CAMT.053 statements and CAMT.054 notifications. Check `all_balances_reconciled` separately from `valid`. |
-| `validate_batch` | `POST /v1/validate/batch` | Atomic multi-item compliance & live OpenPeppol readiness (`type: "peppol"`) batch (`5` items Free Tier-0 / `50` Indie / `100` Paid, up to `20` live Peppol/batch) with single SHA-256 receipt |
+| `validate_batch` | `POST /v1/validate/batch` | Validate up to 5 items free, 50 with Indie or 100 with Pack, Starter or Scale. Peppol, VIES and readiness share a cap of 5 live rows free or 20 paid per batch. |
 
 ### 3 MCP Resources & 2 MCP Prompts
 - **Resources (`resources/list`, `resources/read`)**: `compliance://eu/factur-x-2026-rules`, `compliance://eu/vat-vies-art138-guide`, `compliance://eu/pricing-and-auth`.
