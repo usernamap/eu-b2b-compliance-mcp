@@ -4,20 +4,36 @@ Connect your client to `https://compliance.bltech.tech/mcp` using Streamable HTT
 
 ## 1. Add the endpoint
 
-Use the configuration format supported by your MCP client.
+Choose one method. Confirm that the server uses `https://compliance.bltech.tech/mcp` before you approve a connection. Add a new server entry without replacing other entries.
+
+- **Claude Desktop** uses a custom connector under **Customize → Connectors**. Paste the server URL and choose **No sign-in** for the free connection. A managed account may require an owner to add the connector first. Remote requests go through your Claude account.
+- **Cursor and VS Code** can use the [editor links](https://compliance.bltech.tech/docs/mcp#mcp-start). To add it manually, choose HTTP and enter the server URL.
+
+**Claude Code** from a terminal in your project
+
+```sh
+claude mcp add --transport http eu-b2b-compliance https://compliance.bltech.tech/mcp
+```
+
+**Codex CLI** from a terminal, without a license
+
+```sh
+codex mcp add eu-b2b-compliance --url https://compliance.bltech.tech/mcp
+```
+
+**Antigravity** supports the `serverUrl` field. Use the raw configuration in **Manage MCP Servers** to merge the entry.
 
 ```json
 {
   "mcpServers": {
     "eu-b2b-compliance": {
-      "type": "streamableHttp",
-      "url": "https://compliance.bltech.tech/mcp"
+      "serverUrl": "https://compliance.bltech.tech/mcp"
     }
   }
 }
 ```
 
-Clients using `"type": "http"` can use this configuration instead.
+For clients that expect `type` and `url` inside `mcpServers`, use this free configuration.
 
 ```json
 {
@@ -58,7 +74,15 @@ For OpenPeppol, submit one identifier or a name with an optional country. Preser
 
 Compare [plans in English](https://compliance.bltech.tech/pricing), [tarifs en français](https://compliance.bltech.tech/fr/tarifs) or [Preise auf Deutsch](https://compliance.bltech.tech/de/preise). Polar offers a one-time pack and three subscriptions. The free sandbox works without a purchase.
 
-After payment, configure your client to inject `Authorization: Bearer YOUR_POLAR_LICENSE_KEY` from a private secret store. The value in this example is a placeholder. Keep real keys out of prompts and shared files.
+Supply a Bearer token through your client’s secret settings. Keep the key out of chat, URLs, shell history and shared files. A client with a license can spend credits when it calls a tool.
+
+**Codex CLI** can read the key from a private environment variable. Set `POLAR_LICENSE_KEY` in the environment where Codex runs, then use the command below in place of the free one. Keep the variable name in the command.
+
+```sh
+codex mcp add eu-b2b-compliance --url https://compliance.bltech.tech/mcp --bearer-token-env-var POLAR_LICENSE_KEY
+```
+
+**VS Code with the Copilot harness** can expand environment variables in its native configuration. Make `POLAR_LICENSE_KEY` available on the host running the client. Use this example only in a client that supports this syntax.
 
 ```json
 {
@@ -67,7 +91,7 @@ After payment, configure your client to inject `Authorization: Bearer YOUR_POLAR
       "type": "http",
       "url": "https://compliance.bltech.tech/mcp",
       "headers": {
-        "Authorization": "Bearer YOUR_POLAR_LICENSE_KEY"
+        "Authorization": "Bearer ${POLAR_LICENSE_KEY}"
       }
     }
   }

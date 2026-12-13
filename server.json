@@ -3,7 +3,7 @@
   "name": "tech.bltech/eu-b2b-compliance-api",
   "title": "EU/FR 2026 B2B Compliance & Factur-X EN 16931 MCP",
   "description": "EU/FR/BE/DE 2026 B2B KYB, Factur-X PDF/A-3, live Peppol lookup & SEPA pain.001 API (31 VAT, VIES)",
-  "version": "2.28.10",
+  "version": "2.28.11",
   "websiteUrl": "https://compliance.bltech.tech/",
   "repository": {
     "url": "https://github.com/usernamap/eu-b2b-compliance-mcp",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional Polar License Key (Bearer EUB2BDEV-/EUB2BPK5-/EUB2BSTR-/EUB2BSCL-...) starting at 9 EUR/mo or 19 EUR prepaid pack. Omit for free Tier-0 sandbox.",
+          "description": "Optional Polar License Key (Bearer EUB2BDEV-/EUB2BPK5-/EUB2BSTR-/EUB2BSCL-...) starting at 9 EUR/mo HT or a separate 5,000-call pack for 19 EUR HT once. Omit for free Tier-0 sandbox.",
           "isRequired": false,
           "isSecret": true
         }

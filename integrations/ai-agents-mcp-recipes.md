@@ -27,6 +27,16 @@ Clients that use `mcpServers` and support `type: http` can load this entry. For 
 claude mcp add --transport http eu-b2b-compliance https://compliance.bltech.tech/mcp
 ```
 
+## Codex CLI and Claude Desktop
+
+For a free Codex connection, run the following command in a terminal.
+
+```sh
+codex mcp add eu-b2b-compliance --url https://compliance.bltech.tech/mcp
+```
+
+If you have a license, [configure the environment variable](../llms-install.md#3-add-a-key-if-you-need-higher-quotas) instead. In Claude Desktop, use a custom connector and paste `https://compliance.bltech.tech/mcp`. [Choose the setup for your client](https://compliance.bltech.tech/docs/mcp#mcp-clients).
+
 ## OpenAI Agents SDK for Python
 
 Use the [MCP client](https://openai.github.io/openai-agents-python/mcp/) from `openai-agents` in a Python script.
@@ -66,12 +76,16 @@ try {
 
 ## Try a sample via A2A
 
-This separate endpoint accepts A2A `message/send` requests. The example uses a sample SIREN to check the number and consumes one free request. A successful response includes `result.status.state` equal to `completed`. Inspect the returned artifact for the validation result.
+Send a `message/send` request to the separate A2A v0.3 endpoint. Use a new `messageId` for each message. The ID below is for this example only.
+
+Use the operation name from `tools/list` as `data.tool`. The four skills in the [Agent Card](https://compliance.bltech.tech/.well-known/agent-card.json) describe groups of operations. For example, use `validate_siren` for a checksum or `enrich_fr_company_live` for a live company lookup.
+
+This example checks a sample SIREN without a registry lookup and uses one free request. A successful response includes `result.status.state` equal to `completed`. Inspect the returned artifact for the validation result.
 
 ```bash
 curl -q -fsS https://compliance.bltech.tech/a2a \
   -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":"example","method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"data","data":{"tool":"validate_siren","arguments":{"siren":"732829320"}}}]}}}'
+  -d '{"jsonrpc":"2.0","id":"example","method":"message/send","params":{"message":{"kind":"message","messageId":"f36681bf-5a99-4314-9b6b-217d65b0105a","role":"user","parts":[{"kind":"data","data":{"tool":"validate_siren","arguments":{"siren":"732829320"}}}]}}}'
 ```
 
 ## Move from samples to real documents

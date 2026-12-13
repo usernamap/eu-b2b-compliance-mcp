@@ -5,7 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2026--07--28%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.10`.
+Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.11`.
 
 | Start with | English | Français | Deutsch |
 |---|---|---|---|
@@ -142,13 +142,37 @@ For clients using an `mcpServers` configuration, add this entry. Other clients c
 }
 ```
 
-### One-Command Claude Code Plugin + Agent Skill Install (Zero Local Binary)
+### Choose one terminal command
 
-```bash
+To connect the free server from a terminal, run the command for your client. If you already have a license, see [how to reference your key](llms-install.md#3-add-a-key-if-you-need-higher-quotas) first.
+
+**Claude Code** in your project directory
+
+```sh
+claude mcp add --transport http eu-b2b-compliance https://compliance.bltech.tech/mcp
+```
+
+**Codex CLI**
+
+```sh
+codex mcp add eu-b2b-compliance --url https://compliance.bltech.tech/mcp
+```
+
+For **Claude Desktop**, add a custom connector in your account. Paste `https://compliance.bltech.tech/mcp` and choose **No sign-in** for free access. [See the setup steps by client](https://compliance.bltech.tech/docs/mcp#mcp-clients).
+
+### Optional Claude Code plugin
+
+If you want the invoice skill alongside the server, choose this method instead of the terminal command. Review the [marketplace](.claude-plugin/marketplace.json), [server configuration](.mcp.json) and [skill](skills/eu-einvoicing-en16931-compliance/SKILL.md) before adding them.
+
+Enter each line separately **inside Claude Code**. Wait for the first step to finish before adding the plugin.
+
+```text
 /plugin marketplace add usernamap/eu-b2b-compliance-mcp
+```
+
+```text
 /plugin install eu-b2b-compliance@eu-b2b-compliance
 ```
-(Or via CLI: `claude mcp add --transport http eu-b2b-compliance-api https://compliance.bltech.tech/mcp`)
 
 ### Plans and API keys
 
