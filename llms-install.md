@@ -128,6 +128,12 @@ Call `parse_sepa_camt_to_json` with the [sample statement](examples/sample-camt0
 
 For a KSeF VAT invoice, read `totals.payable_amount` and `totals.prepaid_amount` alongside `totals.grand_total`. Stop on an invalid document or an unknown balance. Review ambiguous SEPA dates, amounts and accounts at the source before submitting any file to a bank.
 
+## Choose the right supplier check
+
+Use `validate_iban` for the IBAN checksum and optional BIC. Omit `include_peppol`. This deprecated option has no effect on the IBAN check, which still costs one call when you use a license. Verify account ownership separately.
+
+For an authorized directory lookup, call `verify_peppol_participant` with a supported identifier or a company name. To request a lookup during `audit_eu_supplier_kyb`, supply a VAT number or French identifier and set `include_peppol` to `true`.
+
 ## Prepare payment data for review
 
 Use the payment schemas returned by `tools/list`. Read each field from a verified source. Ask for missing beneficiary, account, amount or mandate details before attempting generation. Keep test records separate. Use anonymous requests for examples.

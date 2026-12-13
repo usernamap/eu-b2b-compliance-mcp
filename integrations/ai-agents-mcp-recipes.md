@@ -80,6 +80,10 @@ Send a `message/send` request to the separate A2A v0.3 endpoint. Use a new `mess
 
 Use the operation name from `tools/list` as `data.tool`. The four skills in the [Agent Card](https://compliance.bltech.tech/.well-known/agent-card.json) describe groups of operations. For example, use `validate_siren` for a checksum or `enrich_fr_company_live` for a live company lookup.
 
+Send one operation per message. Put `tool` and `arguments` together in a data part. For a text part, encode that same object as a JSON string. See the [A2A request example](https://compliance.bltech.tech/docs/mcp#a2a).
+
+In [Postman](postman-collection-v2.1.json), the A2A request uses `{{$guid}}` to generate a fresh `messageId` when you send it. If you copy the raw body into another client, replace that placeholder with a new UUID.
+
 This example checks a sample SIREN without a registry lookup and uses one free request. A successful response includes `result.status.state` equal to `completed`. Inspect the returned artifact for the validation result.
 
 ```bash
