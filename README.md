@@ -233,10 +233,28 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 ## Ready-to-Import Integrations (Stripe/Node/Python/Make, n8n, Postman, GitHub Actions)
 - **AI Agents & IDE Recipes (Claude Code, Cursor, OpenAI Agents SDK, Vercel AI SDK, A2A v0.3)**: [`integrations/ai-agents-mcp-recipes.md`](integrations/ai-agents-mcp-recipes.md)
 - **Stripe / Node.js / Python / Make.com / Zapier -> Hybrid Factur-X PDF/A-3 Recipe**: [`integrations/stripe-node-python-make-facturx-pdf.md`](integrations/stripe-node-python-make-facturx-pdf.md)
-- **n8n Workflow (Factur-X 2026 PDF/A-3 + Supplier KYB)**: [`integrations/n8n-facturx-2026-and-kyb.json`](integrations/n8n-facturx-2026-and-kyb.json)
+- [Review an incoming invoice in n8n](#review-a-supplier-invoice-in-n8n) with separate invoice and supplier receipts.
 - [Run the EHF and SEPA example](examples/nordics_ehf_and_sepa_batch.mjs) with `node examples/nordics_ehf_and_sepa_batch.mjs`. Three anonymous requests generate an invoice, convert it to PDF and verify that an empty transfer batch is rejected.
 - **Postman Collection v2.1** with anonymous examples and payment templates to complete: [`integrations/postman-collection-v2.1.json`](integrations/postman-collection-v2.1.json)
-- **GitHub Actions CI Gate (Validate Factur-X PDFs on PR)**: [`integrations/github-actions-facturx-ci.yml`](integrations/github-actions-facturx-ci.yml)
+- [Check synthetic PDF and XML fixtures in GitHub Actions](#check-synthetic-pdf-and-xml-fixtures-in-github-actions) with explicit opt-in.
+
+### Review a supplier invoice in n8n
+
+1. Import [the inactive workflow](integrations/n8n-facturx-2026-and-kyb.json). Use a version of n8n that supports Form Trigger 2.8 and separate binary data. Attach a Basic Auth credential to the form, keep the URL private and use HTTPS. Check your instance’s execution history and storage settings before testing.
+2. Start a test execution and upload **one synthetic hybrid PDF**, up to 2 MiB. The first call sends the PDF to this service. It can check the seller and buyer against VIES and the French company register. The second call runs only after a clear invoice check. It sends supplier identifiers and, if entered, the IBAN and requester VAT. Use only data you have permission to share.
+3. Inspect the final node. `READY_FOR_ERP_REVIEW` means the technical checks passed. Confirm the document, counterparty and bank details independently before posting. `MANUAL_FINANCE_REVIEW`, a stopped execution or an empty result needs investigation. The template never authorizes payment. Without a VIES consultation number, a VAT lookup can require manual review.
+
+**Updating an existing import?** Reimport into a separate inactive workflow. The previous template could miss the PDF field or route invoice warnings to the posting branch. It could also put the supplier hash in the invoice field. Review earlier decisions against the original documents. The new outputs separate `audit_receipt_sha256` for the invoice and `kyb_receipt_sha256` for the supplier. Update any rule that expects `READY_FOR_ERP_POSTING`. A digest alone cannot authenticate a response.
+
+A complete run makes two live calls. For paid volumes, use n8n Header Auth on **both** HTTP nodes with the `Authorization` header and a Bearer value stored in credentials. Keep keys out of exported JSON. [Compare usage limits](https://compliance.bltech.tech/pricing) before connecting a license.
+
+### Check synthetic PDF and XML fixtures in GitHub Actions
+
+Copy [the sample](integrations/github-actions-facturx-ci.yml) into `.github/workflows/` in a dedicated test repository. Changes under `invoices/` trigger a check of **all** PDF and UTF-8 XML files under that directory, including nested files. The job sends their contents to `compliance.bltech.tech`. Use a repository containing only synthetic examples and restrict who can submit changes.
+
+Set the repository variable `FACTURX_SEND_TEST_FIXTURES` to `true` only after reviewing the directory and approving these requests. The job fails before checkout without this opt-in. The template runs anonymously. Keep paid keys and customer invoices out of pull requests.
+
+An empty set, a symlink, invalid input, warnings, an unexpected response, a digest mismatch or an HTTP error fails the job. A rate limit can also stop a run. Check the first failing fixture locally. A passing run covers these API checks only. It cannot certify PDF/A conformance or legal compliance. Earlier versions could finish without checking XML or PDFs outside a single subdirectory level.
 
 ## Examples, Ecosystem, Security & Legal
 - Curated Belgium Peppol 2026 Hub (`0208`/`9925`, OGM/VCS, UBL 2.1, SEPA): https://github.com/usernamap/awesome-belgium-peppol-2026

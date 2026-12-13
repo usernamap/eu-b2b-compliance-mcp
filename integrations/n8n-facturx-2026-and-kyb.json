@@ -1,54 +1,65 @@
 {
-  "name": "Audit EU Factur-X 2026 PDF Invoices and Run Supplier KYB Checks",
+  "name": "Check one Factur-X PDF and route the invoice and supplier results for review",
   "nodes": [
     {
       "parameters": {
-        "content": "### Deterministic EU/FR 2026 Factur-X PDF/A-3 & Supplier KYB Audit (Zero LLM)\n\nLive API & Docs: https://compliance.bltech.tech/\nExamples & OpenAPI 3.1: https://github.com/usernamap/eu-b2b-compliance-mcp\n\nThis workflow runs 100% deterministic compliance checks (no LLM hallucination, zero payload persistence, signed SHA-256 receipts):\n1. Extracts embedded Factur-X CII or Peppol UBL 2.1 XML directly from an uploaded PDF/A-3 (`FlateDecode` zip-bomb safe, <= 2 MiB).\n2. Validates EN 16931 arithmetic (`BR-16`, `BR-CO-10/13/15/16`) and France Sept 2026 e-invoicing mentions.\n3. Live-verifies Seller & Buyer SIREN/VAT against French Government INSEE SIRENE & European Commission VIES.\n4. Optionally checks supplier SEPA IBAN country consistency (`POST /v1/kyb/eu-supplier`) to flag IBAN hijacking.\n\nFree Tier-0 sandbox requires zero signup (12 req/min & 25 live audits/24h per IP). For production volumes, add an n8n Header Auth credential (`Authorization: Bearer YOUR_POLAR_LICENSE_KEY`, plans from 9 EUR/mo or 19 EUR one-time 5k pack). Never commit real API keys into exported workflows.",
-        "height": 460,
-        "width": 520,
+        "content": "### Check an invoice before ERP review\n\nImport inactive. Attach your own **Basic Auth** credential to the form. Use TLS and keep the form private. Try one synthetic hybrid PDF (up to 2 MiB). Only send data you may share with the service and its registries.\n\nThe first request sends the PDF to compliance.bltech.tech. The service can query VIES and the French company register. Only a clear invoice with verified parties reaches the supplier check. That request can include the optional IBAN and requester VAT. An IBAN check cannot establish ownership.\n\nBoth requests stop on HTTP errors. Treat a stopped or empty execution as unresolved. Inspect the final node in test mode. The two hashes refer to different responses. Check the original document, supplier and bank details independently before posting or paying.\n\nThe free tier allows 12 requests/minute and 25 live calls per 24 hours per IP. A full run uses two live calls. For paid use, configure Header Auth in both HTTP nodes with your own license. Keep it out of the workflow JSON.\n\n[Service and limits](https://compliance.bltech.tech/pricing) · [Integration notes](https://github.com/usernamap/eu-b2b-compliance-mcp/tree/main/integrations)",
+        "width": 550,
+        "height": 600,
         "color": 5
       },
       "id": "e1000000-0000-0000-0000-000000000001",
       "name": "How to use",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [-420, -100],
+      "position": [
+        -420,
+        -100
+      ],
       "notes": "MIT License — BLTECH (https://compliance.bltech.tech). Pure-web REST integration; zero local binary."
     },
     {
       "parameters": {
-        "formTitle": "Audit Factur-X 2026 PDF & Supplier KYB",
-        "formDescription": "Upload a hybrid Factur-X / ZUGFeRD PDF/A-3 invoice to run EN 16931 math, live INSEE/VIES verification, and optional SEPA IBAN fraud check.",
+        "authentication": "basicAuth",
+        "formTitle": "Check a hybrid invoice for review",
+        "formDescription": "Submit one permitted PDF up to 2 MiB. The compliance service may check supplier and buyer identifiers with VIES and the French company register. This form does not authorize payment.",
         "formFields": {
           "values": [
             {
-              "fieldLabel": "Factur-X PDF",
+              "fieldLabel": "Hybrid Factur-X PDF",
+              "fieldName": "invoice",
               "fieldType": "file",
+              "multipleFiles": false,
               "acceptFileTypes": ".pdf",
               "requiredField": true
             },
             {
-              "fieldLabel": "Requester EU VAT (optional for Art. 138 proof)",
+              "fieldLabel": "Requester EU VAT for supplier verification (optional)",
+              "fieldName": "requester_vat",
               "fieldType": "text",
-              "placeholder": "FR22424761419",
               "requiredField": false
             },
             {
-              "fieldLabel": "Supplier SEPA IBAN (optional fraud country check)",
+              "fieldLabel": "Supplier IBAN for syntax and country checks (optional)",
+              "fieldName": "supplier_iban",
               "fieldType": "text",
-              "placeholder": "FR7630006000011234567890189",
               "requiredField": false
             }
           ]
         },
         "responseMode": "lastNode",
-        "options": {}
+        "options": {
+          "showHeaders": false
+        }
       },
       "id": "e1000000-0000-0000-0000-000000000002",
       "name": "On invoice upload",
       "type": "n8n-nodes-base.formTrigger",
-      "typeVersion": 2.2,
-      "position": [180, 120],
+      "typeVersion": 2.8,
+      "position": [
+        180,
+        120
+      ],
       "webhookId": "f14a8e20-6c42-49b1-9f30-facturx2026a"
     },
     {
@@ -61,10 +72,6 @@
             {
               "name": "verify_live",
               "value": "true"
-            },
-            {
-              "name": "requester_vat",
-              "value": "={{ $json['Requester EU VAT (optional for Art. 138 proof)'] || '' }}"
             }
           ]
         },
@@ -79,16 +86,32 @@
         },
         "sendBody": true,
         "contentType": "binaryData",
-        "inputDataFieldName": "Factur-X PDF",
+        "inputDataFieldName": "invoice",
         "options": {
-          "timeout": 15000
+          "timeout": 20000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "sendCredentialsOnCrossOriginRedirect": false,
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "neverError": false,
+              "fullResponse": true
+            }
+          }
         }
       },
       "id": "e1000000-0000-0000-0000-000000000003",
-      "name": "Audit Factur-X PDF/A-3 (2026 + Live INSEE & VIES)",
+      "name": "Check invoice and parties",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [440, 120]
+      "position": [
+        440,
+        120
+      ]
     },
     {
       "parameters": {
@@ -96,12 +119,58 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict"
+            "typeValidation": "strict",
+            "version": 2
           },
           "conditions": [
             {
-              "id": "cond-valid-2026",
-              "leftValue": "={{ $json.valid }}",
+              "id": "http-status",
+              "leftValue": "={{ $json.statusCode === 200 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "check-result",
+              "leftValue": "={{ ($json.body?.valid === true) && ($json.body?.reform_2026_verdict === 'READY') && ($json.body?.input_format === 'pdf_a3') && ($json.body?.xml_extracted === true) && (['CII_FACTURX_EN16931','UBL_2_1_PEPPOL_EN16931'].includes($json.body?.syntax)) && (Number.isInteger($json.body?.extracted?.line_count) && $json.body?.extracted.line_count > 0) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "check-alerts",
+              "leftValue": "={{ (Array.isArray($json.body?.en16931_errors) && $json.body?.en16931_errors.length === 0) && (Array.isArray($json.body?.fr_2026_warnings) && $json.body?.fr_2026_warnings.length === 0) && (Array.isArray($json.body?.en16931_rules_passed) && $json.body?.en16931_rules_passed.length > 0) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "check-evidence",
+              "leftValue": "={{ ($json.body?.receipt?.operation === 'audit_facturx_2026' && $json.body?.receipt?.covers_full_payload === true && typeof $json.body?.receipt?.receipt_sha256 === 'string' && /^[a-f0-9]{64}$/.test($json.body?.receipt?.receipt_sha256)) && (typeof $json.body?.pdf_sha256 === 'string' && /^[a-f0-9]{64}$/.test($json.body?.pdf_sha256)) && (typeof $json.body?.xml_sha256 === 'string' && /^[a-f0-9]{64}$/.test($json.body?.xml_sha256)) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "check-seller",
+              "leftValue": "={{ ((typeof $json.body?.extracted?.bt31_seller_vat === 'string' && $json.body?.extracted?.bt31_seller_vat.length > 2) ? (((typeof $json.body?.extracted?.bt31_seller_vat === 'string' && $json.body?.extracted?.bt31_seller_vat.length > 2) && ($json.body?.counterparty_live_checks?.seller_vies?.vies_live_verified === true) && ($json.body?.counterparty_live_checks?.seller_vies?.valid === true) && ($json.body?.counterparty_live_checks?.seller_vies?.normalized === $json.body?.extracted?.bt31_seller_vat)) && (!(String($json.body?.extracted?.bt31_seller_vat || '').toUpperCase().startsWith('FR')) || ((typeof $json.body?.extracted?.bt30_seller_legal_id === 'string' && /^([0-9]{9}|[0-9]{14})$/.test($json.body?.extracted?.bt30_seller_legal_id)) && ($json.body?.counterparty_live_checks?.seller_insee?.found === true) && ($json.body?.counterparty_live_checks?.seller_insee?.active === true) && ($json.body?.counterparty_live_checks?.seller_insee?.siren === $json.body?.extracted?.bt30_seller_legal_id.slice(0,9)) && (!$json.body?.extracted?.bt31_seller_vat || $json.body?.counterparty_live_checks?.seller_insee?.derived_fr_vat === $json.body?.extracted?.bt31_seller_vat)))) : (!$json.body?.extracted?.bt31_seller_vat && (typeof $json.body?.extracted?.bt30_seller_legal_id === 'string' && /^([0-9]{9}|[0-9]{14})$/.test($json.body?.extracted?.bt30_seller_legal_id)) && ($json.body?.counterparty_live_checks?.seller_insee?.found === true) && ($json.body?.counterparty_live_checks?.seller_insee?.active === true) && ($json.body?.counterparty_live_checks?.seller_insee?.siren === $json.body?.extracted?.bt30_seller_legal_id.slice(0,9)) && (!$json.body?.extracted?.bt31_seller_vat || $json.body?.counterparty_live_checks?.seller_insee?.derived_fr_vat === $json.body?.extracted?.bt31_seller_vat))) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "check-buyer",
+              "leftValue": "={{ ((typeof $json.body?.extracted?.bt48_buyer_vat === 'string' && $json.body?.extracted?.bt48_buyer_vat.length > 2) ? (((typeof $json.body?.extracted?.bt48_buyer_vat === 'string' && $json.body?.extracted?.bt48_buyer_vat.length > 2) && ($json.body?.counterparty_live_checks?.buyer_vies?.vies_live_verified === true) && ($json.body?.counterparty_live_checks?.buyer_vies?.valid === true) && ($json.body?.counterparty_live_checks?.buyer_vies?.normalized === $json.body?.extracted?.bt48_buyer_vat)) && (!(String($json.body?.extracted?.bt48_buyer_vat || '').toUpperCase().startsWith('FR')) || ((typeof $json.body?.extracted?.bt47_buyer_legal_id === 'string' && /^([0-9]{9}|[0-9]{14})$/.test($json.body?.extracted?.bt47_buyer_legal_id)) && ($json.body?.counterparty_live_checks?.buyer_insee?.found === true) && ($json.body?.counterparty_live_checks?.buyer_insee?.active === true) && ($json.body?.counterparty_live_checks?.buyer_insee?.siren === $json.body?.extracted?.bt47_buyer_legal_id.slice(0,9)) && (!$json.body?.extracted?.bt48_buyer_vat || $json.body?.counterparty_live_checks?.buyer_insee?.derived_fr_vat === $json.body?.extracted?.bt48_buyer_vat)))) : (!$json.body?.extracted?.bt48_buyer_vat && (typeof $json.body?.extracted?.bt47_buyer_legal_id === 'string' && /^([0-9]{9}|[0-9]{14})$/.test($json.body?.extracted?.bt47_buyer_legal_id)) && ($json.body?.counterparty_live_checks?.buyer_insee?.found === true) && ($json.body?.counterparty_live_checks?.buyer_insee?.active === true) && ($json.body?.counterparty_live_checks?.buyer_insee?.siren === $json.body?.extracted?.bt47_buyer_legal_id.slice(0,9)) && (!$json.body?.extracted?.bt48_buyer_vat || $json.body?.counterparty_live_checks?.buyer_insee?.derived_fr_vat === $json.body?.extracted?.bt48_buyer_vat))) }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -114,27 +183,47 @@
         "options": {}
       },
       "id": "e1000000-0000-0000-0000-000000000004",
-      "name": "Invoice EN 16931 & Counterparty Valid?",
+      "name": "Clear invoice and verified parties?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [700, 120]
+      "position": [
+        700,
+        120
+      ]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://compliance.bltech.tech/v1/kyb/eu-supplier",
         "sendBody": true,
+        "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ vat: $json.extracted?.bt31_seller_vat || undefined, identifier: $json.extracted?.bt30_seller_legal_id || undefined, iban: $('On invoice upload').item.json['Supplier SEPA IBAN (optional fraud country check)'] || undefined, requester_vat: $('On invoice upload').item.json['Requester EU VAT (optional for Art. 138 proof)'] || undefined }) }}",
+        "jsonBody": "={{ JSON.stringify({ vat: $json.body?.extracted?.bt31_seller_vat || undefined, identifier: (!$json.body?.extracted?.bt31_seller_vat || $json.body?.extracted?.bt31_seller_vat?.startsWith('FR')) ? $json.body?.extracted?.bt30_seller_legal_id || undefined : undefined, iban: $('On invoice upload').first().json.supplier_iban || undefined, requester_vat: $('On invoice upload').first().json.requester_vat || undefined }) }}",
         "options": {
-          "timeout": 15000
+          "timeout": 20000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "sendCredentialsOnCrossOriginRedirect": false,
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "neverError": false,
+              "fullResponse": true
+            }
+          }
         }
       },
       "id": "e1000000-0000-0000-0000-000000000005",
-      "name": "Run 1-Call Supplier KYB & IBAN Check",
+      "name": "Check supplier and optional IBAN",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [980, 20]
+      "position": [
+        980,
+        20
+      ]
     },
     {
       "parameters": {
@@ -143,25 +232,49 @@
             {
               "id": "out-status-pass",
               "name": "ap_decision",
-              "value": "={{ $json.kyb_status === 'PASS' ? 'READY_FOR_ERP_POSTING' : 'MANUAL_FINANCE_REVIEW' }}",
+              "value": "={{ $json.statusCode === 200 && ($json.body?.valid === true) && ($json.body?.kyb_status === 'PASS') && ($json.body?.risk_score === 0) && (Array.isArray($json.body?.errors) && $json.body?.errors.length === 0) && (Array.isArray($json.body?.risk_flags) && $json.body?.risk_flags.length === 0) && ($json.body?.receipt?.operation === 'audit_eu_supplier_kyb' && $json.body?.receipt?.covers_full_payload === true && typeof $json.body?.receipt?.receipt_sha256 === 'string' && /^[a-f0-9]{64}$/.test($json.body?.receipt?.receipt_sha256)) && ($json.body?.receipt?.receipt_sha256 !== $('Check invoice and parties').first().json.body.receipt?.receipt_sha256) && (!$('Check invoice and parties').first().json.body.extracted?.bt31_seller_vat || ($json.body?.normalized_vat === $('Check invoice and parties').first().json.body.extracted?.bt31_seller_vat && $json.body?.checks?.eu_vies_live?.vies_live_verified === true && $json.body?.checks?.eu_vies_live?.valid === true && $json.body?.checks?.eu_vies_live?.normalized === $('Check invoice and parties').first().json.body.extracted?.bt31_seller_vat)) && (($('Check invoice and parties').first().json.body.extracted?.bt31_seller_vat && !$('Check invoice and parties').first().json.body.extracted?.bt31_seller_vat.startsWith('FR')) || ($json.body?.checks?.insee_sirene?.active === true && $json.body?.checks?.insee_sirene?.found === true && $json.body?.checks?.insee_sirene?.siren === $('Check invoice and parties').first().json.body.extracted?.bt30_seller_legal_id?.slice(0,9))) && (!$('On invoice upload').first().json.supplier_iban || ($json.body?.checks?.iban_sepa?.valid === true && $json.body?.checks?.iban_sepa?.normalized === $('On invoice upload').first().json.supplier_iban.toUpperCase().replace(/\\s+/g, ''))) && (!$('On invoice upload').first().json.requester_vat || (typeof $json.body?.consultation_number === 'string' && $json.body?.consultation_number.length > 0 && $json.body?.checks?.eu_vies_live?.consultation_number === $json.body?.consultation_number && $json.body?.checks?.eu_vies_live?.requester_vat === $('On invoice upload').first().json.requester_vat.toUpperCase().replace(/\\s+/g, ''))) ? 'READY_FOR_ERP_REVIEW' : 'MANUAL_FINANCE_REVIEW' }}",
               "type": "string"
             },
             {
-              "id": "out-score",
-              "name": "kyb_risk_score",
-              "value": "={{ $json.risk_score }}",
-              "type": "number"
+              "id": "invoice-verdict",
+              "name": "reform_2026_verdict",
+              "value": "={{ ['READY','NON_COMPLIANT','WARNINGS'].includes($('Check invoice and parties').first().json.body.reform_2026_verdict) ? $('Check invoice and parties').first().json.body.reform_2026_verdict : 'UNKNOWN' }}",
+              "type": "string"
+            },
+            {
+              "id": "invoice-hash",
+              "name": "audit_receipt_sha256",
+              "value": "={{ typeof $('Check invoice and parties').first().json.body.receipt?.receipt_sha256 === 'string' && /^[a-f0-9]{64}$/.test($('Check invoice and parties').first().json.body.receipt?.receipt_sha256) ? $('Check invoice and parties').first().json.body.receipt?.receipt_sha256 : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "document-hash",
+              "name": "pdf_sha256",
+              "value": "={{ typeof $('Check invoice and parties').first().json.body.pdf_sha256 === 'string' && /^[a-f0-9]{64}$/.test($('Check invoice and parties').first().json.body.pdf_sha256) ? $('Check invoice and parties').first().json.body.pdf_sha256 : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "no-payment",
+              "name": "payment_authorized",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "supplier-hash",
+              "name": "kyb_receipt_sha256",
+              "value": "={{ typeof $json.body?.receipt?.receipt_sha256 === 'string' && /^[a-f0-9]{64}$/.test($json.body?.receipt?.receipt_sha256) ? $json.body?.receipt?.receipt_sha256 : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "kyb-result",
+              "name": "kyb_status",
+              "value": "={{ ['PASS','REJECT','REVIEW'].includes($json.body?.kyb_status) ? $json.body?.kyb_status : 'UNKNOWN' }}",
+              "type": "string"
             },
             {
               "id": "out-art138",
               "name": "vies_art138_consultation_number",
-              "value": "={{ $json.consultation_number || '' }}",
-              "type": "string"
-            },
-            {
-              "id": "out-receipt",
-              "name": "audit_receipt_sha256",
-              "value": "={{ $json.receipt?.receipt_sha256 || '' }}",
+              "value": "={{ typeof $json.body?.consultation_number === 'string' ? $json.body?.consultation_number : '' }}",
               "type": "string"
             }
           ]
@@ -169,10 +282,13 @@
         "options": {}
       },
       "id": "e1000000-0000-0000-0000-000000000006",
-      "name": "Approve for AP / ERP",
+      "name": "Prepare separate review evidence",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [1240, 20]
+      "position": [
+        1240,
+        20
+      ]
     },
     {
       "parameters": {
@@ -181,25 +297,43 @@
             {
               "id": "out-status-rej",
               "name": "ap_decision",
-              "value": "REJECTED_NON_COMPLIANT",
+              "value": "MANUAL_FINANCE_REVIEW",
               "type": "string"
             },
             {
-              "id": "out-verdict",
+              "id": "invoice-verdict",
               "name": "reform_2026_verdict",
-              "value": "={{ $json.reform_2026_verdict }}",
+              "value": "={{ ['READY','NON_COMPLIANT','WARNINGS'].includes($json.body?.reform_2026_verdict) ? $json.body?.reform_2026_verdict : 'UNKNOWN' }}",
               "type": "string"
             },
             {
-              "id": "out-errors",
-              "name": "en16931_errors",
-              "value": "={{ $json.en16931_errors }}",
-              "type": "array"
+              "id": "invoice-hash",
+              "name": "audit_receipt_sha256",
+              "value": "={{ typeof $json.body?.receipt?.receipt_sha256 === 'string' && /^[a-f0-9]{64}$/.test($json.body?.receipt?.receipt_sha256) ? $json.body?.receipt?.receipt_sha256 : '' }}",
+              "type": "string"
             },
             {
-              "id": "out-rej-receipt",
-              "name": "audit_receipt_sha256",
-              "value": "={{ $json.receipt?.receipt_sha256 || '' }}",
+              "id": "document-hash",
+              "name": "pdf_sha256",
+              "value": "={{ typeof $json.body?.pdf_sha256 === 'string' && /^[a-f0-9]{64}$/.test($json.body?.pdf_sha256) ? $json.body?.pdf_sha256 : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "no-payment",
+              "name": "payment_authorized",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "supplier-hash",
+              "name": "kyb_receipt_sha256",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "kyb-result",
+              "name": "kyb_status",
+              "value": "NOT_RUN",
               "type": "string"
             }
           ]
@@ -207,10 +341,13 @@
         "options": {}
       },
       "id": "e1000000-0000-0000-0000-000000000007",
-      "name": "Route Non-Compliant Invoice to Review",
+      "name": "Hold invoice for manual review",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [980, 240]
+      "position": [
+        980,
+        240
+      ]
     }
   ],
   "connections": {
@@ -218,47 +355,47 @@
       "main": [
         [
           {
-            "node": "Audit Factur-X PDF/A-3 (2026 + Live INSEE & VIES)",
+            "node": "Check invoice and parties",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Audit Factur-X PDF/A-3 (2026 + Live INSEE & VIES)": {
+    "Check invoice and parties": {
       "main": [
         [
           {
-            "node": "Invoice EN 16931 & Counterparty Valid?",
+            "node": "Clear invoice and verified parties?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Invoice EN 16931 & Counterparty Valid?": {
+    "Clear invoice and verified parties?": {
       "main": [
         [
           {
-            "node": "Run 1-Call Supplier KYB & IBAN Check",
+            "node": "Check supplier and optional IBAN",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Route Non-Compliant Invoice to Review",
+            "node": "Hold invoice for manual review",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run 1-Call Supplier KYB & IBAN Check": {
+    "Check supplier and optional IBAN": {
       "main": [
         [
           {
-            "node": "Approve for AP / ERP",
+            "node": "Prepare separate review evidence",
             "type": "main",
             "index": 0
           }
@@ -268,7 +405,12 @@
   },
   "active": false,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
   },
   "pinData": {},
   "meta": {

@@ -1,34 +1,131 @@
-name: Factur-X 2026 & EN 16931 Invoice CI Gate
+name: Check Factur-X test invoices
 
+# Copy into .github/workflows/ only in a repository with synthetic fixtures.
+# Explicit opt-in sends every PDF and XML under invoices/ to compliance.bltech.tech.
+# Never add a paid credential to a pull_request workflow.
 on:
   pull_request:
     paths:
-      - "invoices/**/*.pdf"
-      - "invoices/**/*.xml"
+      - "invoices/**"
+
+permissions:
+  contents: read
 
 jobs:
   validate-facturx:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Require opt-in for API requests with synthetic invoices
+        if: vars.FACTURX_SEND_TEST_FIXTURES != 'true'
+        run: |
+          echo 'Set FACTURX_SEND_TEST_FIXTURES to true only for a synthetic invoice directory.'
+          exit 1
 
-      - name: Audit Factur-X PDF/A-3 Invoices via EU B2B Compliance API
-        env:
-          # Optional Polar License Key for > 25 live audits/24h (from 9 EUR/mo or 19 EUR 5k pack)
-          COMPLIANCE_API_KEY: ${{ secrets.COMPLIANCE_API_KEY }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check every PDF and XML fixture and its response digest
+        shell: bash
         run: |
           set -euo pipefail
-          AUTH_HEADER=()
-          if [ -n "${COMPLIANCE_API_KEY:-}" ]; then
-            AUTH_HEADER=(-H "Authorization: Bearer ${COMPLIANCE_API_KEY}")
-          fi
-          for pdf in invoices/**/*.pdf; do
-            [ -e "$pdf" ] || continue
-            echo "Validating $pdf ..."
-            RES=$(curl -fsS -X POST "https://compliance.bltech.tech/v1/validate/facturx-pdf" \
-              -H "Content-Type: application/pdf" \
-              "${AUTH_HEADER[@]}" \
-              --data-binary "@${pdf}")
-            echo "$RES" | jq '{valid, syntax, embedded_filename, en16931_errors, receipt: .receipt.receipt_sha256}'
-            echo "$RES" | jq -e '.valid == true' > /dev/null
-          done
+          node --input-type=module - <<'NODE'
+          import { createHash } from 'node:crypto'
+          import { lstatSync, readFileSync, readdirSync } from 'node:fs'
+          import { join } from 'node:path'
+
+          const sha = data => createHash('sha256').update(data).digest('hex')
+          const hex = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x)
+          function canonical(x) {
+            if (x === null || typeof x !== 'object') return JSON.stringify(x)
+            if (Array.isArray(x)) return '[' + x.map(canonical).join(',') + ']'
+            return '{' + Object.keys(x).sort().map(k => JSON.stringify(k) + ':' + canonical(x[k])).join(',') + '}'
+          }
+          class CheckError extends Error {}
+          function check(ok, message) {
+            if (!ok) throw new CheckError(message)
+          }
+
+          function list(dir) {
+            check(lstatSync(dir).isDirectory(), 'Expected a directory')
+            const paths = []
+            for (const name of readdirSync(dir).sort()) {
+              const path = join(dir, name)
+              const stat = lstatSync(path)
+              check(!stat.isSymbolicLink(), 'Remove symlinks from the fixture directory')
+              if (stat.isDirectory()) paths.push(...list(path))
+              else if (/\.(pdf|xml)$/i.test(name)) {
+                check(stat.isFile() && stat.nlink === 1, 'Expected a regular fixture')
+                paths.push(path)
+              }
+            }
+            return paths
+          }
+
+          function prepare(path) {
+            const pdf = /\.pdf$/i.test(path)
+            const limit = pdf ? 2097152 : 512000
+            const size = lstatSync(path).size
+            check(size > 0 && size <= limit, 'Empty or oversized fixture')
+            const bytes = readFileSync(path)
+            if (pdf) {
+              check(bytes.subarray(0, 5).toString('latin1') === '%PDF-', 'Missing PDF header')
+              return { kind: 'pdf', body: bytes, hash: sha(bytes), type: 'application/pdf' }
+            }
+            const xml = new TextDecoder('utf-8', { fatal: true }).decode(bytes).trim()
+            check(xml.startsWith('<'), 'Expected UTF-8 XML')
+            const body = JSON.stringify({ xml })
+            check(Buffer.byteLength(body) <= 524288, 'XML request exceeds the JSON size limit')
+            return { kind: 'xml', body, hash: sha(xml), type: 'application/json' }
+          }
+
+          async function validate({ kind, body, hash, type }) {
+            const response = await fetch('https://compliance.bltech.tech/v1/validate/facturx-' + kind, {
+              method: 'POST', headers: { 'Content-Type': type }, body,
+              signal: AbortSignal.timeout(20000), redirect: 'error'
+            })
+            check(response.status === 200, 'Validation HTTP ' + response.status)
+            check(response.headers.get('content-type')?.split(';')[0].trim() === 'application/json', 'Expected JSON')
+            const { receipt, ...result } = await response.json()
+            const operation = 'validate_facturx_' + kind
+            check(receipt?.operation === operation && receipt.covers_full_payload === true &&
+              hex(receipt.receipt_sha256) && receipt.input_sha256 === sha(canonical(hash)), 'Receipt mismatch')
+            const { engine_version, input_sha256, verified_at_utc } = receipt
+            check(typeof engine_version === 'string' && engine_version.length > 0 &&
+              new Date(verified_at_utc).toISOString() === verified_at_utc &&
+              sha(canonical({ engine_version, operation, input_sha256, result, verified_at_utc })) === receipt.receipt_sha256,
+              'Response digest mismatch')
+            check(result.valid === true && ['CII_FACTURX_EN16931', 'UBL_2_1_PEPPOL_EN16931'].includes(result.syntax) &&
+              Number.isInteger(result.extracted?.line_count) && result.extracted.line_count > 0 &&
+              Array.isArray(result.en16931_rules_passed) && result.en16931_rules_passed.length > 0 &&
+              result.en16931_rules_passed.every(rule => typeof rule === 'string' && rule.length > 0) &&
+              Array.isArray(result.en16931_errors) && result.en16931_errors.length === 0 &&
+              Array.isArray(result.fr_2026_warnings) && result.fr_2026_warnings.length === 0,
+              'Review invoice checks or warnings')
+            check(hex(result.xml_sha256) && (kind === 'pdf'
+              ? result.pdf_sha256 === hash && result.pdf_size_bytes === body.length && result.xml_extracted === true
+              : result.xml_sha256 === hash && result.pdf_sha256 === undefined), 'File mismatch')
+            return receipt.receipt_sha256
+          }
+
+          let index = 0
+          let stage = 'Directory check'
+          try {
+            const paths = list('invoices')
+            check(paths.length > 0, 'No PDF or XML fixtures')
+            for (const path of paths) {
+              index++
+              stage = 'Local format check'
+              const job = prepare(path)
+              stage = 'API check'
+              const digest = await validate(job)
+              console.log('Checked fixture', index, job.kind, 'receipt SHA-256', digest)
+            }
+            console.log('Checked all fixtures:', paths.length)
+          } catch (error) {
+            // Keep filenames, invoice fields and response bodies out of the log.
+            const reason = error instanceof CheckError ? error.message : 'Check input encoding, network and response format'
+            console.error(stage, 'failed at fixture', index, reason)
+            process.exitCode = 1
+          }
+          NODE
