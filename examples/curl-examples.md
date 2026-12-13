@@ -43,6 +43,8 @@ curl -sS https://compliance.bltech.tech/v1/validate/iban \
 ```
 
 ## 6. Remote MCP `tools/call` (`verify_eu_vies_live`)
+
+This example uses the legacy 2025 request format and sends the sample VAT number to VIES. For a first check without a registry request, use [the current protocol example](#9-check-a-siren-with-mcp).
 ```bash
 curl -q -fsS https://compliance.bltech.tech/mcp \
   -H "Accept: application/json, text/event-stream" \
@@ -51,8 +53,6 @@ curl -q -fsS https://compliance.bltech.tech/mcp \
 ```
 
 ## 7. Verify the origin of a response
-
-For OpenPeppol, submit one identifier or a name with an optional country. Preserve the full Finnish address (e.g. `0216:003701120389`). Check `valid` and `upstream_available` before `registered_on_peppol`, or `lookup_ok` in a batch. Treat name matches as candidates. An empty Directory search cannot rule out participation. Verify routing with the recipient. A receipt authenticates the API response. It cannot verify delivery to an access point.
 
 This sample uses two free calls. It keeps the original response in memory and passes the JSON directly to the verifier. Neither request uses an API key.
 
@@ -81,3 +81,39 @@ curl -q -fsS https://compliance.bltech.tech/mcp \
 ```
 
 Check `result.supportedVersions` and `result._meta["io.modelcontextprotocol/serverInfo"]`. To list all 27 tools, change both instances of `server/discover` in the command to `tools/list`. For `tools/call`, also send `Mcp-Name` matching `params.name`. Clients using `2025-06-18` or `2025-03-26` can still negotiate with `initialize`.
+
+## 9. Check a SIREN with MCP
+
+This request tests a checksum. It makes no company register lookup and uses no license key. The `Mcp-Name` header must match `params.name`.
+
+```bash
+curl -q -fsS -X POST https://compliance.bltech.tech/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "Mcp-Protocol-Version: 2026-07-28" \
+  -H "Mcp-Method: tools/call" \
+  -H "Mcp-Name: validate_siren" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"validate_siren","arguments":{"siren":"732829320"}}}'
+```
+
+Check for a JSON-RPC `error` or `result.isError`, even on HTTP 200. For this example, expect `result.structuredContent.valid` to be `true`. Company activity still needs a separate check.
+
+## 10. Read the plans and limits
+
+For `resources/read`, set `Mcp-Name` to the same URI as `params.uri`. This request does not use a paid credit.
+
+```bash
+curl -q -fsS -X POST https://compliance.bltech.tech/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "Mcp-Protocol-Version: 2026-07-28" \
+  -H "Mcp-Method: resources/read" \
+  -H "Mcp-Name: compliance://eu/pricing-and-auth" \
+  -d '{"jsonrpc":"2.0","id":3,"method":"resources/read","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"uri":"compliance://eu/pricing-and-auth"}}'
+```
+
+Read `result.contents[0].text` for current allowances and pricing. Check `capacity_action` on a size refusal and check the remaining balance before repeating a paid request.
+
+## Directory searches
+
+For OpenPeppol, submit one identifier or a name with an optional country. Preserve the full Finnish address (e.g. `0216:003701120389`). Check `valid` and `upstream_available` before `registered_on_peppol`, or `lookup_ok` in a batch. Treat name matches as candidates. An empty Directory search cannot rule out participation. Verify routing with the recipient. A receipt authenticates the API response. It cannot verify delivery to an access point.

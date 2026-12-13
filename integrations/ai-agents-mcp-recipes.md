@@ -76,6 +76,10 @@ curl -q -fsS https://compliance.bltech.tech/a2a \
 
 ## Move from samples to real documents
 
+Read `capacity_action` on a batch or bank file refusal. With `reduce_input`, check the file and applicable limits. With `compare_offers`, the suggested plans fit the measured size only. Preserve all fields when verifying the response. A capacity refusal uses no paid credit. An admitted paid check uses one credit even if validation fails. Keep bank files intact. After a timeout, check `GET /v1/auth/whoami` before retrying.
+
+[Try two complete HTTP requests](../examples/curl-examples.md#9-check-a-siren-with-mcp) before sending a document.
+
 For OpenPeppol, submit one identifier or a name with an optional country. Preserve the full Finnish address (e.g. `0216:003701120389`). Check `valid` and `upstream_available` before `registered_on_peppol`, or `lookup_ok` in a batch. Treat name matches as candidates. An empty Directory search cannot rule out participation. Verify routing with the recipient. Check `supports_facturx_france_cii` and `supports_facturx_france_pdf` separately.
 
 Live checks send VAT numbers to VIES, a SIREN to the French company search or a participant ID or name and optional country to OpenPeppol. Combined audits may trigger those checks. Use only authorized data. The application does not cache lookup results across requests. URLs can appear in technical traces.

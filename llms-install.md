@@ -40,6 +40,8 @@ Call `tools/list` and check that `validate_siren` is available. Run it with `{"s
 
 If the client gets HTTP 405 with a browser GET, select Streamable HTTP and send a JSON-RPC POST to `/mcp`. For HTTP 429, wait for the retry interval before sending another call.
 
+[Run a checksum check or read the pricing guide with MCP](examples/curl-examples.md#9-check-a-siren-with-mcp). Each example includes the headers and matching request metadata.
+
 ### Verify the tool result
 
 Call `verify_compliance_receipt` with exactly one argument, `response`. Its value is the original `result.structuredContent` object from `validate_siren`, including the complete `receipt`. Exclude the JSON-RPC envelope, tool metadata, credentials and any additional fields. The two calls can run on the free quota.
@@ -79,7 +81,12 @@ Send an authenticated `GET https://compliance.bltech.tech/v1/auth/whoami` to che
 - An active subscription carries unused calls forward. Each subsequent fully paid month adds its allowance once after verification. The one-time Pack has a separate balance.
 - If the service reports `license_quota_exceeded`, check the balance before retrying. A `503` is a temporary validation or service failure. Avoid automatically repeating a paid request after a timeout.
 
-MCP discovery and the balance check cost no credits. A normal tool call, including an accepted validation batch, counts as one call even when the result identifies invalid input.
+MCP discovery and the balance check cost no credits. When a batch or bank file exceeds the service limits, a capacity refusal costs no paid credit. An accepted paid check uses one credit even when the data fails validation. Read `capacity_action` before retrying.
+
+- `reduce_input` — Check the limits of your key and the file. Split independent validation rows if appropriate. Keep bank files intact for review.
+- `compare_offers` — The listed plans fit the measured size. You still need to validate the contents. Verify the whole response, including any links, before using it.
+
+After a successful Polar license check, `X-Polar-Usage-Increment` reports the requested usage increment of 0 or 1. An absent header leaves usage uncertain on a paid request. Check `GET /v1/auth/whoami` before retrying.
 
 [Try the sample CSV](examples/csv-to-facturx.md) or [compare the four plans](https://compliance.bltech.tech/pricing).
 
