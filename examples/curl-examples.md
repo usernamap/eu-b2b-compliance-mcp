@@ -11,14 +11,17 @@ curl -sS https://compliance.bltech.tech/v1/validate/siren \
 ```bash
 curl -sS https://compliance.bltech.tech/v1/validate/vat \
   -H "Content-Type: application/json" \
-  -d '{"vat":"DE136695976","supplier_country":"FR"}'
+  -d '{"vat":"DE136695976"}'
 ```
 
-## 3. Live EU Commission VIES Verification (Art. 138 `consultation_number`)
+## 3. Check VAT status with VIES
+
+For a consultation reference, include your own authorized `requester_vat` and check for both `request_date` and `consultation_number`. This basic example omits the requester.
+
 ```bash
 curl -sS https://compliance.bltech.tech/v1/verify/eu-vies \
   -H "Content-Type: application/json" \
-  -d '{"vat":"FR22424761419","requester_vat":"FR22424761419"}'
+  -d '{"vat":"FR22424761419"}'
 ```
 
 ## 4. Live French Government INSEE SIRENE Lookup
@@ -37,7 +40,23 @@ curl -sS https://compliance.bltech.tech/v1/validate/iban \
 
 ## 6. Remote MCP `tools/call` (`verify_eu_vies_live`)
 ```bash
-curl -sS https://compliance.bltech.tech/mcp \
+curl -q -fsS https://compliance.bltech.tech/mcp \
+  -H "Accept: application/json, text/event-stream" \
   -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"enrich_fr_company_live","arguments":{"identifier":"424761419"}}}'
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"verify_eu_vies_live","arguments":{"vat":"BE0403199702"}}}'
 ```
+
+## 7. Verify the origin of a response
+
+This sample uses two free calls. It keeps the original response in memory and passes the JSON directly to the verifier. Neither request uses an API key.
+
+```bash
+response="$(curl -q -fsS https://compliance.bltech.tech/v1/validate/siren \
+  -H 'Content-Type: application/json' \
+  -d '{"siren":"732829320"}')" &&
+printf '%s' "$response" | curl -q -fsS https://compliance.bltech.tech/v1/receipts/verify \
+  -H 'Content-Type: application/json' \
+  --data-binary @-
+```
+
+Require `verification_status` equal to `authenticated` and `server_authenticated` equal to `true` for verified origin. Check that `operation` is `validate_siren` and `computed_receipt_sha256` matches the original `receipt.receipt_sha256`. With `integrity_only` the digest matches but the origin is unverified. Stop on `invalid`. The verifier accepts a complete result up to 512 KiB. A verified API receipt cannot establish payment.

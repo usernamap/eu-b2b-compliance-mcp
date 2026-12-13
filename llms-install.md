@@ -36,6 +36,14 @@ Call `tools/list` and check that `validate_siren` is available. Run it with `{"s
 
 If the client gets HTTP 405 with a browser GET, select Streamable HTTP and send a JSON-RPC POST to `/mcp`. For HTTP 429, wait for the retry interval before sending another call.
 
+### Verify the tool result
+
+Call `verify_compliance_receipt` with exactly one argument, `response`. Its value is the original `result.structuredContent` object from `validate_siren`, including the complete `receipt`. Exclude the JSON-RPC envelope, tool metadata, credentials and any additional fields. The two calls can run on the free quota.
+
+Require `verification_status` equal to `authenticated` and `server_authenticated` equal to `true` before attributing the result to this service. For `integrity_only` the digest matched without a verified server signature. For `invalid` stop and obtain the original data. Compare the operation and returned digest with the intended request. Treat fresher registry information and payment status separately.
+
+For VAT checks, omit `requester_vat` by default. Only send an authorized requester ID if a consultation reference is needed. A batch row with `article_138_proof_ready: true` records an active dated lookup with a requester and reference. Review the tax conditions separately. Pause on `PARTIAL_UPSTREAM_UNAVAILABLE` or an unavailable Peppol directory.
+
 ## 3. Add a key if you need higher quotas
 
 Compare [plans in English](https://compliance.bltech.tech/pricing), [tarifs en français](https://compliance.bltech.tech/fr/tarifs) or [Preise auf Deutsch](https://compliance.bltech.tech/de/preise). Polar offers a one-time pack and three subscriptions. The free sandbox works without a purchase.

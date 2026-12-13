@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v2.28.5 — 28 requests)",
+    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v2.28.6 — 28 requests)",
     "description": "Send one request at a time. Every example uses No Auth and the public sandbox quota. Live checks query external directories. Verify the resolved baseUrl and use only data you are authorized to send.\n\nThe PDF and XML demos have no payment details. Requests marked Fill in are intentionally incomplete. Duplicate them in a private workspace and replace the empty strings, nulls and CHOOSE_ values with your own verified data. Keep all fields in these templates. Omitting a field can trigger a default. Do not share account data or credentials. Check the response body even on HTTP 200. Only use files after checking the parties, amounts and any payment instructions. These requests do not submit payments to a bank.\n\nAPI reference: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -37,7 +37,7 @@
       }
     },
     {
-      "name": "Batch Live EU VIES Art. 138 (EC Sales List / DES / ZM)",
+      "name": "Batch VIES status checks and consultation references",
       "request": {
         "method": "POST",
         "header": [
@@ -49,11 +49,12 @@
         "url": "{{baseUrl}}/v1/validate/batch",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"requester_vat\": \"FR22424761419\",\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"type\": \"vies\",\n      \"value\": \"DE136695976\"\n    },\n    {\n      \"id\": \"2\",\n      \"type\": \"vies\",\n      \"value\": \"BE0403199702\"\n    }\n  ]\n}"
+          "raw": "{\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"type\": \"vies\",\n      \"value\": \"DE136695976\"\n    },\n    {\n      \"id\": \"2\",\n      \"type\": \"vies\",\n      \"value\": \"BE0403199702\"\n    }\n  ]\n}"
         },
         "auth": {
           "type": "noauth"
-        }
+        },
+        "description": "The sample omits requester_vat. To request a consultation reference, use your own authorized VAT ID in a private copy. Check the date and reference returned by VIES. Inspect article_138_proof_ready on each row. Review tax conditions separately."
       }
     },
     {
@@ -318,16 +319,16 @@
         "url": "{{baseUrl}}/v1/kyb/eu-supplier",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"identifier\": \"424761419\",\n  \"requester_vat\": \"FR22424761419\"\n}"
+          "raw": "{\n  \"identifier\": \"424761419\"\n}"
         },
         "auth": {
           "type": "noauth"
         },
-        "description": "This live example omits the optional IBAN. Add the supplier’s verified IBAN only in a private request."
+        "description": "This live example omits the optional IBAN. Add the supplier’s verified IBAN only in a private request. The sample omits requester_vat. To request a consultation reference, use your own authorized VAT ID in a private copy. Check the date and reference returned by VIES."
       }
     },
     {
-      "name": "Live EU Commission VIES (Art. 138 Consultation Number)",
+      "name": "EU Commission VIES status check",
       "request": {
         "method": "POST",
         "header": [
@@ -339,11 +340,12 @@
         "url": "{{baseUrl}}/v1/verify/eu-vies",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"vat\": \"FR22424761419\",\n  \"requester_vat\": \"FR22424761419\"\n}"
+          "raw": "{\n  \"vat\": \"FR22424761419\"\n}"
         },
         "auth": {
           "type": "noauth"
-        }
+        },
+        "description": "The sample omits requester_vat. To request a consultation reference, use your own authorized VAT ID in a private copy. Check the date and reference returned by VIES."
       }
     },
     {
@@ -538,12 +540,13 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"identifier\": \"BE0403199702\",\n  \"requester_vat\": \"FR22424761419\"\n}"
+          "raw": "{\n  \"identifier\": \"BE0403199702\"\n}"
         },
         "url": "{{baseUrl}}/v1/readiness/einvoice-2026",
         "auth": {
           "type": "noauth"
-        }
+        },
+        "description": "The sample omits requester_vat. To request a consultation reference, use your own authorized VAT ID in a private copy. Check the date and reference returned by VIES. Retry later on PARTIAL_UPSTREAM_UNAVAILABLE."
       }
     },
     {

@@ -5,13 +5,26 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-1f2328)](https://compliance.bltech.tech/openapi.json)
 
-Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.5`.
+Check an invoice, convert a CSV export to XML, or validate supplier identifiers. The hosted service offers 27 tools over [MCP](https://compliance.bltech.tech/docs/mcp) and [REST](https://compliance.bltech.tech/docs/api). This repository contains the manifests, documentation and examples for version `2.28.6`.
 
 | Start with | English | Français | Deutsch |
 |---|---|---|---|
 | CSV → invoice XML | [Convert a CSV](https://compliance.bltech.tech/tools/csv-to-facturx) | [Créer un fichier Factur-X](https://compliance.bltech.tech/fr/convertir-csv-en-factur-x) | [XRechnung oder ZUGFeRD erstellen](https://compliance.bltech.tech/de/csv-zu-xrechnung-zugferd) |
 | Factur-X | [Check a PDF or XML](https://compliance.bltech.tech/tools/factur-x-validator) | [Vérifier une facture](https://compliance.bltech.tech/fr/validateur-factur-x) | [PDF oder XML prüfen (EN)](https://compliance.bltech.tech/tools/factur-x-validator) |
+| VIES | [Check a VAT list](https://compliance.bltech.tech/tools/bulk-vies-art138) | [Vérifier une liste de TVA](https://compliance.bltech.tech/fr/verification-tva-vies-en-lot-des) | [USt-IdNr. prüfen](https://compliance.bltech.tech/de/ust-idnr-massenpruefung-vies-zm) |
 | Usage and plans | [Compare plans](https://compliance.bltech.tech/pricing) | [Voir les tarifs](https://compliance.bltech.tech/fr/tarifs) | [Preise vergleichen](https://compliance.bltech.tech/de/preise) |
+
+### Verify a response in two calls
+
+[Try the receipt verifier](https://compliance.bltech.tech/tools/verify-receipt) or use the [two-call curl example](examples/curl-examples.md#7-verify-the-origin-of-a-response). The sample checks a SIREN, then sends the complete result back for verification. Both calls use the free quota without a key.
+
+| `verification_status` | What you can conclude |
+|---|---|
+| `authenticated` | Require `server_authenticated` to be `true`. The service verified the HMAC over the original result, operation, input hash, version and timestamp. |
+| `integrity_only` | The SHA-256 digest matches. The server signature has not been verified. This can happen even when `valid` is `true`. |
+| `invalid` | Stop and obtain the original response again. |
+
+Keep the full JSON with its `receipt`. Submit it only if you are authorized to share it with this service. The REST limit is 512 KiB. A verified result records a past check. Use the provider or bank to confirm payment.
 
 ### Check a file before you integrate
 
@@ -137,17 +150,17 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 - **German XRechnung 3.0 (`BR-DE-1..21`) & Leitweg-ID Validator / Generator**: https://compliance.bltech.tech/de/xrechnung-3-validator-api
 - **Belgian OGM/VCS (`+++XXX/XXXX/XXXXX+++` Mod-97) & EU Payment References (ISO 11649 `RF`, Swiss `QRR`)**: https://compliance.bltech.tech/be/ogm-vcs-peppol-api · https://compliance.bltech.tech/tools/eu-payment-references
 - **n8n / Make.com / Zapier Factur-X & SEPA Blueprint**: https://compliance.bltech.tech/guides/n8n-make-facturx-automation
-- **Zero-Trust Cryptographic Receipt Verifier (SHA-256 & HMAC)**: https://compliance.bltech.tech/tools/verify-receipt
+- **Verify response integrity and origin (SHA-256 & HMAC)**: https://compliance.bltech.tech/tools/verify-receipt
 - **Generate EN 16931 Credit Notes (TypeCode 381 + BT-25 Preceding Ref)**: https://compliance.bltech.tech/tools/credit-note-generator · [Français Avoir](https://compliance.bltech.tech/fr/generateur-avoir-factur-x) · [Deutsch Gutschrift](https://compliance.bltech.tech/de/gutschrift-xrechnung-api)
 - **ERP & Banking Integration Guides (Qonto/Shine, DATEV, Odoo/Exact)**: https://compliance.bltech.tech/fr/sepa-pain001-qonto-shine-api · https://compliance.bltech.tech/de/datev-xrechnung-zugferd-api · https://compliance.bltech.tech/be/odoo-exact-peppol-api
 - **Generate EN 16931 Factur-X CII & Peppol UBL 2.1 XML (JSON -> XML)**: https://compliance.bltech.tech/tools/facturx-generator · [Français](https://compliance.bltech.tech/fr/generateur-factur-x)
 - **French Factur-X 2026 / EN 16931 Error Decoder**: https://compliance.bltech.tech/fr/erreurs-factur-x-en16931
 - **31 European Country VAT Format & Live VIES Pages**: `/vat/fr`, `/vat/de`, `/vat/es`, `/vat/it`, `/vat/be`, `/vat/nl`, ... ([all 31 jurisdictions](https://compliance.bltech.tech/sitemap.xml))
-- **1-Call EU/FR B2B Supplier KYB & IBAN Fraud Check**: https://compliance.bltech.tech/tools/kyb-supplier · [Français](https://compliance.bltech.tech/fr/verification-fournisseur-kyb)
+- **Supplier KYB and IBAN consistency checks**: https://compliance.bltech.tech/tools/kyb-supplier · [Français](https://compliance.bltech.tech/fr/verification-fournisseur-kyb)
 - **Bulk CSV File Upload & Multi-Column Batch Compliance Validator (Stripe/Odoo/HubSpot CSV Auto-Detect · 5 Free -> 50–100 Paid)**: https://compliance.bltech.tech/tools/batch-validator
 - **Factur-X PDF/A-3 & Peppol UBL 2.1 EN 16931 Validator**: https://compliance.bltech.tech/tools/factur-x-validator
 - **Validateur Factur-X 2026 PDF/A-3 & XML EN 16931 (Français)**: https://compliance.bltech.tech/fr/validateur-factur-x
-- **31-Country EU VAT & Live VIES Article 138 Proof Generator**: https://compliance.bltech.tech/tools/eu-vat-vies · [Français](https://compliance.bltech.tech/fr/verification-tva-vies)
+- **VAT format check and dated VIES report**: https://compliance.bltech.tech/tools/eu-vat-vies · [Français](https://compliance.bltech.tech/fr/verification-tva-vies)
 - **French SIREN / SIRET -> FR Intra-EU VAT & Live INSEE SIRENE**: https://compliance.bltech.tech/tools/siren-tva · [Français](https://compliance.bltech.tech/fr/siren-tva-insee)
 - **Simulateur Fiscal France 2026 Micro-BNC 293 E vs SASU (Français)**: https://compliance.bltech.tech/fr/calculateur-micro-bnc-sasu-2026
 - **ISO 13616 SEPA IBAN & BIC/SWIFT Validator**: https://compliance.bltech.tech/tools/iban-validator
@@ -161,22 +174,22 @@ In the browser, choose **Verify and activate in this tab** only when you want to
 
 | MCP Tool | REST Endpoint | Capability |
 |---|---|---|
-| `audit_einvoice_readiness_2026` | `POST /v1/readiness/einvoice-2026` | **1-Call Pan-EU 2026 E-Invoicing Readiness Audit**: Parallel live INSEE SIRENE (`GE`/`ETI` vs `PME`/`TPE` Sept 2026/2027 deadline), live EU VIES Art. 138 & live OpenPeppol (`0208`/`0225`/`9930`/EU-27) -> `0–100` score, recommended format & bulk CSV `type: "readiness"` mode |
+| `audit_einvoice_readiness_2026` | `POST /v1/readiness/einvoice-2026` | Combine INSEE, VIES and Peppol results. Pause automation on `PARTIAL_UPSTREAM_UNAVAILABLE` and retry later. |
 | `validate_sepa_pain001` | `POST /v1/validate/sepa-pain001` | **ISO 20022 SEPA `pain.001.001.03`/`.09` Bank Pre-Flight Validator**: Catches `NbOfTxs`, cent-exact `CtrlSum`, Mod-97-10 IBAN/BIC, non-EPC Latin characters (with sanitized fix suggestions), duplicate `EndToEndId` & structured `RF`/OGM references before bank upload (`5` Free / `50` Indie / `250` Paid) |
 | `convert_einvoice_format` | `POST /v1/convert/einvoice` | Convert supported invoice fields between UBL, XRechnung, CII and Factur-X PDF. Check currency, document type, VAT, total, prepayments, rounding and balance. Review references and unmapped fields before sending. |
-| `verify_peppol_participant` | `POST /v1/verify/peppol` | **Live OpenPeppol Directory Lookup**: Resolves EU VAT, French SIREN (`0225`/`0002`), Belgian `0208`/`9925` enterprise IDs & company names -> exact Peppol BIS 3.0 UBL / Factur-X CII / CDV capabilities |
+| `verify_peppol_participant` | `POST /v1/verify/peppol` | Look up a participant or search names. Match the exact participant ID. With `upstream_available: false` the lookup is inconclusive. |
 | `embed_facturx_pdf` | `POST /v1/embed/facturx-pdf` | Embed invoice XML in an existing PDF or generate a new page. Check visible text, currency, totals, beneficiary and QR separately on any supplied page. |
 | `generate_epc_qr` | `POST /v1/generate/epc-qr` | Generate a payment QR in SVG. Use `amount_eur` for a fixed amount. Omit that field for a payer-chosen amount. Check the decoded account and amount. |
 | `validate_payment_reference` | `POST /v1/validate/payment-ref` | **EU Payment & E-Invoice Routing Reference Engine**: Validate & generate Belgian OGM/VCS (`+++XXX/XXXX/XXXXX+++` Mod-97), German XRechnung 3.0 Leitweg-ID (`BT-10` ISO 7064 Mod-97-10), ISO 11649 `RF`, and Swiss 27-digit `QRR` |
 | `generate_sepa_pain001` | `POST /v1/generate/sepa-pain001` | Prepare a transfer batch in EUR. Supply verified payer and payee information. Limits per file are 5 transfers free, 50 on Indie and 250 with the prepaid pack, Starter or Scale. |
-| `verify_compliance_receipt` | `POST /v1/receipts/verify` | **Zero-Trust Receipt Verifier**: Cryptographically verifies full-payload SHA-256 integrity & constant-time server HMAC-SHA256 authenticity |
+| `verify_compliance_receipt` | `POST /v1/receipts/verify` | Check `verification_status` and require `server_authenticated` for verified origin. A matching digest alone cannot authenticate a response. |
 | `generate_facturx_xml` | `POST /v1/generate/facturx-xml` | **JSON -> EN 16931 XML Generator**: Generates self-validated **Factur-X CII (`factur-x.xml`)**, **Peppol BIS 3.0 UBL 2.1**, or **German KoSIT XRechnung 3.0 (`BR-DE-1..21`)** XML with cent-accurate `BR-CO-10/13/15/16` totals, auto FR VAT from SIREN & SHA-256 receipt |
-| `audit_eu_supplier_kyb` | `POST /v1/kyb/eu-supplier` | **1-Call KYB Gate**: Live INSEE SIRENE active/ceased + Live EU VIES Art. 138 `consultation_number` + SEPA IBAN country fraud check + `0–100` risk score |
+| `audit_eu_supplier_kyb` | `POST /v1/kyb/eu-supplier` | Check supplier identifiers and, optionally, the IBAN format and country. Confirm account ownership separately. |
 | `audit_facturx_2026` | `POST /v1/audit/facturx-2026` | **1-Call Factur-X 2026 Audit**: PDF/A-3 or XML + EN 16931 math + France Sept 2026 rules + live seller/buyer INSEE & VIES cross-verification |
 | `validate_siren` | `POST /v1/validate/siren` | French 9-digit SIREN (Luhn) + exact FR Intra-EU VAT derivation |
 | `validate_siret` | `POST /v1/validate/siret` | French 14-digit SIRET (Luhn + official INSEE La Poste HQ & post-2012 mod-5 rule) |
 | `validate_eu_vat` | `POST /v1/validate/vat` | Offline check-digit validation across **31/31** European jurisdictions (EU-27 + XI + GB + CH + NO) |
-| `verify_eu_vies_live` | `POST /v1/verify/eu-vies` | **LIVE** EU Commission VIES lookup; pass `requester_vat` for official **Art. 138 `consultation_number`** |
+| `verify_eu_vies_live` | `POST /v1/verify/eu-vies` | Get a VAT status from VIES. Add your own authorized `requester_vat` to request a consultation reference. Check the returned date and reference before saving the record. |
 | `enrich_fr_company_live` | `POST /v1/enrich/fr-company` | **LIVE** French Government INSEE SIRENE active/ceased status, legal name, NAF/APE, siège SIRET |
 | `validate_iban` | `POST /v1/validate/iban` | ISO 13616 IBAN (75+ countries, Mod-97-10, rejects impossible 00/01/99) & ISO 9362 BIC |
 | `validate_facturx_xml` | `POST /v1/validate/facturx-xml` | Linear-time `O(N)` zero-ReDoS validator for **Factur-X CII & Peppol UBL 2.1** (EN 16931 `BR-16`, `BR-CO-10/13/15/16`, XXE fail-closed) |
