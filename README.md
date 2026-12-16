@@ -1,5 +1,7 @@
 # EU/FR 2026 B2B Compliance & Factur-X EN 16931 — Remote MCP & REST API
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-usernamap-eu-b2b-compliance-mcp-64139bca/badge.svg)](https://www.tensorblock.co/mcp/servers/github-usernamap-eu-b2b-compliance-mcp-64139bca)
+
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-tech.bltech%2Feu--b2b--compliance--api-0969da)](https://registry.modelcontextprotocol.io/v0.1/servers/tech.bltech%2Feu-b2b-compliance-api/versions/latest)
 [![Glama Connector](https://img.shields.io/badge/Glama-Connector-1a7f37)](https://glama.ai/mcp/connectors/tech.bltech/eu-b2b-compliance-api)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2026--07--28%20Streamable%20HTTP-38bdf8)](https://compliance.bltech.tech/docs/mcp)
