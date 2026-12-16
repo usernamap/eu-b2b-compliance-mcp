@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v2.28.12 — 28 requests)",
+    "name": "EU/FR 2026 B2B Compliance & Factur-X API (v2.29.0 — 28 requests)",
     "description": "Send one request at a time. Every example uses No Auth and the public sandbox quota. Live checks query external directories. Verify the resolved baseUrl and use only data you are authorized to send.\n\nThe PDF and XML demos have no payment details. Requests marked Fill in are intentionally incomplete. Duplicate them in a private workspace and replace the empty strings, nulls and CHOOSE_ values with your own verified data. Keep all fields in these templates. Omitting a field can trigger a default. Do not share account data or credentials. Check the response body even on HTTP 200. Only use files after checking the parties, amounts and any payment instructions. These requests do not submit payments to a bank.\n\nAPI reference: https://compliance.bltech.tech/openapi.json",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
